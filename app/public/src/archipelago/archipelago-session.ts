@@ -13,6 +13,9 @@ replayed the next time the same slot connects.
 Filler and trap items are one-shot effects. They are applied in the current Archipelago game
 (or the next one, if none is running), and the number of received items already handled is kept
 in data storage so each one is applied exactly once, even across games and reconnections.
+
+The connection is resumed after a page reload (the password is kept in sessionStorage, so only
+for this tab) and retried when it drops, so a reload in the middle of a game loses nothing.
 */
 import type { Room } from "@colyseus/sdk"
 import { Client, type Item, type JSONRecord } from "archipelago.js"
@@ -32,6 +35,7 @@ import type {
 import { logger } from "../../../utils/logger"
 import { LocalStoreKeys, localStore } from "../pages/utils/store"
 import {
+  computeLockedPicks,
   computeUnlockedFamilies,
   countSynergyMasters,
   type UnlockMode
@@ -61,6 +65,9 @@ export interface ArchipelagoSlotData {
   progressive_upgrades: number
   death_link: number
   death_link_damage: number
+  /** Absent from seeds generated before these options existed. */
+  regional_families: number
+  pick_items: number
   [key: string]: string | number
 }
 
@@ -72,6 +79,10 @@ interface SlotProgress {
   evolved: string[]
   goalDone: boolean
 }
+
+const MAX_MESSAGES = 200
+const SESSION_KEY = "archipelago_session"
+const MAX_RECONNECT_DELAY_MS = 30_000
 
 type PendingEvent =
   | { kind: "progress"; progress: IArchipelagoProgress }
@@ -95,6 +106,11 @@ export interface ArchipelagoSnapshot {
   checksTotal: number
   progress: SlotProgress
   badges: number
+  /** Names of the checks of this slot not done yet. */
+  missingChecks: string[]
+  /** Archipelago server messages (item found, chat, hints...), oldest first. */
+  messages: string[]
+  reconnecting: boolean
 }
 
 const BADGES = new Set(pacData.badges)
@@ -112,6 +128,9 @@ const CRAFT_LOCATIONS = new Map(
   pacData.craftable_items.map((i) => [i.key, i.location])
 )
 const LOCATION_IDS: Record<string, number> = pacData.location_ids
+const LOCATION_NAMES = new Map(
+  Object.entries(LOCATION_IDS).map(([name, id]) => [id, name])
+)
 /** Items with an effect applied once in a game, rather than a lasting unlock. */
 const ONE_SHOT_ITEMS = new Set([...pacData.filler, ...pacData.traps])
 const PROGRESSIVE_STEPS = 2
@@ -138,6 +157,8 @@ class ArchipelagoSession {
   private itemsApplied = 0
   /** Items up to this index were sent to the game room and are waiting for confirmation. */
   private itemsInFlight = 0
+  private reconnectAttempts = 0
+  private reconnectTimer: ReturnType<typeof setTimeout> | null = null
   private snapshot: ArchipelagoSnapshot = {
     status: "disconnected",
     error: null,
@@ -147,7 +168,10 @@ class ArchipelagoSession {
     checksDone: 0,
     checksTotal: 0,
     progress: emptyProgress(),
-    badges: 0
+    badges: 0,
+    missingChecks: [],
+    messages: [],
+    reconnecting: false
   }
 
   // --- React subscription (useSyncExternalStore) -----------------------
@@ -171,7 +195,7 @@ class ArchipelagoSession {
   // --- Connection -------------------------------------------------------
 
   async connect(server: string, slot: string, password: string) {
-    await this.disconnect()
+    this.teardown()
     this.update({ status: "connecting", error: null })
     const client = new Client()
     try {
@@ -182,11 +206,13 @@ class ArchipelagoSession {
         { password }
       )
       this.client = client
+      this.reconnectAttempts = 0
       localStore.set(LocalStoreKeys.ARCHIPELAGO_CONNECTION, {
         server: server.trim(),
         slot: client.name,
         seed: client.room.seedName
       })
+      saveSession(password)
 
       client.items.on("itemsReceived", (items, startingIndex) => {
         // the full list arrives on connection; only announce items found during a game
@@ -200,10 +226,12 @@ class ArchipelagoSession {
         )
       }
       client.room.on("locationsChecked", () => this.update(this.checkCounts()))
+      client.messages.on("message", (text) => this.addMessage(text))
       client.socket.on("disconnected", () => {
         if (this.client !== client) return
         this.client = null
         this.update({ status: "disconnected" })
+        this.scheduleReconnect() // dropped, not closed by the player
       })
 
       const progress = await this.loadProgress()
@@ -224,14 +252,70 @@ class ArchipelagoSession {
         status: "disconnected",
         error: error instanceof Error ? error.message : String(error)
       })
+      if (this.snapshot.reconnecting) this.scheduleReconnect()
     }
   }
 
-  async disconnect() {
+  /** Disconnects on the player's request: no reconnection, not resumed after a reload. */
+  disconnect() {
+    clearSession()
+    this.teardown()
+    this.update({ slotData: null, families: [], missingChecks: [] })
+  }
+
+  private teardown() {
+    if (this.reconnectTimer) clearTimeout(this.reconnectTimer)
+    this.reconnectTimer = null
     const client = this.client
     this.client = null
     if (client) client.socket.disconnect()
-    this.update({ status: "disconnected", slotData: null, families: [] })
+    this.update({ status: "disconnected", reconnecting: false })
+  }
+
+  /** Reconnects to the last server with backoff, while this tab still has the password. */
+  private scheduleReconnect() {
+    const saved = localStore.get(LocalStoreKeys.ARCHIPELAGO_CONNECTION)
+    const password = loadSession()
+    if (!saved?.server || !saved?.slot || password === null) return
+    const delay = Math.min(
+      MAX_RECONNECT_DELAY_MS,
+      1000 * 2 ** this.reconnectAttempts
+    )
+    this.reconnectAttempts++
+    this.update({ reconnecting: true })
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = null
+      this.connect(saved.server, saved.slot, password).then(() => {
+        if (this.connected) this.update({ reconnecting: false })
+      })
+    }, delay)
+  }
+
+  /** Called once when the page loads: picks the connection back up after a reload. */
+  resume() {
+    const saved = localStore.get(LocalStoreKeys.ARCHIPELAGO_CONNECTION)
+    const password = loadSession()
+    if (!saved?.server || !saved?.slot || password === null) return
+    this.update({ reconnecting: true })
+    this.connect(saved.server, saved.slot, password).then(() => {
+      if (this.connected) this.update({ reconnecting: false })
+      else this.scheduleReconnect()
+    })
+  }
+
+  /** Sends a chat message or a command (!hint, !release...) to the Archipelago server. */
+  say(text: string) {
+    const message = text.trim()
+    if (!message || !this.client || !this.connected) return
+    this.client.messages.say(message).catch((error) => {
+      logger.error("Could not send Archipelago message", error)
+    })
+  }
+
+  private addMessage(text: string) {
+    this.update({
+      messages: [...this.snapshot.messages, text].slice(-MAX_MESSAGES)
+    })
   }
 
   // --- Unlocks ----------------------------------------------------------
@@ -242,7 +326,7 @@ class ArchipelagoSession {
     if (!client || !slotData) return
     const received = client.items.received
     this.update({
-      families: computeUnlockedFamilies(received, slotData.unlock_mode),
+      families: computeUnlockedFamilies(received, slotData),
       badges: received.filter((i) => BADGES.has(i.name)).length,
       ...this.checkCounts()
     })
@@ -252,8 +336,11 @@ class ArchipelagoSession {
   }
 
   get unlocks(): IArchipelagoUnlocks {
-    const unlocks: IArchipelagoUnlocks = { families: this.snapshot.families }
     const received = this.client?.items.received ?? []
+    const unlocks: IArchipelagoUnlocks = { families: this.snapshot.families }
+    if (this.snapshot.slotData) {
+      unlocks.lockedPicks = computeLockedPicks(received, this.snapshot.slotData)
+    }
     if (this.snapshot.slotData?.progressive_upgrades) {
       const count = (name: string) =>
         received.filter((i) => i.name === name).length
@@ -301,9 +388,13 @@ class ArchipelagoSession {
     })
     room.onMessage(
       Transfer.ARCHIPELAGO_PROGRESS,
-      ({ knockedOut, ...progress }: IArchipelagoProgress) => {
+      ({ knockedOut, rank, ...progress }: IArchipelagoProgress) => {
         if (knockedOut && !knockedOut.byDeathLink) this.sendDeathLink()
-        this.handle({ kind: "progress", progress })
+        if (Object.keys(progress).length > 0) {
+          this.handle({ kind: "progress", progress })
+        }
+        // the server keeps the rank until it reaches us, so it counts even after a reconnection
+        if (rank !== undefined) this.handle({ kind: "rank", rank })
       }
     )
     room.onMessage(
@@ -317,9 +408,6 @@ class ArchipelagoSession {
         this.saveItemsApplied(upTo)
       }
     )
-    room.onMessage(Transfer.FINAL_RANK, (rank: number) => {
-      if (isArchipelagoGame(room)) this.handle({ kind: "rank", rank })
-    })
   }
 
   // --- One-shot items and DeathLink -------------------------------------
@@ -467,12 +555,19 @@ class ArchipelagoSession {
   }
 
   private checkCounts() {
-    const room = this.client?.room
-    if (!room) return { checksDone: 0, checksTotal: 0 }
-    const done = room.checkedLocations.length
+    const client = this.client
+    if (!client) return { checksDone: 0, checksTotal: 0, missingChecks: [] }
+    const { checkedLocations, missingLocations } = client.room
     return {
-      checksDone: done,
-      checksTotal: done + room.missingLocations.length
+      checksDone: checkedLocations.length,
+      checksTotal: checkedLocations.length + missingLocations.length,
+      missingChecks: missingLocations
+        .map(
+          (id) =>
+            LOCATION_NAMES.get(id) ??
+            client.package.lookupLocationName(ARCHIPELAGO_GAME, id)
+        )
+        .sort((a, b) => a.localeCompare(b))
     }
   }
 
@@ -594,6 +689,31 @@ class ArchipelagoSession {
   }
 }
 
+function saveSession(password: string) {
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ password }))
+  } catch {
+    // storage unavailable: the connection just won't survive a reload
+  }
+}
+
+function loadSession(): string | null {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY)
+    return raw ? (JSON.parse(raw).password ?? "") : null
+  } catch {
+    return null
+  }
+}
+
+function clearSession() {
+  try {
+    sessionStorage.removeItem(SESSION_KEY)
+  } catch {
+    // nothing to clear
+  }
+}
+
 function announceItem(item: Item) {
   toast(
     t("archipelago.item_received", {
@@ -605,3 +725,4 @@ function announceItem(item: Item) {
 }
 
 export const archipelagoSession = new ArchipelagoSession()
+archipelagoSession.resume()

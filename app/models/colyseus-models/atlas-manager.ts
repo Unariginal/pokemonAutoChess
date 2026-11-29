@@ -65,6 +65,7 @@ export default class AtlasManager extends Schema implements IAtlasManager {
   }
 
   assignLegendaries(player: Player, portalSynergies: Synergy[]) {
+    if (player.archipelagoLockedPicks.has("legendary")) return // Archipelago: needs "Legendary Picks"
     // ensure we have at least one symbol per proposition
     // complete with one from dominant synergy and region symbols
     const symbols = [

@@ -14,18 +14,24 @@ applied so a resent batch is never applied twice.
 import type { Client } from "colyseus"
 import { SHOP_SIZE } from "../config"
 import type Player from "../models/colyseus-models/player"
-import { isShopSlotLocked, RegularShopPokemons } from "../models/shop"
+import {
+  ArchipelagoFamilies,
+  isShopSlotLocked,
+  RegularShopPokemons
+} from "../models/shop"
 import type GameState from "../rooms/states/game-state"
 import { Transfer } from "../types"
 import { type Item, ItemComponentsNoFossilOrScarf } from "../types/enum/Item"
 import { Pkm, PkmFamily } from "../types/enum/Pokemon"
 import { Synergy } from "../types/enum/Synergy"
-import type {
-  IArchipelagoDeathPayload,
-  IArchipelagoItemsApplied,
-  IArchipelagoItemsPayload,
-  IArchipelagoProgress,
-  IArchipelagoUnlocks
+import {
+  type ArchipelagoPick,
+  ArchipelagoPicks,
+  type IArchipelagoDeathPayload,
+  type IArchipelagoItemsApplied,
+  type IArchipelagoItemsPayload,
+  type IArchipelagoProgress,
+  type IArchipelagoUnlocks
 } from "../types/interfaces/Archipelago"
 import { clamp } from "../utils/number"
 import { pickRandomIn } from "../utils/random"
@@ -39,10 +45,11 @@ export function sanitizeArchipelagoUnlocks(
   payload: unknown
 ): IArchipelagoUnlocks | null {
   if (!payload || typeof payload !== "object") return null
-  const { families, lockedShopSlots, lockedLevels } = payload as {
+  const { families, lockedShopSlots, lockedLevels, lockedPicks } = payload as {
     families?: unknown
     lockedShopSlots?: unknown
     lockedLevels?: unknown
+    lockedPicks?: unknown
   }
   if (!Array.isArray(families)) return null
   const steps = (value: unknown) =>
@@ -54,12 +61,15 @@ export function sanitizeArchipelagoUnlocks(
       ...new Set(
         families.filter(
           (f): f is Pkm =>
-            typeof f === "string" && RegularShopPokemons.has(f as Pkm)
+            typeof f === "string" && ArchipelagoFamilies.has(f as Pkm)
         )
       )
     ],
     lockedShopSlots: steps(lockedShopSlots),
-    lockedLevels: steps(lockedLevels)
+    lockedLevels: steps(lockedLevels),
+    lockedPicks: Array.isArray(lockedPicks)
+      ? ArchipelagoPicks.filter((pick) => lockedPicks.includes(pick))
+      : []
   }
 }
 
@@ -77,6 +87,9 @@ export function applyArchipelagoUpgrades(
   const xp = player.experienceManager
   xp.maxLevel += player.archipelagoLockedLevels - lockedLevels
   player.archipelagoLockedLevels = lockedLevels
+  player.archipelagoLockedPicks = new Set<ArchipelagoPick>(
+    unlocks.lockedPicks ?? []
+  )
   // a level already reached stays, the cap only stops further level ups
 }
 
@@ -125,6 +138,8 @@ export class ArchipelagoTracker {
   private lastItemIndex = new Map<string, number>()
   /** Players whose life a received DeathLink brought to 0. */
   private killedByDeathLink = new Set<string>()
+  /** Final ranks not delivered yet, because the player's browser was disconnected. */
+  private pendingRanks = new Map<string, number>()
 
   constructor(private getClient: (playerId: string) => Client | undefined) {}
 
@@ -171,12 +186,39 @@ export class ArchipelagoTracker {
     // knocked out players are eliminated with the usual death check after the fight
   }
 
-  /** Called when a tracked player is knocked out, so the client can send a DeathLink. */
-  onKnockedOut(player: Player) {
+  /**
+   * Called when a tracked player's final rank is known: knocked out, or winner.
+   * The rank counts toward wins and top 4 finishes, so it is kept until delivered.
+   */
+  onRankDecided(player: Player) {
     if (!this.isTracked(player.id)) return
-    this.getClient(player.id)?.send(Transfer.ARCHIPELAGO_PROGRESS, {
-      knockedOut: { byDeathLink: this.killedByDeathLink.has(player.id) }
-    } satisfies IArchipelagoProgress)
+    const progress: IArchipelagoProgress = { rank: player.rank }
+    if (!player.alive) {
+      progress.knockedOut = {
+        byDeathLink: this.killedByDeathLink.has(player.id)
+      }
+    }
+    const client = this.getClient(player.id)
+    if (client) client.send(Transfer.ARCHIPELAGO_PROGRESS, progress)
+    else this.pendingRanks.set(player.id, player.rank)
+  }
+
+  /** After a (re)connection, resends the final rank if it couldn't be delivered. */
+  resendLater(
+    playerId: string,
+    clock: { setTimeout(callback: () => void, delay: number): unknown }
+  ) {
+    if (!this.pendingRanks.has(playerId)) return
+    // give the browser time to register its message handlers for this room
+    clock.setTimeout(() => {
+      const rank = this.pendingRanks.get(playerId)
+      const client = this.getClient(playerId)
+      if (rank === undefined || !client) return
+      client.send(Transfer.ARCHIPELAGO_PROGRESS, {
+        rank
+      } satisfies IArchipelagoProgress)
+      this.pendingRanks.delete(playerId)
+    }, 3000)
   }
 
   /** Called once a fight is over and the next stage has started. */

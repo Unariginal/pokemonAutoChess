@@ -930,7 +930,9 @@ export class MiniGame {
         } else if (state.stageLevel === PortalCarouselStages[2]) {
           player.atlasManager.assignLegendaries(player, portalSynergies)
         } else if (state.stageLevel === PortalCarouselStages[1]) {
-          assignUniquePropositions(player, portalSynergies)
+          if (!player.archipelagoLockedPicks.has("unique")) {
+            assignUniquePropositions(player, portalSynergies) // Archipelago: needs "Unique Picks"
+          }
         } else {
           assignStarters(player, state, portalSynergies)
         }

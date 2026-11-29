@@ -2,6 +2,14 @@ import type { Item } from "../enum/Item"
 import type { Pkm } from "../enum/Pokemon"
 import type { Synergy } from "../enum/Synergy"
 
+/** Pick stages an Archipelago item has to unlock ("Additional Picks", "Unique Picks", "Legendary Picks"). */
+export type ArchipelagoPick = "additional" | "unique" | "legendary"
+export const ArchipelagoPicks: ArchipelagoPick[] = [
+  "additional",
+  "unique",
+  "legendary"
+]
+
 /** Sent by the browser's Archipelago client: what the player's received items unlock. */
 export interface IArchipelagoUnlocks {
   /** Base (first stage) Pokemon of every shop family the player may be offered. */
@@ -10,6 +18,8 @@ export interface IArchipelagoUnlocks {
   lockedShopSlots?: number
   /** Progressive upgrades: max levels still locked (0 to 2). */
   lockedLevels?: number
+  /** Pick stages still locked: no proposition is made for them. */
+  lockedPicks?: ArchipelagoPick[]
 }
 
 /** Filler and trap items, sent by the browser so each one is applied exactly once. */
@@ -50,4 +60,6 @@ export interface IArchipelagoProgress {
   crafted?: Item[]
   /** The player was knocked out; byDeathLink when a received DeathLink did it. */
   knockedOut?: { byDeathLink: boolean }
+  /** The player's final rank in this game (1 for a win). Resent after a reconnection. */
+  rank?: number
 }

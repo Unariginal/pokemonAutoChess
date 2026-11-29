@@ -181,6 +181,20 @@ class DeathLinkDamage(Range):
     default = 50
 
 
+class RegionalFamilies(DefaultOnToggle):
+    """Family mode only: regional Pokemon families (they only show up on maps of their region) are items
+    too. Turned off, they are always available. In the other modes they come with their synergy or rarity."""
+
+    display_name = "Regional Families"
+
+
+class PickItems(DefaultOnToggle):
+    """The additional picks, the stage 10 unique picks and the stage 20 legendary picks each need an item
+    ("Additional Picks", "Unique Picks", "Legendary Picks"). Without it, that stage offers nothing."""
+
+    display_name = "Pick Items"
+
+
 class LogicDifficulty(Choice):
     """How many Pokemon the logic expects you to have before a check counts as reachable.
     easy: more Pokemon than normal. hard: fewer."""
@@ -220,6 +234,8 @@ class PACOptions(PerGameCommonOptions):
     craft_checks: CraftChecks
     evolve_checks: EvolveChecks
     progressive_upgrades: ProgressiveUpgrades
+    regional_families: RegionalFamilies
+    pick_items: PickItems
     logic_difficulty: LogicDifficulty
     trap_percentage: TrapPercentage
     death_link: DeathLink
@@ -227,7 +243,10 @@ class PACOptions(PerGameCommonOptions):
 
 
 option_groups = [
-    OptionGroup("Unlocks", [UnlockMode, StartingFamilies, StartingSynergies, ProgressiveUpgrades]),
+    OptionGroup(
+        "Unlocks",
+        [UnlockMode, StartingFamilies, StartingSynergies, ProgressiveUpgrades, RegionalFamilies, PickItems],
+    ),
     OptionGroup("Goal", [Goal, GoalWins, BadgesRequired, SynergyMasterTier, SynergyMasterCount, EvolutionsRequired]),
     OptionGroup(
         "Checks",

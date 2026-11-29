@@ -56,12 +56,16 @@ BADGES: List[str] = _raw["badges"]
 FILLER: List[str] = _raw["filler"]
 TRAPS: List[str] = _raw["traps"]
 PROGRESSIVE: List[str] = _raw["progressive"]
+PICKS: List[str] = _raw["picks"]
 
 FAMILIES: List[Family] = [
     Family(f["key"], f["name"], f["rarity"], tuple(f["types"]), f["evolve_target"], i)
     for i, f in enumerate(_raw["families"])
 ]
 FAMILIES_BY_ITEM: Dict[str, Family] = {f.item_name: f for f in FAMILIES}
+
+# Regional families only show up on maps of their region, so the logic never counts on them.
+REGIONAL_FAMILY_ITEMS: List[str] = [f["item"] for f in _raw["regional_families"]]
 
 ALL_SYNERGIES: List[Synergy] = [
     Synergy(s["key"], s["name"], tuple(s["thresholds"]), s["shop_families"]) for s in _raw["synergies"]

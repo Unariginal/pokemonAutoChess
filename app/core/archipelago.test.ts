@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import pacData from "../../archipelago/pokemon_auto_chess/data/pac_data.json"
-import Shop, { RegularShopPokemons } from "../models/shop"
+import Shop, { RegionalShopPokemons, RegularShopPokemons } from "../models/shop"
 import { Transfer } from "../types"
 import { Rarity } from "../types/enum/Game"
 import { Item } from "../types/enum/Item"
@@ -20,7 +20,12 @@ test("sanitizeArchipelagoUnlocks keeps only regular shop families", () => {
     sanitizeArchipelagoUnlocks({
       families: [Pkm.CHARMANDER, Pkm.CHARMANDER, Pkm.CHARIZARD, Pkm.MEWTWO, 3]
     }),
-    { families: [Pkm.CHARMANDER], lockedShopSlots: 0, lockedLevels: 0 }
+    {
+      families: [Pkm.CHARMANDER],
+      lockedShopSlots: 0,
+      lockedLevels: 0,
+      lockedPicks: []
+    }
   )
 })
 
@@ -123,7 +128,7 @@ test("unlock payloads clamp progressive steps", () => {
       lockedShopSlots: 9,
       lockedLevels: -3
     }),
-    { families: [], lockedShopSlots: 2, lockedLevels: 0 }
+    { families: [], lockedShopSlots: 2, lockedLevels: 0, lockedPicks: [] }
   )
 })
 
@@ -170,6 +175,54 @@ test("a DeathLink that empties the player's life is reported as such", () => {
     source: "Someone"
   })
   assert.equal(player.life, -10)
-  tracker.onKnockedOut(player as never)
-  assert.deepEqual(sent, [{ knockedOut: { byDeathLink: true } }])
+  Object.assign(player, { alive: false, rank: 8 }) // the death check after the fight
+  tracker.onRankDecided(player as never)
+  assert.deepEqual(sent, [{ rank: 8, knockedOut: { byDeathLink: true } }])
+})
+
+test("regional families are accepted and allowed without joining the main pools", () => {
+  assert.ok(RegionalShopPokemons.has(Pkm.MUDKIP))
+  assert.ok(!RegularShopPokemons.has(Pkm.MUDKIP))
+  assert.deepEqual(
+    sanitizeArchipelagoUnlocks({
+      families: [Pkm.MUDKIP],
+      lockedPicks: ["legendary", "nope"]
+    }),
+    {
+      families: [Pkm.MUDKIP],
+      lockedShopSlots: 0,
+      lockedLevels: 0,
+      lockedPicks: ["legendary"]
+    }
+  )
+  const shop = new Shop()
+  shop.restrictToFamilies([Pkm.CHARMANDER])
+  const before = shop.commonPool.length
+  assert.ok(!shop.isAllowed(Pkm.MUDKIP))
+  shop.allowFamilies([Pkm.MUDKIP])
+  assert.ok(shop.isAllowed(Pkm.MUDKIP))
+  assert.equal(shop.commonPool.length, before)
+})
+
+test("a final rank that can't be delivered is resent after a reconnection", () => {
+  const sent: unknown[] = []
+  let connected = false
+  const client = { send: (_: string, payload: unknown) => sent.push(payload) }
+  const tracker = new ArchipelagoTracker(() =>
+    connected ? (client as never) : undefined
+  )
+  tracker.addPlayer("p1")
+  let scheduled: (() => void) | null = null
+  const clock = { setTimeout: (callback: () => void) => (scheduled = callback) }
+
+  tracker.onRankDecided({ id: "p1", alive: true, rank: 1 } as never)
+  assert.equal(sent.length, 0)
+  connected = true
+  tracker.resendLater("p1", clock)
+  ;(scheduled as unknown as () => void)()
+  assert.deepEqual(sent, [{ rank: 1 }])
+
+  scheduled = null
+  tracker.resendLater("p1", clock)
+  assert.equal(scheduled, null, "nothing left to resend")
 })

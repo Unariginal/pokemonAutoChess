@@ -65,7 +65,8 @@ import { type Pokemon, PokemonClasses } from "./colyseus-models/pokemon"
 import { getPokemonBaseline } from "./pokemon-factory"
 import {
   getPokemonData,
-  getRegularsTier1
+  getRegularsTier1,
+  PRECOMPUTED_REGIONAL_MONS
 } from "./precomputed/precomputed-pokemon-data"
 import { PRECOMPUTED_POKEMONS_PER_RARITY } from "./precomputed/precomputed-rarity"
 
@@ -198,6 +199,31 @@ export function isShopSlotLocked(player: Player, shopIndex: number): boolean {
   )
 }
 
+const RegionalVariantPokemons = new Set<Pkm>(
+  Object.values(PkmRegionalVariants).flat() as Pkm[]
+)
+
+/**
+ * The first stage of every regional family. They only join a player's shop on maps of their
+ * region; regional variants (Alolan Rattata...) aren't listed, they come with their base family.
+ */
+export const RegionalShopPokemons: ReadonlySet<Pkm> = new Set(
+  PRECOMPUTED_REGIONAL_MONS.filter((p) => {
+    const { stars, rarity } = getPokemonData(p)
+    return (
+      stars === 1 &&
+      !RegionalVariantPokemons.has(p) &&
+      (ShopRarities as readonly Rarity[]).includes(rarity)
+    )
+  })
+)
+
+/** Every family an Archipelago item can unlock. */
+export const ArchipelagoFamilies: ReadonlySet<Pkm> = new Set([
+  ...RegularShopPokemons,
+  ...RegionalShopPokemons
+])
+
 export default class Shop {
   commonPool: Pkm[] = [] as Pkm[]
   uncommonPool: Pkm[] = [] as Pkm[]
@@ -242,7 +268,7 @@ export default class Shop {
   /** Archipelago: limit the shop to these families. Anything else is removed from the pools. */
   restrictToFamilies(families: Iterable<Pkm>) {
     this.allowedFamilies = new Set(
-      [...families].filter((p) => RegularShopPokemons.has(p))
+      [...families].filter((p) => ArchipelagoFamilies.has(p))
     )
     for (const rarity of ShopRarities) {
       const pool = this.getPool(rarity)!
@@ -256,9 +282,10 @@ export default class Shop {
   allowFamilies(families: Iterable<Pkm>) {
     if (!this.allowedFamilies) return
     for (const pkm of families) {
-      if (!RegularShopPokemons.has(pkm) || this.allowedFamilies.has(pkm))
+      if (!ArchipelagoFamilies.has(pkm) || this.allowedFamilies.has(pkm))
         continue
       this.allowedFamilies.add(pkm)
+      if (RegionalShopPokemons.has(pkm)) continue // regional pools follow the player's map
       const { rarity } = getPokemonData(pkm)
       const pool = this.getPool(rarity)
       if (pool) pool.push(...Array(getPoolSize(rarity, 3)).fill(pkm))
@@ -472,8 +499,8 @@ export default class Shop {
     const candidates = (this.getPool(rarity) ?? [])
       .concat(
         (this.getRegionalPool(rarity, player) ?? []).filter(
-          // Archipelago: regional Pokemon aren't items yet, so they stay out of restricted shops
-          () => this.allowedFamilies === null
+          // Archipelago: regional families need their own item
+          (p) => this.isAllowed(p)
         )
       )
       .map((pkm) => {

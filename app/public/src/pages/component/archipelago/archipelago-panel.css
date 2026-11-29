@@ -19,4 +19,76 @@
 .archipelago-panel .hint {
   opacity: 0.8;
   font-size: 0.9em;
+  margin: 0;
+}
+
+.archipelago-tabs {
+  min-width: min(28em, 80vw);
+}
+
+.archipelago-list,
+.archipelago-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.archipelago-list ul,
+.archipelago-messages ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.archipelago-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.1em 0;
+}
+
+.archipelago-list li.locked {
+  opacity: 0.45;
+}
+
+.archipelago-list .tag {
+  opacity: 0.7;
+  font-size: 0.85em;
+}
+
+.archipelago-panel label.archipelago-toggle {
+  flex-direction: row;
+  align-items: center;
+}
+
+.archipelago-messages li {
+  padding: 0.1em 0;
+  word-break: break-word;
+}
+
+.archipelago-messages form {
+  display: flex;
+  gap: 0.5em;
+}
+
+.archipelago-messages form input {
+  flex: 1;
+}
+
+#root .game-archipelago {
+  right: 1vw;
+  top: 12vh;
+  color: var(--color-fg-primary);
+  z-index: 100;
+}
+
+.game-archipelago.maximized {
+  width: min(30em, 90vw);
+}
+
+.game-archipelago .draggable-window-content {
+  max-height: 70vh;
+  overflow-y: auto;
 }

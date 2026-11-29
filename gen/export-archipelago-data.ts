@@ -15,7 +15,8 @@ import { SynergyTiersThresholds } from "../app/config/game/synergies"
 import { PVEStages } from "../app/models/pve-stages"
 import {
   getPokemonData,
-  getRegularsTier1
+  getRegularsTier1,
+  PRECOMPUTED_REGIONAL_MONS
 } from "../app/models/precomputed/precomputed-pokemon-data"
 import { PRECOMPUTED_POKEMONS_PER_RARITY } from "../app/models/precomputed/precomputed-rarity"
 import { precomputedPokemonsImplemented } from "../app/models/precomputed/precomputed-pokemons"
@@ -25,7 +26,11 @@ import {
   ItemComponentsNoFossilOrScarf
 } from "../app/types/enum/Item"
 import { Rarity } from "../app/types/enum/Game"
-import { type Pkm, PkmFamily } from "../app/types/enum/Pokemon"
+import {
+  type Pkm,
+  PkmFamily,
+  PkmRegionalVariants
+} from "../app/types/enum/Pokemon"
 import { Synergy } from "../app/types/enum/Synergy"
 
 const OUTPUT = join(
@@ -91,6 +96,40 @@ const families = SHOP_RARITIES.flatMap((rarity) =>
   })
 )
 
+// --- Regional families ----------------------------------------------------
+// Regional Pokemon only show up in the shop on maps of their region. Regional variants
+// (Alolan Rattata...) come with their base family, so only the other regionals are listed.
+
+const regionalVariants = new Set<Pkm>(
+  Object.values(PkmRegionalVariants).flat() as Pkm[]
+)
+const takenNames = new Set(families.map((f) => f.name))
+const regionalFamilies = PRECOMPUTED_REGIONAL_MONS.filter((p) => {
+  const { stars, rarity } = getPokemonData(p)
+  return (
+    stars === 1 &&
+    !regionalVariants.has(p) &&
+    (SHOP_RARITIES as readonly Rarity[]).includes(rarity)
+  )
+}).map((base) => {
+  const { rarity } = getPokemonData(base)
+  const types = new Set<Synergy>()
+  for (const member of membersByFamily.get(PkmFamily[base]) ?? [base]) {
+    getPokemonData(member).types.forEach((t) => types.add(t))
+  }
+  let name = pkmName(base)
+  if (takenNames.has(name)) {
+    // several forms share a name (Burmy, Shellos...): tell them apart by their key
+    name = base
+      .toLowerCase()
+      .split("_")
+      .map((w) => w[0].toUpperCase() + w.slice(1))
+      .join(" ")
+  }
+  takenNames.add(name)
+  return { key: base as string, name, rarity, types: [...types].sort() }
+})
+
 // --- Synergies ------------------------------------------------------------
 
 const synergies = (Object.values(Synergy) as Synergy[]).map((s) => ({
@@ -144,7 +183,9 @@ const ITEM_BLOCKS = {
   goal: 3,
   filler: 4,
   trap: 5,
-  progressive: 6
+  progressive: 6,
+  regional: 7,
+  picks: 8
 } as const
 const LOCATION_BLOCKS = {
   stage: 0,
@@ -208,6 +249,7 @@ const FILLER = [
 ]
 const TRAPS = ["Magikarp Shop Trap", "Shop Lock Trap", "Gold Tax Trap"]
 const PROGRESSIVE = ["Progressive Shop Slot", "Progressive Max Level"]
+const PICKS = ["Additional Picks", "Unique Picks", "Legendary Picks"]
 
 export const itemNames: Array<[string, number]> = [
   ...families.map(
@@ -220,7 +262,11 @@ export const itemNames: Array<[string, number]> = [
   ...BADGES.map((b) => [b, ITEM_BLOCKS.goal] as [string, number]),
   ...FILLER.map((b) => [b, ITEM_BLOCKS.filler] as [string, number]),
   ...TRAPS.map((b) => [b, ITEM_BLOCKS.trap] as [string, number]),
-  ...PROGRESSIVE.map((b) => [b, ITEM_BLOCKS.progressive] as [string, number])
+  ...PROGRESSIVE.map((b) => [b, ITEM_BLOCKS.progressive] as [string, number]),
+  ...regionalFamilies.map(
+    (f) => [familyItem(f.name), ITEM_BLOCKS.regional] as [string, number]
+  ),
+  ...PICKS.map((b) => [b, ITEM_BLOCKS.picks] as [string, number])
 ]
 
 const locationNames: Array<[string, number]> = [
@@ -308,6 +354,11 @@ const output = {
   filler: FILLER,
   traps: TRAPS,
   progressive: PROGRESSIVE,
+  picks: PICKS,
+  regional_families: regionalFamilies.map((f) => ({
+    ...f,
+    item: familyItem(f.name)
+  })),
   // Exact Archipelago names are written out so the game client never has to rebuild them.
   families: families.map((f) => ({
     ...f,

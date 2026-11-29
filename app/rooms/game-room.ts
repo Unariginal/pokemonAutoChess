@@ -883,6 +883,7 @@ export default class GameRoom extends Room<{ state: GameState }> {
       throw "Account banned"
     }
     this.dispatcher.dispatch(new OnJoinCommand(), { client })
+    this.archipelago?.resendLater(client.auth.uid, this.clock)
     const pendingGame = await getPendingGame(this.presence, client.auth.uid)
     if (pendingGame?.gameId === this.roomId) {
       // user reconnected without reconnection token (new browser/machine/session)
@@ -956,6 +957,7 @@ export default class GameRoom extends Room<{ state: GameState }> {
     clearPendingGame(this.presence, client.auth.uid)
     this.publishPendingGame(client.auth.uid, null)
     this.dispatcher.dispatch(new OnJoinCommand(), { client })
+    this.archipelago?.resendLater(client.auth.uid, this.clock)
   }
 
   async onLeave(client: Client, code: number) {

@@ -6,6 +6,10 @@ You play a series of solo games against bots in the Archipelago game mode. Your 
 only a few Pokemon, and the rest are unlocked by items found across the multiworld. Depending on
 your options, an item unlocks one evolution family, every family of a synergy, or a whole rarity tier.
 
+Regional Pokemon (the ones that only show up on maps of their region) are items too in family mode.
+In the other modes they come with their synergy or rarity. With Pick Items on, the additional picks,
+the stage 10 unique picks and the stage 20 legendary picks each need their own item.
+
 ## What counts as a check?
 
 - Reaching a stage, and beating PvE rounds

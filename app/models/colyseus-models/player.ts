@@ -1,4 +1,5 @@
 import { ArraySchema, MapSchema, Schema, type, view } from "@colyseus/schema"
+import type { ArchipelagoPick } from "../../types/interfaces/Archipelago"
 import {
   AdditionalPicksStages,
   BOARD_HEIGHT,
@@ -137,6 +138,8 @@ export default class Player extends Schema implements IPlayer {
   archipelagoLockedLevels = 0
   /** Archipelago: the Shop Lock Trap blocks rerolling and unlocking the shop before this stage. */
   archipelagoShopLockedUntilStage = 0
+  /** Archipelago: pick stages that give no proposition until their item is found. */
+  archipelagoLockedPicks = new Set<ArchipelagoPick>()
   @type("uint8") streak: number = 0
   @type("uint8") maxInterest: number = 5
   @type("uint8") interest: number = 0

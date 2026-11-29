@@ -45,6 +45,407 @@
     "Progressive Shop Slot",
     "Progressive Max Level"
   ],
+  "picks": [
+    "Additional Picks",
+    "Unique Picks",
+    "Legendary Picks"
+  ],
+  "regional_families": [
+    {
+      "key": "BAGON",
+      "name": "Bagon",
+      "rarity": "UNCOMMON",
+      "types": [
+        "DRAGON",
+        "FLYING",
+        "MONSTER"
+      ],
+      "item": "Bagon Family"
+    },
+    {
+      "key": "BLIPBUG",
+      "name": "Blipbug",
+      "rarity": "COMMON",
+      "types": [
+        "BUG",
+        "FLYING",
+        "PSYCHIC"
+      ],
+      "item": "Blipbug Family"
+    },
+    {
+      "key": "BUNEARY",
+      "name": "Buneary",
+      "rarity": "RARE",
+      "types": [
+        "FIGHTING",
+        "NORMAL"
+      ],
+      "item": "Buneary Family"
+    },
+    {
+      "key": "BURMY_PLANT",
+      "name": "Burmy (Plant)",
+      "rarity": "RARE",
+      "types": [
+        "BUG",
+        "FLYING",
+        "GRASS"
+      ],
+      "item": "Burmy (Plant) Family"
+    },
+    {
+      "key": "BURMY_SANDY",
+      "name": "Burmy (Sandy)",
+      "rarity": "RARE",
+      "types": [
+        "BUG",
+        "GROUND"
+      ],
+      "item": "Burmy (Sandy) Family"
+    },
+    {
+      "key": "BURMY_TRASH",
+      "name": "Burmy (Trash)",
+      "rarity": "RARE",
+      "types": [
+        "ARTIFICIAL",
+        "BUG"
+      ],
+      "item": "Burmy (Trash) Family"
+    },
+    {
+      "key": "CETODDLE",
+      "name": "Cetoddle",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FIELD",
+        "ICE",
+        "SOUND"
+      ],
+      "item": "Cetoddle Family"
+    },
+    {
+      "key": "CHERUBI",
+      "name": "Cherubi",
+      "rarity": "EPIC",
+      "types": [
+        "FLORA",
+        "GOURMET",
+        "LIGHT"
+      ],
+      "item": "Cherubi Family"
+    },
+    {
+      "key": "CHIMCHAR",
+      "name": "Chimchar",
+      "rarity": "COMMON",
+      "types": [
+        "FIGHTING",
+        "FIRE",
+        "HUMAN"
+      ],
+      "item": "Chimchar Family"
+    },
+    {
+      "key": "CLEFFA",
+      "name": "Cleffa",
+      "rarity": "UNCOMMON",
+      "types": [
+        "BABY",
+        "FAIRY",
+        "LIGHT",
+        "NORMAL"
+      ],
+      "item": "Cleffa Family"
+    },
+    {
+      "key": "CORSOLA",
+      "name": "Corsola",
+      "rarity": "EPIC",
+      "types": [
+        "AQUATIC",
+        "GHOST",
+        "ROCK"
+      ],
+      "item": "Corsola Family"
+    },
+    {
+      "key": "CUTIEFLY",
+      "name": "Cutiefly",
+      "rarity": "RARE",
+      "types": [
+        "BUG",
+        "FAIRY",
+        "FLORA"
+      ],
+      "item": "Cutiefly Family"
+    },
+    {
+      "key": "DODUO",
+      "name": "Doduo",
+      "rarity": "EPIC",
+      "types": [
+        "FLYING",
+        "NORMAL",
+        "WILD"
+      ],
+      "item": "Doduo Family"
+    },
+    {
+      "key": "DROWZEE",
+      "name": "Drowzee",
+      "rarity": "EPIC",
+      "types": [
+        "HUMAN",
+        "MONSTER",
+        "PSYCHIC"
+      ],
+      "item": "Drowzee Family"
+    },
+    {
+      "key": "GALAR_CORSOLA",
+      "name": "Galarian Corsola",
+      "rarity": "EPIC",
+      "types": [
+        "AQUATIC",
+        "GHOST",
+        "ROCK"
+      ],
+      "item": "Galarian Corsola Family"
+    },
+    {
+      "key": "GOSSIFLEUR",
+      "name": "Gossifleur",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FLORA",
+        "SOUND"
+      ],
+      "item": "Gossifleur Family"
+    },
+    {
+      "key": "IMPIDIMP",
+      "name": "Impidimp",
+      "rarity": "UNCOMMON",
+      "types": [
+        "DARK",
+        "FAIRY",
+        "HUMAN"
+      ],
+      "item": "Impidimp Family"
+    },
+    {
+      "key": "JANGMO_O",
+      "name": "Jangmo-o",
+      "rarity": "EPIC",
+      "types": [
+        "DRAGON",
+        "FIGHTING",
+        "SOUND"
+      ],
+      "item": "Jangmo-o Family"
+    },
+    {
+      "key": "LARVESTA",
+      "name": "Larvesta",
+      "rarity": "EPIC",
+      "types": [
+        "BUG",
+        "FIRE"
+      ],
+      "item": "Larvesta Family"
+    },
+    {
+      "key": "LOTAD",
+      "name": "Lotad",
+      "rarity": "RARE",
+      "types": [
+        "AQUATIC",
+        "GRASS",
+        "SOUND"
+      ],
+      "item": "Lotad Family"
+    },
+    {
+      "key": "MUDKIP",
+      "name": "Mudkip",
+      "rarity": "COMMON",
+      "types": [
+        "GROUND",
+        "WATER"
+      ],
+      "item": "Mudkip Family"
+    },
+    {
+      "key": "NUMEL",
+      "name": "Numel",
+      "rarity": "EPIC",
+      "types": [
+        "FIELD",
+        "FIRE",
+        "GROUND"
+      ],
+      "item": "Numel Family"
+    },
+    {
+      "key": "PIDGEY",
+      "name": "Pidgey",
+      "rarity": "COMMON",
+      "types": [
+        "FLYING",
+        "NORMAL"
+      ],
+      "item": "Pidgey Family"
+    },
+    {
+      "key": "PIDOVE",
+      "name": "Pidove",
+      "rarity": "COMMON",
+      "types": [
+        "FLYING",
+        "NORMAL"
+      ],
+      "item": "Pidove Family"
+    },
+    {
+      "key": "ROOKIDEE",
+      "name": "Rookidee",
+      "rarity": "RARE",
+      "types": [
+        "FLYING",
+        "STEEL"
+      ],
+      "item": "Rookidee Family"
+    },
+    {
+      "key": "RUFFLET",
+      "name": "Rufflet",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FLYING",
+        "WILD"
+      ],
+      "item": "Rufflet Family"
+    },
+    {
+      "key": "SEEDOT",
+      "name": "Seedot",
+      "rarity": "COMMON",
+      "types": [
+        "DARK",
+        "GRASS"
+      ],
+      "item": "Seedot Family"
+    },
+    {
+      "key": "SHELLOS_EAST_SEA",
+      "name": "Shellos (East Sea)",
+      "rarity": "EPIC",
+      "types": [
+        "AMORPHOUS",
+        "AQUATIC",
+        "ROCK"
+      ],
+      "item": "Shellos (East Sea) Family"
+    },
+    {
+      "key": "SHELLOS_WEST_SEA",
+      "name": "Shellos (West Sea)",
+      "rarity": "EPIC",
+      "types": [
+        "AMORPHOUS",
+        "GROUND",
+        "WATER"
+      ],
+      "item": "Shellos (West Sea) Family"
+    },
+    {
+      "key": "SIZZLIPEDE",
+      "name": "Sizzlipede",
+      "rarity": "UNCOMMON",
+      "types": [
+        "BUG",
+        "FIRE"
+      ],
+      "item": "Sizzlipede Family"
+    },
+    {
+      "key": "SLAKOTH",
+      "name": "Slakoth",
+      "rarity": "EPIC",
+      "types": [
+        "FIELD",
+        "NORMAL"
+      ],
+      "item": "Slakoth Family"
+    },
+    {
+      "key": "SNOVER",
+      "name": "Snover",
+      "rarity": "EPIC",
+      "types": [
+        "GRASS",
+        "ICE",
+        "MONSTER"
+      ],
+      "item": "Snover Family"
+    },
+    {
+      "key": "SPOINK",
+      "name": "Spoink",
+      "rarity": "RARE",
+      "types": [
+        "FIELD",
+        "PSYCHIC"
+      ],
+      "item": "Spoink Family"
+    },
+    {
+      "key": "STARLY",
+      "name": "Starly",
+      "rarity": "COMMON",
+      "types": [
+        "FLYING",
+        "NORMAL"
+      ],
+      "item": "Starly Family"
+    },
+    {
+      "key": "TOXEL",
+      "name": "Toxel",
+      "rarity": "RARE",
+      "types": [
+        "BABY",
+        "ELECTRIC",
+        "POISON",
+        "SOUND"
+      ],
+      "item": "Toxel Family"
+    },
+    {
+      "key": "TYNAMO",
+      "name": "Tynamo",
+      "rarity": "UNCOMMON",
+      "types": [
+        "AMORPHOUS",
+        "AQUATIC",
+        "ELECTRIC"
+      ],
+      "item": "Tynamo Family"
+    },
+    {
+      "key": "VAROOM",
+      "name": "Varoom",
+      "rarity": "UNCOMMON",
+      "types": [
+        "ARTIFICIAL",
+        "POISON",
+        "STEEL"
+      ],
+      "item": "Varoom Family"
+    }
+  ],
   "families": [
     {
       "key": "CHARMANDER",
@@ -2321,7 +2722,47 @@
     "Shop Lock Trap": 1346504274,
     "Gold Tax Trap": 1346504275,
     "Progressive Shop Slot": 1346514273,
-    "Progressive Max Level": 1346514274
+    "Progressive Max Level": 1346514274,
+    "Bagon Family": 1346524273,
+    "Blipbug Family": 1346524274,
+    "Buneary Family": 1346524275,
+    "Burmy (Plant) Family": 1346524276,
+    "Burmy (Sandy) Family": 1346524277,
+    "Burmy (Trash) Family": 1346524278,
+    "Cetoddle Family": 1346524279,
+    "Cherubi Family": 1346524280,
+    "Chimchar Family": 1346524281,
+    "Cleffa Family": 1346524282,
+    "Corsola Family": 1346524283,
+    "Cutiefly Family": 1346524284,
+    "Doduo Family": 1346524285,
+    "Drowzee Family": 1346524286,
+    "Galarian Corsola Family": 1346524287,
+    "Gossifleur Family": 1346524288,
+    "Impidimp Family": 1346524289,
+    "Jangmo-o Family": 1346524290,
+    "Larvesta Family": 1346524291,
+    "Lotad Family": 1346524292,
+    "Mudkip Family": 1346524293,
+    "Numel Family": 1346524294,
+    "Pidgey Family": 1346524295,
+    "Pidove Family": 1346524296,
+    "Rookidee Family": 1346524297,
+    "Rufflet Family": 1346524298,
+    "Seedot Family": 1346524299,
+    "Shellos (East Sea) Family": 1346524300,
+    "Shellos (West Sea) Family": 1346524301,
+    "Sizzlipede Family": 1346524302,
+    "Slakoth Family": 1346524303,
+    "Snover Family": 1346524304,
+    "Spoink Family": 1346524305,
+    "Starly Family": 1346524306,
+    "Toxel Family": 1346524307,
+    "Tynamo Family": 1346524308,
+    "Varoom Family": 1346524309,
+    "Additional Picks": 1346534273,
+    "Unique Picks": 1346534274,
+    "Legendary Picks": 1346534275
   },
   "location_ids": {
     "Reach Stage 5": 1346454273,

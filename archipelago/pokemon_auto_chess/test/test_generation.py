@@ -14,6 +14,24 @@ class TestSynergyMode(PACTestBase):
     options = {"unlock_mode": "synergy", "goal": "synergy_master"}
 
 
+class TestRegionalAndPicks(PACTestBase):
+    options = {"unlock_mode": "family", "regional_families": True, "pick_items": True}
+
+    def test_items_in_pool(self) -> None:
+        names = {i.name for i in self.multiworld.itempool if i.player == self.player}
+        self.assertIn("Legendary Picks", names)
+        self.assertTrue(names & self.world.item_name_groups["Regional Families"])
+
+
+class TestNoRegionalItemsOutsideFamilyMode(PACTestBase):
+    options = {"unlock_mode": "synergy", "regional_families": True, "pick_items": False}
+
+    def test_items_not_in_pool(self) -> None:
+        names = {i.name for i in self.multiworld.itempool if i.player == self.player}
+        self.assertNotIn("Legendary Picks", names)
+        self.assertFalse(names & self.world.item_name_groups["Regional Families"])
+
+
 class TestRarityMode(PACTestBase):
     options = {"unlock_mode": "rarity", "goal": "full_evolutions"}
 

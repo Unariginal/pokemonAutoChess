@@ -1391,6 +1391,7 @@ export class OnUpdatePhaseCommand extends Command<GameRoom> {
         if (client) {
           client.send(Transfer.FINAL_RANK, 1)
         }
+        this.room.archipelago?.onRankDecided(winner)
       }
       this.clock.setTimeout(() => {
         // dispose the room automatically after 30 seconds
@@ -1501,7 +1502,7 @@ export class OnUpdatePhaseCommand extends Command<GameRoom> {
       if (client) {
         client.send(Transfer.FINAL_RANK, player.rank)
       }
-      this.room.archipelago?.onKnockedOut(player)
+      this.room.archipelago?.onRankDecided(player)
     })
   }
 
@@ -1537,7 +1538,7 @@ export class OnUpdatePhaseCommand extends Command<GameRoom> {
             : this.room.additionalEpicPool
       let remainingAddPicks = 8
       this.state.players.forEach((player: Player) => {
-        if (!player.isBot) {
+        if (!player.isBot && !player.archipelagoLockedPicks.has("additional")) {
           const items = pickNRandomIn(ItemComponentsNoScarf, 3).map((item) =>
             item === Item.FOSSIL_STONE ? pickRandomIn(FossilStones) : item
           )
@@ -1573,7 +1574,8 @@ export class OnUpdatePhaseCommand extends Command<GameRoom> {
 
       repeat(remainingAddPicks)(() => {
         const p = pool.pop()
-        if (p) {
+        // Archipelago: picks nobody made must not unlock families in the restricted shop
+        if (p && !this.state.shop.allowedFamilies) {
           this.state.shop.addAdditionalPokemon(p, this.state)
         }
       })

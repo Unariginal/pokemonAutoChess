@@ -5908,6 +5908,20 @@
 		},
 		"item_received": "{{item}} from {{player}}",
 		"item_applied": "Applied: {{item}}",
-		"death_received": "DeathLink from {{player}}: -{{damage}} HP"
+		"death_received": "DeathLink from {{player}}: -{{damage}} HP",
+		"tabs": {
+			"status": "Status",
+			"families": "Families",
+			"checks": "Checks",
+			"messages": "Messages"
+		},
+		"reconnecting": "Reconnecting to your Archipelago server...",
+		"server_hint": "Use the address and port shown on your room's page, like archipelago.gg:12345.",
+		"show_locked": "Show locked families",
+		"regional": "Regional",
+		"search": "Search",
+		"checks_left": "{{count}} checks left",
+		"say_placeholder": "Chat, or a command like !hint",
+		"send": "Send"
 	}
 }

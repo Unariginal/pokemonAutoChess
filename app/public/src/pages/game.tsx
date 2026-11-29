@@ -99,6 +99,7 @@ import {
 } from "../stores/NetworkStore"
 import GameAtlas from "./component/game/game-atlas"
 import GameChoice from "./component/game/game-choice"
+import GameArchipelago from "./component/game/game-archipelago"
 import GameDebugPanel from "./component/game/game-debug-panel"
 import GameDpsMeter from "./component/game/game-dps-meter"
 import GameExpeditions from "./component/game/game-expeditions"
@@ -1262,6 +1263,7 @@ export default function Game() {
           <GameAtlas />
           <GameToasts />
           {!spectate && <GameDebugPanel />}
+          {!spectate && <GameArchipelago />}
           {currentGameEvent === GameEvent.EXPEDITIONS && !spectate && (
             <GameExpeditions />
           )}

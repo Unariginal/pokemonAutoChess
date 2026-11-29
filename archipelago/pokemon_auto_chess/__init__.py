@@ -22,8 +22,10 @@ from .gamedata import (
     ITEM_IDS,
     LOCATION_IDS,
     MAX_WIN_CHECKS,
+    PICKS,
     PROGRESSIVE,
     PVE_STAGES,
+    REGIONAL_FAMILY_ITEMS,
     STAGE_CHECKS,
     SYNERGIES,
     TRAPS,
@@ -68,6 +70,8 @@ def _item_groups() -> Dict[str, set]:
         "Badges": set(BADGES),
         "Filler": set(FILLER),
         "Traps": set(TRAPS),
+        "Regional Families": set(REGIONAL_FAMILY_ITEMS),
+        "Picks": set(PICKS),
     }
     for rarity in ("COMMON", "UNCOMMON", "RARE", "EPIC", "ULTRA"):
         groups[f"{rarity.title()} Families"] = {f.item_name for f in FAMILIES if f.rarity == rarity}
@@ -161,6 +165,9 @@ class PACWorld(World):
             classification = ItemClassification.filler
         elif name in TRAPS:
             classification = ItemClassification.trap
+        elif name in PICKS or name in REGIONAL_FAMILY_ITEMS:
+            # extra power the logic never counts on
+            classification = ItemClassification.useful
         else:
             classification = ItemClassification.progression
         return PACItem(name, classification, self.item_name_to_id[name], self.player)
@@ -184,6 +191,10 @@ class PACWorld(World):
             pool += BADGES
         if self.options.progressive_upgrades:
             pool += [name for name in PROGRESSIVE for _ in range(2)]
+        if mode == UnlockMode.option_family and self.options.regional_families:
+            pool += REGIONAL_FAMILY_ITEMS
+        if self.options.pick_items:
+            pool += PICKS
         return pool
 
     def create_items(self) -> None:
@@ -276,6 +287,8 @@ class PACWorld(World):
                 "evolutions_required",
                 "max_stage",
                 "progressive_upgrades",
+                "regional_families",
+                "pick_items",
                 "death_link",
                 "death_link_damage",
             ),

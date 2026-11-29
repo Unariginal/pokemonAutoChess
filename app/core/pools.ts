@@ -104,6 +104,8 @@ export function assignStarters(
   } else if (state.townEncounter === TownEncounters.LOUDRED) {
     starterRarity = Rarity.RARE
   }
+  // Archipelago: the town encounter's rarity may have nothing unlocked yet
+  starterRarity = state.shop.getClosestAvailableRarity(starterRarity)
   const starterPool = state.shop.getPool(starterRarity) ?? state.shop.commonPool
   let allCandidates: PkmProposition[] = [...starterPool]
   //TODO: pick uncommon and rare sometimes
