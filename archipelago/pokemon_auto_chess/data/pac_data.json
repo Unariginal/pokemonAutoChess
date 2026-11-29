@@ -1,0 +1,2136 @@
+{
+  "generated_by": "gen/export-archipelago-data.ts",
+  "game_version": "7.0.0",
+  "max_level": 9,
+  "shop_rarities": [
+    "COMMON",
+    "UNCOMMON",
+    "RARE",
+    "EPIC",
+    "ULTRA"
+  ],
+  "stage_checks": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40
+  ],
+  "max_win_checks": 30,
+  "badges": [
+    "Boulder Badge",
+    "Cascade Badge",
+    "Thunder Badge",
+    "Rainbow Badge",
+    "Soul Badge",
+    "Marsh Badge",
+    "Volcano Badge",
+    "Earth Badge"
+  ],
+  "filler": [
+    "Bonus Gold",
+    "Free Reroll",
+    "Random Item Component",
+    "Bonus HP"
+  ],
+  "traps": [
+    "Magikarp Shop Trap",
+    "Shop Lock Trap",
+    "Gold Tax Trap"
+  ],
+  "progressive": [
+    "Progressive Shop Slot",
+    "Progressive Max Level"
+  ],
+  "families": [
+    {
+      "key": "CHARMANDER",
+      "name": "Charmander",
+      "rarity": "COMMON",
+      "types": [
+        "DRAGON",
+        "FIRE",
+        "FLYING"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SQUIRTLE",
+      "name": "Squirtle",
+      "rarity": "COMMON",
+      "types": [
+        "FIELD",
+        "WATER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "CATERPIE",
+      "name": "Caterpie",
+      "rarity": "COMMON",
+      "types": [
+        "AMORPHOUS",
+        "BUG",
+        "FLYING"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "WEEDLE",
+      "name": "Weedle",
+      "rarity": "COMMON",
+      "types": [
+        "BUG",
+        "FLYING",
+        "POISON"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "RATTATA",
+      "name": "Rattata",
+      "rarity": "COMMON",
+      "types": [
+        "NORMAL",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "SPEAROW",
+      "name": "Spearow",
+      "rarity": "COMMON",
+      "types": [
+        "FLYING",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "ZUBAT",
+      "name": "Zubat",
+      "rarity": "COMMON",
+      "types": [
+        "FLYING",
+        "POISON",
+        "SOUND"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "POLIWAG",
+      "name": "Poliwag",
+      "rarity": "COMMON",
+      "types": [
+        "AQUATIC",
+        "FIGHTING",
+        "SOUND",
+        "WATER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "GEODUDE",
+      "name": "Geodude",
+      "rarity": "COMMON",
+      "types": [
+        "GROUND",
+        "ROCK"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "PICHU",
+      "name": "Pichu",
+      "rarity": "COMMON",
+      "types": [
+        "BABY",
+        "ELECTRIC",
+        "FAIRY",
+        "PSYCHIC"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "MAREEP",
+      "name": "Mareep",
+      "rarity": "COMMON",
+      "types": [
+        "ELECTRIC",
+        "FIELD",
+        "LIGHT"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SWINUB",
+      "name": "Swinub",
+      "rarity": "COMMON",
+      "types": [
+        "GROUND",
+        "ICE"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "AZURILL",
+      "name": "Azurill",
+      "rarity": "COMMON",
+      "types": [
+        "BABY",
+        "FAIRY",
+        "WATER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "ARON",
+      "name": "Aron",
+      "rarity": "COMMON",
+      "types": [
+        "MONSTER",
+        "ROCK",
+        "STEEL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "LILLIPUP",
+      "name": "Lillipup",
+      "rarity": "COMMON",
+      "types": [
+        "FIELD",
+        "NORMAL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "KLINK",
+      "name": "Klink",
+      "rarity": "COMMON",
+      "types": [
+        "ARTIFICIAL",
+        "STEEL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "LITWICK",
+      "name": "Litwick",
+      "rarity": "COMMON",
+      "types": [
+        "FIRE",
+        "GHOST",
+        "LIGHT"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "CHESPIN",
+      "name": "Chespin",
+      "rarity": "COMMON",
+      "types": [
+        "FIGHTING",
+        "GRASS"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FENNEKIN",
+      "name": "Fennekin",
+      "rarity": "COMMON",
+      "types": [
+        "FIRE",
+        "HUMAN",
+        "PSYCHIC"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "GOOMY",
+      "name": "Goomy",
+      "rarity": "COMMON",
+      "types": [
+        "AMORPHOUS",
+        "AQUATIC",
+        "DRAGON",
+        "STEEL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SPRIGATITO",
+      "name": "Sprigatito",
+      "rarity": "COMMON",
+      "types": [
+        "DARK",
+        "FLORA",
+        "GRASS"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SMOLIV",
+      "name": "Smoliv",
+      "rarity": "COMMON",
+      "types": [
+        "GOURMET",
+        "GRASS",
+        "NORMAL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "NIDORANM",
+      "name": "Nidoran ♂",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FIELD",
+        "GROUND",
+        "POISON"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "MACHOP",
+      "name": "Machop",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FIGHTING",
+        "HUMAN"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "MAGNEMITE",
+      "name": "Magnemite",
+      "rarity": "UNCOMMON",
+      "types": [
+        "ELECTRIC",
+        "STEEL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "LICKITUNG",
+      "name": "Lickitung",
+      "rarity": "UNCOMMON",
+      "types": [
+        "GOURMET",
+        "NORMAL",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "HORSEA",
+      "name": "Horsea",
+      "rarity": "UNCOMMON",
+      "types": [
+        "DRAGON",
+        "WATER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "CYNDAQUIL",
+      "name": "Cyndaquil",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FIELD",
+        "FIRE",
+        "GHOST"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SPINARAK",
+      "name": "Spinarak",
+      "rarity": "UNCOMMON",
+      "types": [
+        "BUG",
+        "POISON",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "IGGLYBUFF",
+      "name": "Igglybuff",
+      "rarity": "UNCOMMON",
+      "types": [
+        "BABY",
+        "FAIRY",
+        "NORMAL",
+        "SOUND"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "AIPOM",
+      "name": "Aipom",
+      "rarity": "UNCOMMON",
+      "types": [
+        "NORMAL",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "TREECKO",
+      "name": "Treecko",
+      "rarity": "UNCOMMON",
+      "types": [
+        "GRASS",
+        "MONSTER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "DUSKULL",
+      "name": "Duskull",
+      "rarity": "UNCOMMON",
+      "types": [
+        "DARK",
+        "GHOST"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SPHEAL",
+      "name": "Spheal",
+      "rarity": "UNCOMMON",
+      "types": [
+        "AQUATIC",
+        "ICE"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "PIPLUP",
+      "name": "Piplup",
+      "rarity": "UNCOMMON",
+      "types": [
+        "ICE",
+        "STEEL",
+        "WATER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SEWADDLE",
+      "name": "Sewaddle",
+      "rarity": "UNCOMMON",
+      "types": [
+        "BUG",
+        "GRASS"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FLABEBE",
+      "name": "Flabébé (Pink)",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FAIRY",
+        "FLORA"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FLABEBE_YELLOW",
+      "name": "Flabébé (Yellow)",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FAIRY",
+        "FLORA"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FLABEBE_ORANGE",
+      "name": "Flabébé (Orange)",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FAIRY",
+        "FLORA"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FLABEBE_BLUE",
+      "name": "Flabébé (Blue)",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FAIRY",
+        "FLORA"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FLABEBE_WHITE",
+      "name": "Flabébé (White)",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FAIRY",
+        "FLORA"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "ESPURR",
+      "name": "Espurr",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FIELD",
+        "PSYCHIC",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "HATENNA",
+      "name": "Hatenna",
+      "rarity": "UNCOMMON",
+      "types": [
+        "FAIRY",
+        "PSYCHIC"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "QUAXLY",
+      "name": "Quaxly",
+      "rarity": "UNCOMMON",
+      "types": [
+        "AQUATIC",
+        "FIGHTING",
+        "FLYING"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "NACLI",
+      "name": "Nacli",
+      "rarity": "UNCOMMON",
+      "types": [
+        "GOURMET",
+        "ROCK"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "BULBASAUR",
+      "name": "Bulbasaur",
+      "rarity": "RARE",
+      "types": [
+        "FLORA",
+        "GRASS",
+        "POISON"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "ABRA",
+      "name": "Abra",
+      "rarity": "RARE",
+      "types": [
+        "HUMAN",
+        "PSYCHIC"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "TOTODILE",
+      "name": "Totodile",
+      "rarity": "RARE",
+      "types": [
+        "AQUATIC",
+        "MONSTER",
+        "WATER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "TOGEPI",
+      "name": "Togepi",
+      "rarity": "RARE",
+      "types": [
+        "BABY",
+        "FAIRY",
+        "FLYING",
+        "NORMAL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "PHANPY",
+      "name": "Phanpy",
+      "rarity": "RARE",
+      "types": [
+        "BABY",
+        "GROUND",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "MAGBY",
+      "name": "Magby",
+      "rarity": "RARE",
+      "types": [
+        "BABY",
+        "FIRE",
+        "HUMAN"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "LARVITAR",
+      "name": "Larvitar",
+      "rarity": "RARE",
+      "types": [
+        "DARK",
+        "MONSTER",
+        "ROCK"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "TORCHIC",
+      "name": "Torchic",
+      "rarity": "RARE",
+      "types": [
+        "FIGHTING",
+        "FIRE",
+        "FLYING"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "POOCHYENA",
+      "name": "Poochyena",
+      "rarity": "RARE",
+      "types": [
+        "DARK",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "ZIGZAGOON",
+      "name": "Zigzagoon",
+      "rarity": "RARE",
+      "types": [
+        "FIELD",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "TAILLOW",
+      "name": "Taillow",
+      "rarity": "RARE",
+      "types": [
+        "FLYING",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "WHISMUR",
+      "name": "Whismur",
+      "rarity": "RARE",
+      "types": [
+        "NORMAL",
+        "SOUND"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "TRAPINCH",
+      "name": "Trapinch",
+      "rarity": "RARE",
+      "types": [
+        "BUG",
+        "DRAGON",
+        "GROUND"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SNIVY",
+      "name": "Snivy",
+      "rarity": "RARE",
+      "types": [
+        "FIELD",
+        "GRASS"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "VANILLITE",
+      "name": "Vanillite",
+      "rarity": "RARE",
+      "types": [
+        "AMORPHOUS",
+        "GOURMET",
+        "ICE"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "DEINO",
+      "name": "Deino",
+      "rarity": "RARE",
+      "types": [
+        "DARK",
+        "DRAGON"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "HONEDGE",
+      "name": "Honedge",
+      "rarity": "RARE",
+      "types": [
+        "ARTIFICIAL",
+        "GHOST",
+        "STEEL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "PAWMI",
+      "name": "Pawmi",
+      "rarity": "RARE",
+      "types": [
+        "ELECTRIC",
+        "FIGHTING"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "MANKEY",
+      "name": "Mankey",
+      "rarity": "EPIC",
+      "types": [
+        "FIGHTING",
+        "GHOST",
+        "WILD"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "DRATINI",
+      "name": "Dratini",
+      "rarity": "EPIC",
+      "types": [
+        "AQUATIC",
+        "DRAGON",
+        "FLYING"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "ELEKID",
+      "name": "Elekid",
+      "rarity": "EPIC",
+      "types": [
+        "ARTIFICIAL",
+        "BABY",
+        "ELECTRIC",
+        "HUMAN"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "WURMPLE",
+      "name": "Wurmple",
+      "rarity": "EPIC",
+      "types": [
+        "BUG",
+        "FLYING",
+        "NORMAL",
+        "POISON"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "RALTS",
+      "name": "Ralts",
+      "rarity": "EPIC",
+      "types": [
+        "FAIRY",
+        "FIGHTING",
+        "HUMAN",
+        "PSYCHIC"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SNORUNT",
+      "name": "Snorunt",
+      "rarity": "EPIC",
+      "types": [
+        "GHOST",
+        "ICE"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "BELDUM",
+      "name": "Beldum",
+      "rarity": "EPIC",
+      "types": [
+        "ARTIFICIAL",
+        "PSYCHIC",
+        "STEEL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "BUDEW",
+      "name": "Budew",
+      "rarity": "EPIC",
+      "types": [
+        "BABY",
+        "FLORA",
+        "GRASS",
+        "POISON"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "GIBLE",
+      "name": "Gible",
+      "rarity": "EPIC",
+      "types": [
+        "DRAGON",
+        "GROUND",
+        "MONSTER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "OSHAWOTT",
+      "name": "Oshawott",
+      "rarity": "EPIC",
+      "types": [
+        "DARK",
+        "FIELD",
+        "FIGHTING",
+        "WATER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "ROGGENROLA",
+      "name": "Roggenrola",
+      "rarity": "EPIC",
+      "types": [
+        "LIGHT",
+        "ROCK"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "DARUMAKA",
+      "name": "Darumaka",
+      "rarity": "EPIC",
+      "types": [
+        "FIRE",
+        "PSYCHIC",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "LITTEN",
+      "name": "Litten",
+      "rarity": "EPIC",
+      "types": [
+        "DARK",
+        "FIELD",
+        "FIRE"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "ROCKRUFF",
+      "name": "Rockruff",
+      "rarity": "EPIC",
+      "types": [
+        "DARK",
+        "FIRE",
+        "LIGHT",
+        "ROCK",
+        "WILD"
+      ],
+      "evolve_target": 2
+    },
+    {
+      "key": "BOUNSWEET",
+      "name": "Bounsweet",
+      "rarity": "EPIC",
+      "types": [
+        "FIGHTING",
+        "GOURMET",
+        "GRASS"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FUECOCO",
+      "name": "Fuecoco",
+      "rarity": "EPIC",
+      "types": [
+        "FIRE",
+        "GHOST",
+        "SOUND"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "TINKATINK",
+      "name": "Tinkatink",
+      "rarity": "EPIC",
+      "types": [
+        "FAIRY",
+        "STEEL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "GASTLY",
+      "name": "Gastly",
+      "rarity": "ULTRA",
+      "types": [
+        "AMORPHOUS",
+        "GHOST",
+        "POISON"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "RHYHORN",
+      "name": "Rhyhorn",
+      "rarity": "ULTRA",
+      "types": [
+        "GROUND",
+        "MONSTER",
+        "ROCK"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "PORYGON",
+      "name": "Porygon",
+      "rarity": "ULTRA",
+      "types": [
+        "ARTIFICIAL",
+        "NORMAL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "TEDDIURSA",
+      "name": "Teddiursa",
+      "rarity": "ULTRA",
+      "types": [
+        "GROUND",
+        "WILD"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SHINX",
+      "name": "Shinx",
+      "rarity": "ULTRA",
+      "types": [
+        "ELECTRIC",
+        "FIELD",
+        "LIGHT"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "HAPPINY",
+      "name": "Happiny",
+      "rarity": "ULTRA",
+      "types": [
+        "BABY",
+        "FAIRY",
+        "GOURMET",
+        "NORMAL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "TIMBURR",
+      "name": "Timburr",
+      "rarity": "ULTRA",
+      "types": [
+        "FIGHTING",
+        "HUMAN"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "VENIPEDE",
+      "name": "Venipede",
+      "rarity": "ULTRA",
+      "types": [
+        "BUG",
+        "FIELD",
+        "POISON"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SOLOSIS",
+      "name": "Solosis",
+      "rarity": "ULTRA",
+      "types": [
+        "AMORPHOUS",
+        "PSYCHIC"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "PAWNIARD",
+      "name": "Pawniard",
+      "rarity": "ULTRA",
+      "types": [
+        "DARK",
+        "STEEL"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FLETCHLING",
+      "name": "Fletchling",
+      "rarity": "ULTRA",
+      "types": [
+        "FIRE",
+        "FLYING"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "GROOKEY",
+      "name": "Grookey",
+      "rarity": "ULTRA",
+      "types": [
+        "GRASS",
+        "SOUND"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "SOBBLE",
+      "name": "Sobble",
+      "rarity": "ULTRA",
+      "types": [
+        "AQUATIC",
+        "WATER"
+      ],
+      "evolve_target": 3
+    },
+    {
+      "key": "FRIGIBAX",
+      "name": "Frigibax",
+      "rarity": "ULTRA",
+      "types": [
+        "DRAGON",
+        "ICE"
+      ],
+      "evolve_target": 3
+    }
+  ],
+  "synergies": [
+    {
+      "key": "NORMAL",
+      "name": "Normal",
+      "thresholds": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "shop_families": 11
+    },
+    {
+      "key": "FLYING",
+      "name": "Flying",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 12
+    },
+    {
+      "key": "FIELD",
+      "name": "Field",
+      "thresholds": [
+        3,
+        6,
+        9
+      ],
+      "shop_families": 12
+    },
+    {
+      "key": "DARK",
+      "name": "Dark",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "shop_families": 9
+    },
+    {
+      "key": "GROUND",
+      "name": "Ground",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 8
+    },
+    {
+      "key": "PSYCHIC",
+      "name": "Psychic",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "shop_families": 9
+    },
+    {
+      "key": "GRASS",
+      "name": "Grass",
+      "thresholds": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "shop_families": 10
+    },
+    {
+      "key": "BUG",
+      "name": "Bug",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 7
+    },
+    {
+      "key": "WATER",
+      "name": "Water",
+      "thresholds": [
+        3,
+        6,
+        9
+      ],
+      "shop_families": 8
+    },
+    {
+      "key": "AQUATIC",
+      "name": "Aquatic",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 7
+    },
+    {
+      "key": "POISON",
+      "name": "Poison",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "shop_families": 9
+    },
+    {
+      "key": "FAIRY",
+      "name": "Fairy",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 13
+    },
+    {
+      "key": "FIGHTING",
+      "name": "Fighting",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 11
+    },
+    {
+      "key": "FIRE",
+      "name": "Fire",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 11
+    },
+    {
+      "key": "GHOST",
+      "name": "Ghost",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 8
+    },
+    {
+      "key": "ROCK",
+      "name": "Rock",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "shop_families": 7
+    },
+    {
+      "key": "MONSTER",
+      "name": "Monster",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 6
+    },
+    {
+      "key": "AMORPHOUS",
+      "name": "Amorphous",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "shop_families": 5
+    },
+    {
+      "key": "WILD",
+      "name": "Wild",
+      "thresholds": [
+        2,
+        4,
+        6,
+        9
+      ],
+      "shop_families": 14
+    },
+    {
+      "key": "SOUND",
+      "name": "Sound",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "shop_families": 6
+    },
+    {
+      "key": "FLORA",
+      "name": "Flora",
+      "thresholds": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "shop_families": 8
+    },
+    {
+      "key": "STEEL",
+      "name": "Steel",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 9
+    },
+    {
+      "key": "ELECTRIC",
+      "name": "Electric",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "shop_families": 6
+    },
+    {
+      "key": "ICE",
+      "name": "Ice",
+      "thresholds": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shop_families": 6
+    },
+    {
+      "key": "BABY",
+      "name": "Baby",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "shop_families": 9
+    },
+    {
+      "key": "HUMAN",
+      "name": "Human",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "shop_families": 7
+    },
+    {
+      "key": "DRAGON",
+      "name": "Dragon",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "shop_families": 8
+    },
+    {
+      "key": "LIGHT",
+      "name": "Light",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "shop_families": 5
+    },
+    {
+      "key": "GOURMET",
+      "name": "Gourmet",
+      "thresholds": [
+        3,
+        4,
+        5
+      ],
+      "shop_families": 6
+    },
+    {
+      "key": "FOSSIL",
+      "name": "Fossil",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "shop_families": 0
+    },
+    {
+      "key": "ARTIFICIAL",
+      "name": "Artificial",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "shop_families": 5
+    },
+    {
+      "key": "STELLAR",
+      "name": "Stellar",
+      "thresholds": [
+        1,
+        2,
+        3
+      ],
+      "shop_families": 0
+    }
+  ],
+  "craftable_items": [
+    {
+      "key": "OLD_AMBER",
+      "name": "Old Amber"
+    },
+    {
+      "key": "DAWN_STONE",
+      "name": "Dawn Stone"
+    },
+    {
+      "key": "WATER_STONE",
+      "name": "Water Stone"
+    },
+    {
+      "key": "THUNDER_STONE",
+      "name": "Thunder Stone"
+    },
+    {
+      "key": "FIRE_STONE",
+      "name": "Fire Stone"
+    },
+    {
+      "key": "MOON_STONE",
+      "name": "Moon Stone"
+    },
+    {
+      "key": "DUSK_STONE",
+      "name": "Dusk Stone"
+    },
+    {
+      "key": "LEAF_STONE",
+      "name": "Leaf Stone"
+    },
+    {
+      "key": "ICE_STONE",
+      "name": "Ice Stone"
+    },
+    {
+      "key": "CHOICE_SPECS",
+      "name": "Choice Specs"
+    },
+    {
+      "key": "SOUL_DEW",
+      "name": "Soul Dew"
+    },
+    {
+      "key": "UPGRADE",
+      "name": "Upgrade"
+    },
+    {
+      "key": "REAPER_CLOTH",
+      "name": "Reaper Cloth"
+    },
+    {
+      "key": "ABILITY_SHIELD",
+      "name": "Ability Shield"
+    },
+    {
+      "key": "POWER_LENS",
+      "name": "Power Lens"
+    },
+    {
+      "key": "POKEMONOMICON",
+      "name": "Pokemonomicon"
+    },
+    {
+      "key": "HEAVY_DUTY_BOOTS",
+      "name": "Heavy-Duty Boots"
+    },
+    {
+      "key": "AQUA_EGG",
+      "name": "Aqua Egg"
+    },
+    {
+      "key": "BLUE_ORB",
+      "name": "Blue Orb"
+    },
+    {
+      "key": "SCOPE_LENS",
+      "name": "Scope Lens"
+    },
+    {
+      "key": "STAR_DUST",
+      "name": "Star Dust"
+    },
+    {
+      "key": "GREEN_ORB",
+      "name": "Green Orb"
+    },
+    {
+      "key": "DEEP_SEA_TOOTH",
+      "name": "Deep Sea Tooth"
+    },
+    {
+      "key": "SHINY_CHARM",
+      "name": "Shiny Charm"
+    },
+    {
+      "key": "XRAY_VISION",
+      "name": "XRay Vision"
+    },
+    {
+      "key": "RAZOR_FANG",
+      "name": "Razor Fang"
+    },
+    {
+      "key": "GRACIDEA_FLOWER",
+      "name": "Gracidea Flower"
+    },
+    {
+      "key": "LOADED_DICE",
+      "name": "Loaded Dice"
+    },
+    {
+      "key": "PUNCHING_GLOVE",
+      "name": "Punching Glove"
+    },
+    {
+      "key": "MUSCLE_BAND",
+      "name": "Muscle Band"
+    },
+    {
+      "key": "WONDER_BOX",
+      "name": "Wonder Box"
+    },
+    {
+      "key": "SMOKE_BALL",
+      "name": "Smoke Ball"
+    },
+    {
+      "key": "WIDE_LENS",
+      "name": "Wide Lens"
+    },
+    {
+      "key": "RAZOR_CLAW",
+      "name": "Razor Claw"
+    },
+    {
+      "key": "SAFETY_GOGGLES",
+      "name": "Safety Goggles"
+    },
+    {
+      "key": "KINGS_ROCK",
+      "name": "King's Rock"
+    },
+    {
+      "key": "STICKY_BARB",
+      "name": "Sticky Barb"
+    },
+    {
+      "key": "PROTECTIVE_PADS",
+      "name": "Protective Pads"
+    },
+    {
+      "key": "MAX_REVIVE",
+      "name": "Max Revive"
+    },
+    {
+      "key": "ASSAULT_VEST",
+      "name": "Assault Vest"
+    },
+    {
+      "key": "SHELL_BELL",
+      "name": "Shell Bell"
+    },
+    {
+      "key": "POKE_DOLL",
+      "name": "Poke Doll"
+    },
+    {
+      "key": "RED_ORB",
+      "name": "Red Orb"
+    },
+    {
+      "key": "FLAME_ORB",
+      "name": "Flame Orb"
+    },
+    {
+      "key": "ROCKY_HELMET",
+      "name": "Rocky Helmet"
+    }
+  ],
+  "components": [
+    {
+      "key": "MIRACLE_SEED",
+      "name": "Miracle Seed"
+    },
+    {
+      "key": "MYSTIC_WATER",
+      "name": "Mystic Water"
+    },
+    {
+      "key": "HEART_SCALE",
+      "name": "Heart Scale"
+    },
+    {
+      "key": "NEVER_MELT_ICE",
+      "name": "Never Melt Ice"
+    },
+    {
+      "key": "CHARCOAL",
+      "name": "Charcoal"
+    },
+    {
+      "key": "MAGNET",
+      "name": "Magnet"
+    },
+    {
+      "key": "BLACK_GLASSES",
+      "name": "Black Glasses"
+    },
+    {
+      "key": "TWISTED_SPOON",
+      "name": "Twisted Spoon"
+    }
+  ],
+  "pve_stages": [
+    {
+      "turn": 1,
+      "name": "Magikarp"
+    },
+    {
+      "turn": 2,
+      "name": "Rattata"
+    },
+    {
+      "turn": 3,
+      "name": "Spearow"
+    },
+    {
+      "turn": 9,
+      "name": "Gyarados"
+    },
+    {
+      "turn": 14,
+      "name": "Mewtwo"
+    },
+    {
+      "turn": 19,
+      "name": "Tower Duo"
+    },
+    {
+      "turn": 24,
+      "name": "Legendary Birds"
+    },
+    {
+      "turn": 28,
+      "name": "Legendary Beasts"
+    },
+    {
+      "turn": 32,
+      "name": "Super Ancients"
+    },
+    {
+      "turn": 36,
+      "name": "Legendary Giants"
+    },
+    {
+      "turn": 40,
+      "name": "Arceus"
+    }
+  ],
+  "item_ids": {
+    "Charmander Family": 1346454273,
+    "Squirtle Family": 1346454274,
+    "Caterpie Family": 1346454275,
+    "Weedle Family": 1346454276,
+    "Rattata Family": 1346454277,
+    "Spearow Family": 1346454278,
+    "Zubat Family": 1346454279,
+    "Poliwag Family": 1346454280,
+    "Geodude Family": 1346454281,
+    "Pichu Family": 1346454282,
+    "Mareep Family": 1346454283,
+    "Swinub Family": 1346454284,
+    "Azurill Family": 1346454285,
+    "Aron Family": 1346454286,
+    "Lillipup Family": 1346454287,
+    "Klink Family": 1346454288,
+    "Litwick Family": 1346454289,
+    "Chespin Family": 1346454290,
+    "Fennekin Family": 1346454291,
+    "Goomy Family": 1346454292,
+    "Sprigatito Family": 1346454293,
+    "Smoliv Family": 1346454294,
+    "Nidoran ♂ Family": 1346454295,
+    "Machop Family": 1346454296,
+    "Magnemite Family": 1346454297,
+    "Lickitung Family": 1346454298,
+    "Horsea Family": 1346454299,
+    "Cyndaquil Family": 1346454300,
+    "Spinarak Family": 1346454301,
+    "Igglybuff Family": 1346454302,
+    "Aipom Family": 1346454303,
+    "Treecko Family": 1346454304,
+    "Duskull Family": 1346454305,
+    "Spheal Family": 1346454306,
+    "Piplup Family": 1346454307,
+    "Sewaddle Family": 1346454308,
+    "Flabébé (Pink) Family": 1346454309,
+    "Flabébé (Yellow) Family": 1346454310,
+    "Flabébé (Orange) Family": 1346454311,
+    "Flabébé (Blue) Family": 1346454312,
+    "Flabébé (White) Family": 1346454313,
+    "Espurr Family": 1346454314,
+    "Hatenna Family": 1346454315,
+    "Quaxly Family": 1346454316,
+    "Nacli Family": 1346454317,
+    "Bulbasaur Family": 1346454318,
+    "Abra Family": 1346454319,
+    "Totodile Family": 1346454320,
+    "Togepi Family": 1346454321,
+    "Phanpy Family": 1346454322,
+    "Magby Family": 1346454323,
+    "Larvitar Family": 1346454324,
+    "Torchic Family": 1346454325,
+    "Poochyena Family": 1346454326,
+    "Zigzagoon Family": 1346454327,
+    "Taillow Family": 1346454328,
+    "Whismur Family": 1346454329,
+    "Trapinch Family": 1346454330,
+    "Snivy Family": 1346454331,
+    "Vanillite Family": 1346454332,
+    "Deino Family": 1346454333,
+    "Honedge Family": 1346454334,
+    "Pawmi Family": 1346454335,
+    "Mankey Family": 1346454336,
+    "Dratini Family": 1346454337,
+    "Elekid Family": 1346454338,
+    "Wurmple Family": 1346454339,
+    "Ralts Family": 1346454340,
+    "Snorunt Family": 1346454341,
+    "Beldum Family": 1346454342,
+    "Budew Family": 1346454343,
+    "Gible Family": 1346454344,
+    "Oshawott Family": 1346454345,
+    "Roggenrola Family": 1346454346,
+    "Darumaka Family": 1346454347,
+    "Litten Family": 1346454348,
+    "Rockruff Family": 1346454349,
+    "Bounsweet Family": 1346454350,
+    "Fuecoco Family": 1346454351,
+    "Tinkatink Family": 1346454352,
+    "Gastly Family": 1346454353,
+    "Rhyhorn Family": 1346454354,
+    "Porygon Family": 1346454355,
+    "Teddiursa Family": 1346454356,
+    "Shinx Family": 1346454357,
+    "Happiny Family": 1346454358,
+    "Timburr Family": 1346454359,
+    "Venipede Family": 1346454360,
+    "Solosis Family": 1346454361,
+    "Pawniard Family": 1346454362,
+    "Fletchling Family": 1346454363,
+    "Grookey Family": 1346454364,
+    "Sobble Family": 1346454365,
+    "Frigibax Family": 1346454366,
+    "Normal Pokemon": 1346464273,
+    "Flying Pokemon": 1346464274,
+    "Field Pokemon": 1346464275,
+    "Dark Pokemon": 1346464276,
+    "Ground Pokemon": 1346464277,
+    "Psychic Pokemon": 1346464278,
+    "Grass Pokemon": 1346464279,
+    "Bug Pokemon": 1346464280,
+    "Water Pokemon": 1346464281,
+    "Aquatic Pokemon": 1346464282,
+    "Poison Pokemon": 1346464283,
+    "Fairy Pokemon": 1346464284,
+    "Fighting Pokemon": 1346464285,
+    "Fire Pokemon": 1346464286,
+    "Ghost Pokemon": 1346464287,
+    "Rock Pokemon": 1346464288,
+    "Monster Pokemon": 1346464289,
+    "Amorphous Pokemon": 1346464290,
+    "Wild Pokemon": 1346464291,
+    "Sound Pokemon": 1346464292,
+    "Flora Pokemon": 1346464293,
+    "Steel Pokemon": 1346464294,
+    "Electric Pokemon": 1346464295,
+    "Ice Pokemon": 1346464296,
+    "Baby Pokemon": 1346464297,
+    "Human Pokemon": 1346464298,
+    "Dragon Pokemon": 1346464299,
+    "Light Pokemon": 1346464300,
+    "Gourmet Pokemon": 1346464301,
+    "Fossil Pokemon": 1346464302,
+    "Artificial Pokemon": 1346464303,
+    "Stellar Pokemon": 1346464304,
+    "Progressive Rarity": 1346474273,
+    "Boulder Badge": 1346484273,
+    "Cascade Badge": 1346484274,
+    "Thunder Badge": 1346484275,
+    "Rainbow Badge": 1346484276,
+    "Soul Badge": 1346484277,
+    "Marsh Badge": 1346484278,
+    "Volcano Badge": 1346484279,
+    "Earth Badge": 1346484280,
+    "Bonus Gold": 1346494273,
+    "Free Reroll": 1346494274,
+    "Random Item Component": 1346494275,
+    "Bonus HP": 1346494276,
+    "Magikarp Shop Trap": 1346504273,
+    "Shop Lock Trap": 1346504274,
+    "Gold Tax Trap": 1346504275,
+    "Progressive Shop Slot": 1346514273,
+    "Progressive Max Level": 1346514274
+  },
+  "location_ids": {
+    "Reach Stage 5": 1346454273,
+    "Reach Stage 10": 1346454274,
+    "Reach Stage 15": 1346454275,
+    "Reach Stage 20": 1346454276,
+    "Reach Stage 25": 1346454277,
+    "Reach Stage 30": 1346454278,
+    "Reach Stage 35": 1346454279,
+    "Reach Stage 40": 1346454280,
+    "PvE Stage 1: Magikarp": 1346464273,
+    "PvE Stage 2: Rattata": 1346464274,
+    "PvE Stage 3: Spearow": 1346464275,
+    "PvE Stage 9: Gyarados": 1346464276,
+    "PvE Stage 14: Mewtwo": 1346464277,
+    "PvE Stage 19: Tower Duo": 1346464278,
+    "PvE Stage 24: Legendary Birds": 1346464279,
+    "PvE Stage 28: Legendary Beasts": 1346464280,
+    "PvE Stage 32: Super Ancients": 1346464281,
+    "PvE Stage 36: Legendary Giants": 1346464282,
+    "PvE Stage 40: Arceus": 1346464283,
+    "Win Game 1": 1346474273,
+    "Win Game 2": 1346474274,
+    "Win Game 3": 1346474275,
+    "Win Game 4": 1346474276,
+    "Win Game 5": 1346474277,
+    "Win Game 6": 1346474278,
+    "Win Game 7": 1346474279,
+    "Win Game 8": 1346474280,
+    "Win Game 9": 1346474281,
+    "Win Game 10": 1346474282,
+    "Win Game 11": 1346474283,
+    "Win Game 12": 1346474284,
+    "Win Game 13": 1346474285,
+    "Win Game 14": 1346474286,
+    "Win Game 15": 1346474287,
+    "Win Game 16": 1346474288,
+    "Win Game 17": 1346474289,
+    "Win Game 18": 1346474290,
+    "Win Game 19": 1346474291,
+    "Win Game 20": 1346474292,
+    "Win Game 21": 1346474293,
+    "Win Game 22": 1346474294,
+    "Win Game 23": 1346474295,
+    "Win Game 24": 1346474296,
+    "Win Game 25": 1346474297,
+    "Win Game 26": 1346474298,
+    "Win Game 27": 1346474299,
+    "Win Game 28": 1346474300,
+    "Win Game 29": 1346474301,
+    "Win Game 30": 1346474302,
+    "Top 4 Finish 1": 1346484273,
+    "Top 4 Finish 2": 1346484274,
+    "Top 4 Finish 3": 1346484275,
+    "Top 4 Finish 4": 1346484276,
+    "Top 4 Finish 5": 1346484277,
+    "Top 4 Finish 6": 1346484278,
+    "Top 4 Finish 7": 1346484279,
+    "Top 4 Finish 8": 1346484280,
+    "Top 4 Finish 9": 1346484281,
+    "Top 4 Finish 10": 1346484282,
+    "Top 4 Finish 11": 1346484283,
+    "Top 4 Finish 12": 1346484284,
+    "Top 4 Finish 13": 1346484285,
+    "Top 4 Finish 14": 1346484286,
+    "Top 4 Finish 15": 1346484287,
+    "Top 4 Finish 16": 1346484288,
+    "Top 4 Finish 17": 1346484289,
+    "Top 4 Finish 18": 1346484290,
+    "Top 4 Finish 19": 1346484291,
+    "Top 4 Finish 20": 1346484292,
+    "Top 4 Finish 21": 1346484293,
+    "Top 4 Finish 22": 1346484294,
+    "Top 4 Finish 23": 1346484295,
+    "Top 4 Finish 24": 1346484296,
+    "Top 4 Finish 25": 1346484297,
+    "Top 4 Finish 26": 1346484298,
+    "Top 4 Finish 27": 1346484299,
+    "Top 4 Finish 28": 1346484300,
+    "Top 4 Finish 29": 1346484301,
+    "Top 4 Finish 30": 1346484302,
+    "Normal Synergy Tier 1": 1346494273,
+    "Normal Synergy Tier 2": 1346494274,
+    "Normal Synergy Tier 3": 1346494275,
+    "Normal Synergy Tier 4": 1346494276,
+    "Flying Synergy Tier 1": 1346494277,
+    "Flying Synergy Tier 2": 1346494278,
+    "Flying Synergy Tier 3": 1346494279,
+    "Flying Synergy Tier 4": 1346494280,
+    "Field Synergy Tier 1": 1346494281,
+    "Field Synergy Tier 2": 1346494282,
+    "Field Synergy Tier 3": 1346494283,
+    "Dark Synergy Tier 1": 1346494284,
+    "Dark Synergy Tier 2": 1346494285,
+    "Dark Synergy Tier 3": 1346494286,
+    "Ground Synergy Tier 1": 1346494287,
+    "Ground Synergy Tier 2": 1346494288,
+    "Ground Synergy Tier 3": 1346494289,
+    "Ground Synergy Tier 4": 1346494290,
+    "Psychic Synergy Tier 1": 1346494291,
+    "Psychic Synergy Tier 2": 1346494292,
+    "Psychic Synergy Tier 3": 1346494293,
+    "Grass Synergy Tier 1": 1346494294,
+    "Grass Synergy Tier 2": 1346494295,
+    "Grass Synergy Tier 3": 1346494296,
+    "Grass Synergy Tier 4": 1346494297,
+    "Bug Synergy Tier 1": 1346494298,
+    "Bug Synergy Tier 2": 1346494299,
+    "Bug Synergy Tier 3": 1346494300,
+    "Bug Synergy Tier 4": 1346494301,
+    "Water Synergy Tier 1": 1346494302,
+    "Water Synergy Tier 2": 1346494303,
+    "Water Synergy Tier 3": 1346494304,
+    "Aquatic Synergy Tier 1": 1346494305,
+    "Aquatic Synergy Tier 2": 1346494306,
+    "Aquatic Synergy Tier 3": 1346494307,
+    "Aquatic Synergy Tier 4": 1346494308,
+    "Poison Synergy Tier 1": 1346494309,
+    "Poison Synergy Tier 2": 1346494310,
+    "Poison Synergy Tier 3": 1346494311,
+    "Fairy Synergy Tier 1": 1346494312,
+    "Fairy Synergy Tier 2": 1346494313,
+    "Fairy Synergy Tier 3": 1346494314,
+    "Fairy Synergy Tier 4": 1346494315,
+    "Fighting Synergy Tier 1": 1346494316,
+    "Fighting Synergy Tier 2": 1346494317,
+    "Fighting Synergy Tier 3": 1346494318,
+    "Fighting Synergy Tier 4": 1346494319,
+    "Fire Synergy Tier 1": 1346494320,
+    "Fire Synergy Tier 2": 1346494321,
+    "Fire Synergy Tier 3": 1346494322,
+    "Fire Synergy Tier 4": 1346494323,
+    "Ghost Synergy Tier 1": 1346494324,
+    "Ghost Synergy Tier 2": 1346494325,
+    "Ghost Synergy Tier 3": 1346494326,
+    "Ghost Synergy Tier 4": 1346494327,
+    "Rock Synergy Tier 1": 1346494328,
+    "Rock Synergy Tier 2": 1346494329,
+    "Rock Synergy Tier 3": 1346494330,
+    "Monster Synergy Tier 1": 1346494331,
+    "Monster Synergy Tier 2": 1346494332,
+    "Monster Synergy Tier 3": 1346494333,
+    "Monster Synergy Tier 4": 1346494334,
+    "Amorphous Synergy Tier 1": 1346494335,
+    "Amorphous Synergy Tier 2": 1346494336,
+    "Amorphous Synergy Tier 3": 1346494337,
+    "Wild Synergy Tier 1": 1346494338,
+    "Wild Synergy Tier 2": 1346494339,
+    "Wild Synergy Tier 3": 1346494340,
+    "Wild Synergy Tier 4": 1346494341,
+    "Sound Synergy Tier 1": 1346494342,
+    "Sound Synergy Tier 2": 1346494343,
+    "Sound Synergy Tier 3": 1346494344,
+    "Flora Synergy Tier 1": 1346494345,
+    "Flora Synergy Tier 2": 1346494346,
+    "Flora Synergy Tier 3": 1346494347,
+    "Flora Synergy Tier 4": 1346494348,
+    "Steel Synergy Tier 1": 1346494349,
+    "Steel Synergy Tier 2": 1346494350,
+    "Steel Synergy Tier 3": 1346494351,
+    "Steel Synergy Tier 4": 1346494352,
+    "Electric Synergy Tier 1": 1346494353,
+    "Electric Synergy Tier 2": 1346494354,
+    "Electric Synergy Tier 3": 1346494355,
+    "Ice Synergy Tier 1": 1346494356,
+    "Ice Synergy Tier 2": 1346494357,
+    "Ice Synergy Tier 3": 1346494358,
+    "Ice Synergy Tier 4": 1346494359,
+    "Baby Synergy Tier 1": 1346494360,
+    "Baby Synergy Tier 2": 1346494361,
+    "Baby Synergy Tier 3": 1346494362,
+    "Human Synergy Tier 1": 1346494363,
+    "Human Synergy Tier 2": 1346494364,
+    "Human Synergy Tier 3": 1346494365,
+    "Dragon Synergy Tier 1": 1346494366,
+    "Dragon Synergy Tier 2": 1346494367,
+    "Dragon Synergy Tier 3": 1346494368,
+    "Light Synergy Tier 1": 1346494369,
+    "Light Synergy Tier 2": 1346494370,
+    "Light Synergy Tier 3": 1346494371,
+    "Light Synergy Tier 4": 1346494372,
+    "Gourmet Synergy Tier 1": 1346494373,
+    "Gourmet Synergy Tier 2": 1346494374,
+    "Gourmet Synergy Tier 3": 1346494375,
+    "Fossil Synergy Tier 1": 1346494376,
+    "Fossil Synergy Tier 2": 1346494377,
+    "Fossil Synergy Tier 3": 1346494378,
+    "Artificial Synergy Tier 1": 1346494379,
+    "Artificial Synergy Tier 2": 1346494380,
+    "Artificial Synergy Tier 3": 1346494381,
+    "Stellar Synergy Tier 1": 1346494382,
+    "Stellar Synergy Tier 2": 1346494383,
+    "Stellar Synergy Tier 3": 1346494384,
+    "Craft Old Amber": 1346504273,
+    "Craft Dawn Stone": 1346504274,
+    "Craft Water Stone": 1346504275,
+    "Craft Thunder Stone": 1346504276,
+    "Craft Fire Stone": 1346504277,
+    "Craft Moon Stone": 1346504278,
+    "Craft Dusk Stone": 1346504279,
+    "Craft Leaf Stone": 1346504280,
+    "Craft Ice Stone": 1346504281,
+    "Craft Choice Specs": 1346504282,
+    "Craft Soul Dew": 1346504283,
+    "Craft Upgrade": 1346504284,
+    "Craft Reaper Cloth": 1346504285,
+    "Craft Ability Shield": 1346504286,
+    "Craft Power Lens": 1346504287,
+    "Craft Pokemonomicon": 1346504288,
+    "Craft Heavy-Duty Boots": 1346504289,
+    "Craft Aqua Egg": 1346504290,
+    "Craft Blue Orb": 1346504291,
+    "Craft Scope Lens": 1346504292,
+    "Craft Star Dust": 1346504293,
+    "Craft Green Orb": 1346504294,
+    "Craft Deep Sea Tooth": 1346504295,
+    "Craft Shiny Charm": 1346504296,
+    "Craft XRay Vision": 1346504297,
+    "Craft Razor Fang": 1346504298,
+    "Craft Gracidea Flower": 1346504299,
+    "Craft Loaded Dice": 1346504300,
+    "Craft Punching Glove": 1346504301,
+    "Craft Muscle Band": 1346504302,
+    "Craft Wonder Box": 1346504303,
+    "Craft Smoke Ball": 1346504304,
+    "Craft Wide Lens": 1346504305,
+    "Craft Razor Claw": 1346504306,
+    "Craft Safety Goggles": 1346504307,
+    "Craft King's Rock": 1346504308,
+    "Craft Sticky Barb": 1346504309,
+    "Craft Protective Pads": 1346504310,
+    "Craft Max Revive": 1346504311,
+    "Craft Assault Vest": 1346504312,
+    "Craft Shell Bell": 1346504313,
+    "Craft Poke Doll": 1346504314,
+    "Craft Red Orb": 1346504315,
+    "Craft Flame Orb": 1346504316,
+    "Craft Rocky Helmet": 1346504317,
+    "Fully Evolve Charmander": 1346514273,
+    "Fully Evolve Squirtle": 1346514274,
+    "Fully Evolve Caterpie": 1346514275,
+    "Fully Evolve Weedle": 1346514276,
+    "Fully Evolve Rattata": 1346514277,
+    "Fully Evolve Spearow": 1346514278,
+    "Fully Evolve Zubat": 1346514279,
+    "Fully Evolve Poliwag": 1346514280,
+    "Fully Evolve Geodude": 1346514281,
+    "Fully Evolve Pichu": 1346514282,
+    "Fully Evolve Mareep": 1346514283,
+    "Fully Evolve Swinub": 1346514284,
+    "Fully Evolve Azurill": 1346514285,
+    "Fully Evolve Aron": 1346514286,
+    "Fully Evolve Lillipup": 1346514287,
+    "Fully Evolve Klink": 1346514288,
+    "Fully Evolve Litwick": 1346514289,
+    "Fully Evolve Chespin": 1346514290,
+    "Fully Evolve Fennekin": 1346514291,
+    "Fully Evolve Goomy": 1346514292,
+    "Fully Evolve Sprigatito": 1346514293,
+    "Fully Evolve Smoliv": 1346514294,
+    "Fully Evolve Nidoran ♂": 1346514295,
+    "Fully Evolve Machop": 1346514296,
+    "Fully Evolve Magnemite": 1346514297,
+    "Fully Evolve Lickitung": 1346514298,
+    "Fully Evolve Horsea": 1346514299,
+    "Fully Evolve Cyndaquil": 1346514300,
+    "Fully Evolve Spinarak": 1346514301,
+    "Fully Evolve Igglybuff": 1346514302,
+    "Fully Evolve Aipom": 1346514303,
+    "Fully Evolve Treecko": 1346514304,
+    "Fully Evolve Duskull": 1346514305,
+    "Fully Evolve Spheal": 1346514306,
+    "Fully Evolve Piplup": 1346514307,
+    "Fully Evolve Sewaddle": 1346514308,
+    "Fully Evolve Flabébé (Pink)": 1346514309,
+    "Fully Evolve Flabébé (Yellow)": 1346514310,
+    "Fully Evolve Flabébé (Orange)": 1346514311,
+    "Fully Evolve Flabébé (Blue)": 1346514312,
+    "Fully Evolve Flabébé (White)": 1346514313,
+    "Fully Evolve Espurr": 1346514314,
+    "Fully Evolve Hatenna": 1346514315,
+    "Fully Evolve Quaxly": 1346514316,
+    "Fully Evolve Nacli": 1346514317,
+    "Fully Evolve Bulbasaur": 1346514318,
+    "Fully Evolve Abra": 1346514319,
+    "Fully Evolve Totodile": 1346514320,
+    "Fully Evolve Togepi": 1346514321,
+    "Fully Evolve Phanpy": 1346514322,
+    "Fully Evolve Magby": 1346514323,
+    "Fully Evolve Larvitar": 1346514324,
+    "Fully Evolve Torchic": 1346514325,
+    "Fully Evolve Poochyena": 1346514326,
+    "Fully Evolve Zigzagoon": 1346514327,
+    "Fully Evolve Taillow": 1346514328,
+    "Fully Evolve Whismur": 1346514329,
+    "Fully Evolve Trapinch": 1346514330,
+    "Fully Evolve Snivy": 1346514331,
+    "Fully Evolve Vanillite": 1346514332,
+    "Fully Evolve Deino": 1346514333,
+    "Fully Evolve Honedge": 1346514334,
+    "Fully Evolve Pawmi": 1346514335,
+    "Fully Evolve Mankey": 1346514336,
+    "Fully Evolve Dratini": 1346514337,
+    "Fully Evolve Elekid": 1346514338,
+    "Fully Evolve Wurmple": 1346514339,
+    "Fully Evolve Ralts": 1346514340,
+    "Fully Evolve Snorunt": 1346514341,
+    "Fully Evolve Beldum": 1346514342,
+    "Fully Evolve Budew": 1346514343,
+    "Fully Evolve Gible": 1346514344,
+    "Fully Evolve Oshawott": 1346514345,
+    "Fully Evolve Roggenrola": 1346514346,
+    "Fully Evolve Darumaka": 1346514347,
+    "Fully Evolve Litten": 1346514348,
+    "Fully Evolve Rockruff": 1346514349,
+    "Fully Evolve Bounsweet": 1346514350,
+    "Fully Evolve Fuecoco": 1346514351,
+    "Fully Evolve Tinkatink": 1346514352,
+    "Fully Evolve Gastly": 1346514353,
+    "Fully Evolve Rhyhorn": 1346514354,
+    "Fully Evolve Porygon": 1346514355,
+    "Fully Evolve Teddiursa": 1346514356,
+    "Fully Evolve Shinx": 1346514357,
+    "Fully Evolve Happiny": 1346514358,
+    "Fully Evolve Timburr": 1346514359,
+    "Fully Evolve Venipede": 1346514360,
+    "Fully Evolve Solosis": 1346514361,
+    "Fully Evolve Pawniard": 1346514362,
+    "Fully Evolve Fletchling": 1346514363,
+    "Fully Evolve Grookey": 1346514364,
+    "Fully Evolve Sobble": 1346514365,
+    "Fully Evolve Frigibax": 1346514366
+  },
+  "retired_ids": {
+    "items": {},
+    "locations": {}
+  }
+}

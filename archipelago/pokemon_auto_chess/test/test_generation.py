@@ -1,0 +1,47 @@
+from . import PACTestBase
+
+
+class TestFamilyMode(PACTestBase):
+    options = {"unlock_mode": "family"}
+
+    def test_starting_families_include_commons(self) -> None:
+        starting = [i.name for i in self.multiworld.precollected_items[self.player]]
+        commons = self.world.item_name_groups["Common Families"]
+        self.assertGreaterEqual(sum(1 for n in starting if n in commons), 5)
+
+
+class TestSynergyMode(PACTestBase):
+    options = {"unlock_mode": "synergy", "goal": "synergy_master"}
+
+
+class TestRarityMode(PACTestBase):
+    options = {"unlock_mode": "rarity", "goal": "full_evolutions"}
+
+    def test_rarity_items_in_pool(self) -> None:
+        names = [i.name for i in self.multiworld.itempool if i.player == self.player]
+        self.assertEqual(names.count("Progressive Rarity"), 4)
+
+
+class TestGymBadges(PACTestBase):
+    options = {"goal": "gym_badges", "badges_required": 6, "progressive_upgrades": True}
+
+    def test_goal_needs_badges(self) -> None:
+        # "Victory" is the goal's locked event item, which collect_all_but would otherwise collect too.
+        self.collect_all_but(["Boulder Badge", "Cascade Badge", "Thunder Badge", "Victory"])
+        self.assertBeatable(False)
+        self.collect_by_name(["Boulder Badge"])
+        self.assertBeatable(True)
+
+
+class TestFewChecks(PACTestBase):
+    """Family mode with almost every check turned off: extra unlocks go to the start inventory."""
+
+    options = {
+        "unlock_mode": "family",
+        "win_checks": 0,
+        "top4_checks": 0,
+        "synergy_tier_checks": False,
+        "craft_checks": False,
+        "evolve_checks": False,
+        "max_stage": 10,
+    }
