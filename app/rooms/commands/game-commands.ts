@@ -618,6 +618,7 @@ export class OnDragDropCombineCommand extends Command<
     }
 
     let result: Item | undefined
+    let crafted = false // a recipe, as opposed to an exchange or recycle ticket
 
     if (itemA === Item.EXCHANGE_TICKET || itemB === Item.EXCHANGE_TICKET) {
       const exchangedItem = itemA === Item.EXCHANGE_TICKET ? itemB : itemA
@@ -665,6 +666,7 @@ export class OnDragDropCombineCommand extends Command<
           (value[0] == _itemB && value[1] == _itemA)
         ) {
           result = key
+          crafted = true
           break
         }
       }
@@ -681,6 +683,7 @@ export class OnDragDropCombineCommand extends Command<
       player.items.push(result)
       removeFromArray(player.items, itemA)
       removeFromArray(player.items, itemB)
+      if (crafted) this.room.archipelago?.onCraft(player, result)
     }
 
     player.updateSynergies()
