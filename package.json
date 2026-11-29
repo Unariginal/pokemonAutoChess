@@ -81,6 +81,7 @@
     "@colyseus/ws-transport": "^0.18.5",
     "@firebase-oss/ui-react": "^7.1.0",
     "@reduxjs/toolkit": "^2.15.0",
+    "archipelago.js": "^2.1.0",
     "colyseus": "^0.18.12",
     "cors": "^2.8.5",
     "cron": "^4.3.1",

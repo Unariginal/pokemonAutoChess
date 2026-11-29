@@ -1,0 +1,22 @@
+.archipelago-panel .archipelago-form,
+.archipelago-panel .archipelago-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  min-width: min(24em, 80vw);
+}
+
+.archipelago-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+
+.archipelago-panel .error {
+  color: var(--color-red, #e76e55);
+}
+
+.archipelago-panel .hint {
+  opacity: 0.8;
+  font-size: 0.9em;
+}

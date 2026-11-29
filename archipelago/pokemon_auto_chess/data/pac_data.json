@@ -55,7 +55,9 @@
         "FIRE",
         "FLYING"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Charmander Family",
+      "evolve_location": "Fully Evolve Charmander"
     },
     {
       "key": "SQUIRTLE",
@@ -65,7 +67,9 @@
         "FIELD",
         "WATER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Squirtle Family",
+      "evolve_location": "Fully Evolve Squirtle"
     },
     {
       "key": "CATERPIE",
@@ -76,7 +80,9 @@
         "BUG",
         "FLYING"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Caterpie Family",
+      "evolve_location": "Fully Evolve Caterpie"
     },
     {
       "key": "WEEDLE",
@@ -87,7 +93,9 @@
         "FLYING",
         "POISON"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Weedle Family",
+      "evolve_location": "Fully Evolve Weedle"
     },
     {
       "key": "RATTATA",
@@ -97,7 +105,9 @@
         "NORMAL",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Rattata Family",
+      "evolve_location": "Fully Evolve Rattata"
     },
     {
       "key": "SPEAROW",
@@ -107,7 +117,9 @@
         "FLYING",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Spearow Family",
+      "evolve_location": "Fully Evolve Spearow"
     },
     {
       "key": "ZUBAT",
@@ -118,7 +130,9 @@
         "POISON",
         "SOUND"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Zubat Family",
+      "evolve_location": "Fully Evolve Zubat"
     },
     {
       "key": "POLIWAG",
@@ -130,7 +144,9 @@
         "SOUND",
         "WATER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Poliwag Family",
+      "evolve_location": "Fully Evolve Poliwag"
     },
     {
       "key": "GEODUDE",
@@ -140,7 +156,9 @@
         "GROUND",
         "ROCK"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Geodude Family",
+      "evolve_location": "Fully Evolve Geodude"
     },
     {
       "key": "PICHU",
@@ -152,7 +170,9 @@
         "FAIRY",
         "PSYCHIC"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Pichu Family",
+      "evolve_location": "Fully Evolve Pichu"
     },
     {
       "key": "MAREEP",
@@ -163,7 +183,9 @@
         "FIELD",
         "LIGHT"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Mareep Family",
+      "evolve_location": "Fully Evolve Mareep"
     },
     {
       "key": "SWINUB",
@@ -173,7 +195,9 @@
         "GROUND",
         "ICE"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Swinub Family",
+      "evolve_location": "Fully Evolve Swinub"
     },
     {
       "key": "AZURILL",
@@ -184,7 +208,9 @@
         "FAIRY",
         "WATER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Azurill Family",
+      "evolve_location": "Fully Evolve Azurill"
     },
     {
       "key": "ARON",
@@ -195,7 +221,9 @@
         "ROCK",
         "STEEL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Aron Family",
+      "evolve_location": "Fully Evolve Aron"
     },
     {
       "key": "LILLIPUP",
@@ -205,7 +233,9 @@
         "FIELD",
         "NORMAL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Lillipup Family",
+      "evolve_location": "Fully Evolve Lillipup"
     },
     {
       "key": "KLINK",
@@ -215,7 +245,9 @@
         "ARTIFICIAL",
         "STEEL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Klink Family",
+      "evolve_location": "Fully Evolve Klink"
     },
     {
       "key": "LITWICK",
@@ -226,7 +258,9 @@
         "GHOST",
         "LIGHT"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Litwick Family",
+      "evolve_location": "Fully Evolve Litwick"
     },
     {
       "key": "CHESPIN",
@@ -236,7 +270,9 @@
         "FIGHTING",
         "GRASS"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Chespin Family",
+      "evolve_location": "Fully Evolve Chespin"
     },
     {
       "key": "FENNEKIN",
@@ -247,7 +283,9 @@
         "HUMAN",
         "PSYCHIC"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Fennekin Family",
+      "evolve_location": "Fully Evolve Fennekin"
     },
     {
       "key": "GOOMY",
@@ -259,7 +297,9 @@
         "DRAGON",
         "STEEL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Goomy Family",
+      "evolve_location": "Fully Evolve Goomy"
     },
     {
       "key": "SPRIGATITO",
@@ -270,7 +310,9 @@
         "FLORA",
         "GRASS"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Sprigatito Family",
+      "evolve_location": "Fully Evolve Sprigatito"
     },
     {
       "key": "SMOLIV",
@@ -281,7 +323,9 @@
         "GRASS",
         "NORMAL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Smoliv Family",
+      "evolve_location": "Fully Evolve Smoliv"
     },
     {
       "key": "NIDORANM",
@@ -292,7 +336,9 @@
         "GROUND",
         "POISON"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Nidoran ♂ Family",
+      "evolve_location": "Fully Evolve Nidoran ♂"
     },
     {
       "key": "MACHOP",
@@ -302,7 +348,9 @@
         "FIGHTING",
         "HUMAN"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Machop Family",
+      "evolve_location": "Fully Evolve Machop"
     },
     {
       "key": "MAGNEMITE",
@@ -312,7 +360,9 @@
         "ELECTRIC",
         "STEEL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Magnemite Family",
+      "evolve_location": "Fully Evolve Magnemite"
     },
     {
       "key": "LICKITUNG",
@@ -323,7 +373,9 @@
         "NORMAL",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Lickitung Family",
+      "evolve_location": "Fully Evolve Lickitung"
     },
     {
       "key": "HORSEA",
@@ -333,7 +385,9 @@
         "DRAGON",
         "WATER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Horsea Family",
+      "evolve_location": "Fully Evolve Horsea"
     },
     {
       "key": "CYNDAQUIL",
@@ -344,7 +398,9 @@
         "FIRE",
         "GHOST"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Cyndaquil Family",
+      "evolve_location": "Fully Evolve Cyndaquil"
     },
     {
       "key": "SPINARAK",
@@ -355,7 +411,9 @@
         "POISON",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Spinarak Family",
+      "evolve_location": "Fully Evolve Spinarak"
     },
     {
       "key": "IGGLYBUFF",
@@ -367,7 +425,9 @@
         "NORMAL",
         "SOUND"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Igglybuff Family",
+      "evolve_location": "Fully Evolve Igglybuff"
     },
     {
       "key": "AIPOM",
@@ -377,7 +437,9 @@
         "NORMAL",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Aipom Family",
+      "evolve_location": "Fully Evolve Aipom"
     },
     {
       "key": "TREECKO",
@@ -387,7 +449,9 @@
         "GRASS",
         "MONSTER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Treecko Family",
+      "evolve_location": "Fully Evolve Treecko"
     },
     {
       "key": "DUSKULL",
@@ -397,7 +461,9 @@
         "DARK",
         "GHOST"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Duskull Family",
+      "evolve_location": "Fully Evolve Duskull"
     },
     {
       "key": "SPHEAL",
@@ -407,7 +473,9 @@
         "AQUATIC",
         "ICE"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Spheal Family",
+      "evolve_location": "Fully Evolve Spheal"
     },
     {
       "key": "PIPLUP",
@@ -418,7 +486,9 @@
         "STEEL",
         "WATER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Piplup Family",
+      "evolve_location": "Fully Evolve Piplup"
     },
     {
       "key": "SEWADDLE",
@@ -428,7 +498,9 @@
         "BUG",
         "GRASS"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Sewaddle Family",
+      "evolve_location": "Fully Evolve Sewaddle"
     },
     {
       "key": "FLABEBE",
@@ -438,7 +510,9 @@
         "FAIRY",
         "FLORA"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Flabébé (Pink) Family",
+      "evolve_location": "Fully Evolve Flabébé (Pink)"
     },
     {
       "key": "FLABEBE_YELLOW",
@@ -448,7 +522,9 @@
         "FAIRY",
         "FLORA"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Flabébé (Yellow) Family",
+      "evolve_location": "Fully Evolve Flabébé (Yellow)"
     },
     {
       "key": "FLABEBE_ORANGE",
@@ -458,7 +534,9 @@
         "FAIRY",
         "FLORA"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Flabébé (Orange) Family",
+      "evolve_location": "Fully Evolve Flabébé (Orange)"
     },
     {
       "key": "FLABEBE_BLUE",
@@ -468,7 +546,9 @@
         "FAIRY",
         "FLORA"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Flabébé (Blue) Family",
+      "evolve_location": "Fully Evolve Flabébé (Blue)"
     },
     {
       "key": "FLABEBE_WHITE",
@@ -478,7 +558,9 @@
         "FAIRY",
         "FLORA"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Flabébé (White) Family",
+      "evolve_location": "Fully Evolve Flabébé (White)"
     },
     {
       "key": "ESPURR",
@@ -489,7 +571,9 @@
         "PSYCHIC",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Espurr Family",
+      "evolve_location": "Fully Evolve Espurr"
     },
     {
       "key": "HATENNA",
@@ -499,7 +583,9 @@
         "FAIRY",
         "PSYCHIC"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Hatenna Family",
+      "evolve_location": "Fully Evolve Hatenna"
     },
     {
       "key": "QUAXLY",
@@ -510,7 +596,9 @@
         "FIGHTING",
         "FLYING"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Quaxly Family",
+      "evolve_location": "Fully Evolve Quaxly"
     },
     {
       "key": "NACLI",
@@ -520,7 +608,9 @@
         "GOURMET",
         "ROCK"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Nacli Family",
+      "evolve_location": "Fully Evolve Nacli"
     },
     {
       "key": "BULBASAUR",
@@ -531,7 +621,9 @@
         "GRASS",
         "POISON"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Bulbasaur Family",
+      "evolve_location": "Fully Evolve Bulbasaur"
     },
     {
       "key": "ABRA",
@@ -541,7 +633,9 @@
         "HUMAN",
         "PSYCHIC"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Abra Family",
+      "evolve_location": "Fully Evolve Abra"
     },
     {
       "key": "TOTODILE",
@@ -552,7 +646,9 @@
         "MONSTER",
         "WATER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Totodile Family",
+      "evolve_location": "Fully Evolve Totodile"
     },
     {
       "key": "TOGEPI",
@@ -564,7 +660,9 @@
         "FLYING",
         "NORMAL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Togepi Family",
+      "evolve_location": "Fully Evolve Togepi"
     },
     {
       "key": "PHANPY",
@@ -575,7 +673,9 @@
         "GROUND",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Phanpy Family",
+      "evolve_location": "Fully Evolve Phanpy"
     },
     {
       "key": "MAGBY",
@@ -586,7 +686,9 @@
         "FIRE",
         "HUMAN"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Magby Family",
+      "evolve_location": "Fully Evolve Magby"
     },
     {
       "key": "LARVITAR",
@@ -597,7 +699,9 @@
         "MONSTER",
         "ROCK"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Larvitar Family",
+      "evolve_location": "Fully Evolve Larvitar"
     },
     {
       "key": "TORCHIC",
@@ -608,7 +712,9 @@
         "FIRE",
         "FLYING"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Torchic Family",
+      "evolve_location": "Fully Evolve Torchic"
     },
     {
       "key": "POOCHYENA",
@@ -618,7 +724,9 @@
         "DARK",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Poochyena Family",
+      "evolve_location": "Fully Evolve Poochyena"
     },
     {
       "key": "ZIGZAGOON",
@@ -628,7 +736,9 @@
         "FIELD",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Zigzagoon Family",
+      "evolve_location": "Fully Evolve Zigzagoon"
     },
     {
       "key": "TAILLOW",
@@ -638,7 +748,9 @@
         "FLYING",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Taillow Family",
+      "evolve_location": "Fully Evolve Taillow"
     },
     {
       "key": "WHISMUR",
@@ -648,7 +760,9 @@
         "NORMAL",
         "SOUND"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Whismur Family",
+      "evolve_location": "Fully Evolve Whismur"
     },
     {
       "key": "TRAPINCH",
@@ -659,7 +773,9 @@
         "DRAGON",
         "GROUND"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Trapinch Family",
+      "evolve_location": "Fully Evolve Trapinch"
     },
     {
       "key": "SNIVY",
@@ -669,7 +785,9 @@
         "FIELD",
         "GRASS"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Snivy Family",
+      "evolve_location": "Fully Evolve Snivy"
     },
     {
       "key": "VANILLITE",
@@ -680,7 +798,9 @@
         "GOURMET",
         "ICE"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Vanillite Family",
+      "evolve_location": "Fully Evolve Vanillite"
     },
     {
       "key": "DEINO",
@@ -690,7 +810,9 @@
         "DARK",
         "DRAGON"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Deino Family",
+      "evolve_location": "Fully Evolve Deino"
     },
     {
       "key": "HONEDGE",
@@ -701,7 +823,9 @@
         "GHOST",
         "STEEL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Honedge Family",
+      "evolve_location": "Fully Evolve Honedge"
     },
     {
       "key": "PAWMI",
@@ -711,7 +835,9 @@
         "ELECTRIC",
         "FIGHTING"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Pawmi Family",
+      "evolve_location": "Fully Evolve Pawmi"
     },
     {
       "key": "MANKEY",
@@ -722,7 +848,9 @@
         "GHOST",
         "WILD"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Mankey Family",
+      "evolve_location": "Fully Evolve Mankey"
     },
     {
       "key": "DRATINI",
@@ -733,7 +861,9 @@
         "DRAGON",
         "FLYING"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Dratini Family",
+      "evolve_location": "Fully Evolve Dratini"
     },
     {
       "key": "ELEKID",
@@ -745,7 +875,9 @@
         "ELECTRIC",
         "HUMAN"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Elekid Family",
+      "evolve_location": "Fully Evolve Elekid"
     },
     {
       "key": "WURMPLE",
@@ -757,7 +889,9 @@
         "NORMAL",
         "POISON"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Wurmple Family",
+      "evolve_location": "Fully Evolve Wurmple"
     },
     {
       "key": "RALTS",
@@ -769,7 +903,9 @@
         "HUMAN",
         "PSYCHIC"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Ralts Family",
+      "evolve_location": "Fully Evolve Ralts"
     },
     {
       "key": "SNORUNT",
@@ -779,7 +915,9 @@
         "GHOST",
         "ICE"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Snorunt Family",
+      "evolve_location": "Fully Evolve Snorunt"
     },
     {
       "key": "BELDUM",
@@ -790,7 +928,9 @@
         "PSYCHIC",
         "STEEL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Beldum Family",
+      "evolve_location": "Fully Evolve Beldum"
     },
     {
       "key": "BUDEW",
@@ -802,7 +942,9 @@
         "GRASS",
         "POISON"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Budew Family",
+      "evolve_location": "Fully Evolve Budew"
     },
     {
       "key": "GIBLE",
@@ -813,7 +955,9 @@
         "GROUND",
         "MONSTER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Gible Family",
+      "evolve_location": "Fully Evolve Gible"
     },
     {
       "key": "OSHAWOTT",
@@ -825,7 +969,9 @@
         "FIGHTING",
         "WATER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Oshawott Family",
+      "evolve_location": "Fully Evolve Oshawott"
     },
     {
       "key": "ROGGENROLA",
@@ -835,7 +981,9 @@
         "LIGHT",
         "ROCK"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Roggenrola Family",
+      "evolve_location": "Fully Evolve Roggenrola"
     },
     {
       "key": "DARUMAKA",
@@ -846,7 +994,9 @@
         "PSYCHIC",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Darumaka Family",
+      "evolve_location": "Fully Evolve Darumaka"
     },
     {
       "key": "LITTEN",
@@ -857,7 +1007,9 @@
         "FIELD",
         "FIRE"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Litten Family",
+      "evolve_location": "Fully Evolve Litten"
     },
     {
       "key": "ROCKRUFF",
@@ -870,7 +1022,9 @@
         "ROCK",
         "WILD"
       ],
-      "evolve_target": 2
+      "evolve_target": 2,
+      "item": "Rockruff Family",
+      "evolve_location": "Fully Evolve Rockruff"
     },
     {
       "key": "BOUNSWEET",
@@ -881,7 +1035,9 @@
         "GOURMET",
         "GRASS"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Bounsweet Family",
+      "evolve_location": "Fully Evolve Bounsweet"
     },
     {
       "key": "FUECOCO",
@@ -892,7 +1048,9 @@
         "GHOST",
         "SOUND"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Fuecoco Family",
+      "evolve_location": "Fully Evolve Fuecoco"
     },
     {
       "key": "TINKATINK",
@@ -902,7 +1060,9 @@
         "FAIRY",
         "STEEL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Tinkatink Family",
+      "evolve_location": "Fully Evolve Tinkatink"
     },
     {
       "key": "GASTLY",
@@ -913,7 +1073,9 @@
         "GHOST",
         "POISON"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Gastly Family",
+      "evolve_location": "Fully Evolve Gastly"
     },
     {
       "key": "RHYHORN",
@@ -924,7 +1086,9 @@
         "MONSTER",
         "ROCK"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Rhyhorn Family",
+      "evolve_location": "Fully Evolve Rhyhorn"
     },
     {
       "key": "PORYGON",
@@ -934,7 +1098,9 @@
         "ARTIFICIAL",
         "NORMAL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Porygon Family",
+      "evolve_location": "Fully Evolve Porygon"
     },
     {
       "key": "TEDDIURSA",
@@ -944,7 +1110,9 @@
         "GROUND",
         "WILD"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Teddiursa Family",
+      "evolve_location": "Fully Evolve Teddiursa"
     },
     {
       "key": "SHINX",
@@ -955,7 +1123,9 @@
         "FIELD",
         "LIGHT"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Shinx Family",
+      "evolve_location": "Fully Evolve Shinx"
     },
     {
       "key": "HAPPINY",
@@ -967,7 +1137,9 @@
         "GOURMET",
         "NORMAL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Happiny Family",
+      "evolve_location": "Fully Evolve Happiny"
     },
     {
       "key": "TIMBURR",
@@ -977,7 +1149,9 @@
         "FIGHTING",
         "HUMAN"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Timburr Family",
+      "evolve_location": "Fully Evolve Timburr"
     },
     {
       "key": "VENIPEDE",
@@ -988,7 +1162,9 @@
         "FIELD",
         "POISON"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Venipede Family",
+      "evolve_location": "Fully Evolve Venipede"
     },
     {
       "key": "SOLOSIS",
@@ -998,7 +1174,9 @@
         "AMORPHOUS",
         "PSYCHIC"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Solosis Family",
+      "evolve_location": "Fully Evolve Solosis"
     },
     {
       "key": "PAWNIARD",
@@ -1008,7 +1186,9 @@
         "DARK",
         "STEEL"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Pawniard Family",
+      "evolve_location": "Fully Evolve Pawniard"
     },
     {
       "key": "FLETCHLING",
@@ -1018,7 +1198,9 @@
         "FIRE",
         "FLYING"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Fletchling Family",
+      "evolve_location": "Fully Evolve Fletchling"
     },
     {
       "key": "GROOKEY",
@@ -1028,7 +1210,9 @@
         "GRASS",
         "SOUND"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Grookey Family",
+      "evolve_location": "Fully Evolve Grookey"
     },
     {
       "key": "SOBBLE",
@@ -1038,7 +1222,9 @@
         "AQUATIC",
         "WATER"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Sobble Family",
+      "evolve_location": "Fully Evolve Sobble"
     },
     {
       "key": "FRIGIBAX",
@@ -1048,7 +1234,9 @@
         "DRAGON",
         "ICE"
       ],
-      "evolve_target": 3
+      "evolve_target": 3,
+      "item": "Frigibax Family",
+      "evolve_location": "Fully Evolve Frigibax"
     }
   ],
   "synergies": [
@@ -1061,7 +1249,14 @@
         7,
         9
       ],
-      "shop_families": 11
+      "shop_families": 11,
+      "item": "Normal Pokemon",
+      "tier_locations": [
+        "Normal Synergy Tier 1",
+        "Normal Synergy Tier 2",
+        "Normal Synergy Tier 3",
+        "Normal Synergy Tier 4"
+      ]
     },
     {
       "key": "FLYING",
@@ -1072,7 +1267,14 @@
         6,
         8
       ],
-      "shop_families": 12
+      "shop_families": 12,
+      "item": "Flying Pokemon",
+      "tier_locations": [
+        "Flying Synergy Tier 1",
+        "Flying Synergy Tier 2",
+        "Flying Synergy Tier 3",
+        "Flying Synergy Tier 4"
+      ]
     },
     {
       "key": "FIELD",
@@ -1082,7 +1284,13 @@
         6,
         9
       ],
-      "shop_families": 12
+      "shop_families": 12,
+      "item": "Field Pokemon",
+      "tier_locations": [
+        "Field Synergy Tier 1",
+        "Field Synergy Tier 2",
+        "Field Synergy Tier 3"
+      ]
     },
     {
       "key": "DARK",
@@ -1092,7 +1300,13 @@
         5,
         7
       ],
-      "shop_families": 9
+      "shop_families": 9,
+      "item": "Dark Pokemon",
+      "tier_locations": [
+        "Dark Synergy Tier 1",
+        "Dark Synergy Tier 2",
+        "Dark Synergy Tier 3"
+      ]
     },
     {
       "key": "GROUND",
@@ -1103,7 +1317,14 @@
         6,
         8
       ],
-      "shop_families": 8
+      "shop_families": 8,
+      "item": "Ground Pokemon",
+      "tier_locations": [
+        "Ground Synergy Tier 1",
+        "Ground Synergy Tier 2",
+        "Ground Synergy Tier 3",
+        "Ground Synergy Tier 4"
+      ]
     },
     {
       "key": "PSYCHIC",
@@ -1113,7 +1334,13 @@
         5,
         7
       ],
-      "shop_families": 9
+      "shop_families": 9,
+      "item": "Psychic Pokemon",
+      "tier_locations": [
+        "Psychic Synergy Tier 1",
+        "Psychic Synergy Tier 2",
+        "Psychic Synergy Tier 3"
+      ]
     },
     {
       "key": "GRASS",
@@ -1124,7 +1351,14 @@
         7,
         9
       ],
-      "shop_families": 10
+      "shop_families": 10,
+      "item": "Grass Pokemon",
+      "tier_locations": [
+        "Grass Synergy Tier 1",
+        "Grass Synergy Tier 2",
+        "Grass Synergy Tier 3",
+        "Grass Synergy Tier 4"
+      ]
     },
     {
       "key": "BUG",
@@ -1135,7 +1369,14 @@
         6,
         8
       ],
-      "shop_families": 7
+      "shop_families": 7,
+      "item": "Bug Pokemon",
+      "tier_locations": [
+        "Bug Synergy Tier 1",
+        "Bug Synergy Tier 2",
+        "Bug Synergy Tier 3",
+        "Bug Synergy Tier 4"
+      ]
     },
     {
       "key": "WATER",
@@ -1145,7 +1386,13 @@
         6,
         9
       ],
-      "shop_families": 8
+      "shop_families": 8,
+      "item": "Water Pokemon",
+      "tier_locations": [
+        "Water Synergy Tier 1",
+        "Water Synergy Tier 2",
+        "Water Synergy Tier 3"
+      ]
     },
     {
       "key": "AQUATIC",
@@ -1156,7 +1403,14 @@
         6,
         8
       ],
-      "shop_families": 7
+      "shop_families": 7,
+      "item": "Aquatic Pokemon",
+      "tier_locations": [
+        "Aquatic Synergy Tier 1",
+        "Aquatic Synergy Tier 2",
+        "Aquatic Synergy Tier 3",
+        "Aquatic Synergy Tier 4"
+      ]
     },
     {
       "key": "POISON",
@@ -1166,7 +1420,13 @@
         5,
         7
       ],
-      "shop_families": 9
+      "shop_families": 9,
+      "item": "Poison Pokemon",
+      "tier_locations": [
+        "Poison Synergy Tier 1",
+        "Poison Synergy Tier 2",
+        "Poison Synergy Tier 3"
+      ]
     },
     {
       "key": "FAIRY",
@@ -1177,7 +1437,14 @@
         6,
         8
       ],
-      "shop_families": 13
+      "shop_families": 13,
+      "item": "Fairy Pokemon",
+      "tier_locations": [
+        "Fairy Synergy Tier 1",
+        "Fairy Synergy Tier 2",
+        "Fairy Synergy Tier 3",
+        "Fairy Synergy Tier 4"
+      ]
     },
     {
       "key": "FIGHTING",
@@ -1188,7 +1455,14 @@
         6,
         8
       ],
-      "shop_families": 11
+      "shop_families": 11,
+      "item": "Fighting Pokemon",
+      "tier_locations": [
+        "Fighting Synergy Tier 1",
+        "Fighting Synergy Tier 2",
+        "Fighting Synergy Tier 3",
+        "Fighting Synergy Tier 4"
+      ]
     },
     {
       "key": "FIRE",
@@ -1199,7 +1473,14 @@
         6,
         8
       ],
-      "shop_families": 11
+      "shop_families": 11,
+      "item": "Fire Pokemon",
+      "tier_locations": [
+        "Fire Synergy Tier 1",
+        "Fire Synergy Tier 2",
+        "Fire Synergy Tier 3",
+        "Fire Synergy Tier 4"
+      ]
     },
     {
       "key": "GHOST",
@@ -1210,7 +1491,14 @@
         6,
         8
       ],
-      "shop_families": 8
+      "shop_families": 8,
+      "item": "Ghost Pokemon",
+      "tier_locations": [
+        "Ghost Synergy Tier 1",
+        "Ghost Synergy Tier 2",
+        "Ghost Synergy Tier 3",
+        "Ghost Synergy Tier 4"
+      ]
     },
     {
       "key": "ROCK",
@@ -1220,7 +1508,13 @@
         4,
         6
       ],
-      "shop_families": 7
+      "shop_families": 7,
+      "item": "Rock Pokemon",
+      "tier_locations": [
+        "Rock Synergy Tier 1",
+        "Rock Synergy Tier 2",
+        "Rock Synergy Tier 3"
+      ]
     },
     {
       "key": "MONSTER",
@@ -1231,7 +1525,14 @@
         6,
         8
       ],
-      "shop_families": 6
+      "shop_families": 6,
+      "item": "Monster Pokemon",
+      "tier_locations": [
+        "Monster Synergy Tier 1",
+        "Monster Synergy Tier 2",
+        "Monster Synergy Tier 3",
+        "Monster Synergy Tier 4"
+      ]
     },
     {
       "key": "AMORPHOUS",
@@ -1241,7 +1542,13 @@
         5,
         7
       ],
-      "shop_families": 5
+      "shop_families": 5,
+      "item": "Amorphous Pokemon",
+      "tier_locations": [
+        "Amorphous Synergy Tier 1",
+        "Amorphous Synergy Tier 2",
+        "Amorphous Synergy Tier 3"
+      ]
     },
     {
       "key": "WILD",
@@ -1252,7 +1559,14 @@
         6,
         9
       ],
-      "shop_families": 14
+      "shop_families": 14,
+      "item": "Wild Pokemon",
+      "tier_locations": [
+        "Wild Synergy Tier 1",
+        "Wild Synergy Tier 2",
+        "Wild Synergy Tier 3",
+        "Wild Synergy Tier 4"
+      ]
     },
     {
       "key": "SOUND",
@@ -1262,7 +1576,13 @@
         4,
         6
       ],
-      "shop_families": 6
+      "shop_families": 6,
+      "item": "Sound Pokemon",
+      "tier_locations": [
+        "Sound Synergy Tier 1",
+        "Sound Synergy Tier 2",
+        "Sound Synergy Tier 3"
+      ]
     },
     {
       "key": "FLORA",
@@ -1273,7 +1593,14 @@
         5,
         6
       ],
-      "shop_families": 8
+      "shop_families": 8,
+      "item": "Flora Pokemon",
+      "tier_locations": [
+        "Flora Synergy Tier 1",
+        "Flora Synergy Tier 2",
+        "Flora Synergy Tier 3",
+        "Flora Synergy Tier 4"
+      ]
     },
     {
       "key": "STEEL",
@@ -1284,7 +1611,14 @@
         6,
         8
       ],
-      "shop_families": 9
+      "shop_families": 9,
+      "item": "Steel Pokemon",
+      "tier_locations": [
+        "Steel Synergy Tier 1",
+        "Steel Synergy Tier 2",
+        "Steel Synergy Tier 3",
+        "Steel Synergy Tier 4"
+      ]
     },
     {
       "key": "ELECTRIC",
@@ -1294,7 +1628,13 @@
         5,
         7
       ],
-      "shop_families": 6
+      "shop_families": 6,
+      "item": "Electric Pokemon",
+      "tier_locations": [
+        "Electric Synergy Tier 1",
+        "Electric Synergy Tier 2",
+        "Electric Synergy Tier 3"
+      ]
     },
     {
       "key": "ICE",
@@ -1305,7 +1645,14 @@
         6,
         8
       ],
-      "shop_families": 6
+      "shop_families": 6,
+      "item": "Ice Pokemon",
+      "tier_locations": [
+        "Ice Synergy Tier 1",
+        "Ice Synergy Tier 2",
+        "Ice Synergy Tier 3",
+        "Ice Synergy Tier 4"
+      ]
     },
     {
       "key": "BABY",
@@ -1315,7 +1662,13 @@
         5,
         7
       ],
-      "shop_families": 9
+      "shop_families": 9,
+      "item": "Baby Pokemon",
+      "tier_locations": [
+        "Baby Synergy Tier 1",
+        "Baby Synergy Tier 2",
+        "Baby Synergy Tier 3"
+      ]
     },
     {
       "key": "HUMAN",
@@ -1325,7 +1678,13 @@
         4,
         6
       ],
-      "shop_families": 7
+      "shop_families": 7,
+      "item": "Human Pokemon",
+      "tier_locations": [
+        "Human Synergy Tier 1",
+        "Human Synergy Tier 2",
+        "Human Synergy Tier 3"
+      ]
     },
     {
       "key": "DRAGON",
@@ -1335,7 +1694,13 @@
         5,
         7
       ],
-      "shop_families": 8
+      "shop_families": 8,
+      "item": "Dragon Pokemon",
+      "tier_locations": [
+        "Dragon Synergy Tier 1",
+        "Dragon Synergy Tier 2",
+        "Dragon Synergy Tier 3"
+      ]
     },
     {
       "key": "LIGHT",
@@ -1346,7 +1711,14 @@
         4,
         5
       ],
-      "shop_families": 5
+      "shop_families": 5,
+      "item": "Light Pokemon",
+      "tier_locations": [
+        "Light Synergy Tier 1",
+        "Light Synergy Tier 2",
+        "Light Synergy Tier 3",
+        "Light Synergy Tier 4"
+      ]
     },
     {
       "key": "GOURMET",
@@ -1356,7 +1728,13 @@
         4,
         5
       ],
-      "shop_families": 6
+      "shop_families": 6,
+      "item": "Gourmet Pokemon",
+      "tier_locations": [
+        "Gourmet Synergy Tier 1",
+        "Gourmet Synergy Tier 2",
+        "Gourmet Synergy Tier 3"
+      ]
     },
     {
       "key": "FOSSIL",
@@ -1366,7 +1744,13 @@
         4,
         6
       ],
-      "shop_families": 0
+      "shop_families": 0,
+      "item": "Fossil Pokemon",
+      "tier_locations": [
+        "Fossil Synergy Tier 1",
+        "Fossil Synergy Tier 2",
+        "Fossil Synergy Tier 3"
+      ]
     },
     {
       "key": "ARTIFICIAL",
@@ -1376,7 +1760,13 @@
         4,
         6
       ],
-      "shop_families": 5
+      "shop_families": 5,
+      "item": "Artificial Pokemon",
+      "tier_locations": [
+        "Artificial Synergy Tier 1",
+        "Artificial Synergy Tier 2",
+        "Artificial Synergy Tier 3"
+      ]
     },
     {
       "key": "STELLAR",
@@ -1386,189 +1776,240 @@
         2,
         3
       ],
-      "shop_families": 0
+      "shop_families": 0,
+      "item": "Stellar Pokemon",
+      "tier_locations": [
+        "Stellar Synergy Tier 1",
+        "Stellar Synergy Tier 2",
+        "Stellar Synergy Tier 3"
+      ]
     }
   ],
   "craftable_items": [
     {
       "key": "OLD_AMBER",
-      "name": "Old Amber"
+      "name": "Old Amber",
+      "location": "Craft Old Amber"
     },
     {
       "key": "DAWN_STONE",
-      "name": "Dawn Stone"
+      "name": "Dawn Stone",
+      "location": "Craft Dawn Stone"
     },
     {
       "key": "WATER_STONE",
-      "name": "Water Stone"
+      "name": "Water Stone",
+      "location": "Craft Water Stone"
     },
     {
       "key": "THUNDER_STONE",
-      "name": "Thunder Stone"
+      "name": "Thunder Stone",
+      "location": "Craft Thunder Stone"
     },
     {
       "key": "FIRE_STONE",
-      "name": "Fire Stone"
+      "name": "Fire Stone",
+      "location": "Craft Fire Stone"
     },
     {
       "key": "MOON_STONE",
-      "name": "Moon Stone"
+      "name": "Moon Stone",
+      "location": "Craft Moon Stone"
     },
     {
       "key": "DUSK_STONE",
-      "name": "Dusk Stone"
+      "name": "Dusk Stone",
+      "location": "Craft Dusk Stone"
     },
     {
       "key": "LEAF_STONE",
-      "name": "Leaf Stone"
+      "name": "Leaf Stone",
+      "location": "Craft Leaf Stone"
     },
     {
       "key": "ICE_STONE",
-      "name": "Ice Stone"
+      "name": "Ice Stone",
+      "location": "Craft Ice Stone"
     },
     {
       "key": "CHOICE_SPECS",
-      "name": "Choice Specs"
+      "name": "Choice Specs",
+      "location": "Craft Choice Specs"
     },
     {
       "key": "SOUL_DEW",
-      "name": "Soul Dew"
+      "name": "Soul Dew",
+      "location": "Craft Soul Dew"
     },
     {
       "key": "UPGRADE",
-      "name": "Upgrade"
+      "name": "Upgrade",
+      "location": "Craft Upgrade"
     },
     {
       "key": "REAPER_CLOTH",
-      "name": "Reaper Cloth"
+      "name": "Reaper Cloth",
+      "location": "Craft Reaper Cloth"
     },
     {
       "key": "ABILITY_SHIELD",
-      "name": "Ability Shield"
+      "name": "Ability Shield",
+      "location": "Craft Ability Shield"
     },
     {
       "key": "POWER_LENS",
-      "name": "Power Lens"
+      "name": "Power Lens",
+      "location": "Craft Power Lens"
     },
     {
       "key": "POKEMONOMICON",
-      "name": "Pokemonomicon"
+      "name": "Pokemonomicon",
+      "location": "Craft Pokemonomicon"
     },
     {
       "key": "HEAVY_DUTY_BOOTS",
-      "name": "Heavy-Duty Boots"
+      "name": "Heavy-Duty Boots",
+      "location": "Craft Heavy-Duty Boots"
     },
     {
       "key": "AQUA_EGG",
-      "name": "Aqua Egg"
+      "name": "Aqua Egg",
+      "location": "Craft Aqua Egg"
     },
     {
       "key": "BLUE_ORB",
-      "name": "Blue Orb"
+      "name": "Blue Orb",
+      "location": "Craft Blue Orb"
     },
     {
       "key": "SCOPE_LENS",
-      "name": "Scope Lens"
+      "name": "Scope Lens",
+      "location": "Craft Scope Lens"
     },
     {
       "key": "STAR_DUST",
-      "name": "Star Dust"
+      "name": "Star Dust",
+      "location": "Craft Star Dust"
     },
     {
       "key": "GREEN_ORB",
-      "name": "Green Orb"
+      "name": "Green Orb",
+      "location": "Craft Green Orb"
     },
     {
       "key": "DEEP_SEA_TOOTH",
-      "name": "Deep Sea Tooth"
+      "name": "Deep Sea Tooth",
+      "location": "Craft Deep Sea Tooth"
     },
     {
       "key": "SHINY_CHARM",
-      "name": "Shiny Charm"
+      "name": "Shiny Charm",
+      "location": "Craft Shiny Charm"
     },
     {
       "key": "XRAY_VISION",
-      "name": "XRay Vision"
+      "name": "XRay Vision",
+      "location": "Craft XRay Vision"
     },
     {
       "key": "RAZOR_FANG",
-      "name": "Razor Fang"
+      "name": "Razor Fang",
+      "location": "Craft Razor Fang"
     },
     {
       "key": "GRACIDEA_FLOWER",
-      "name": "Gracidea Flower"
+      "name": "Gracidea Flower",
+      "location": "Craft Gracidea Flower"
     },
     {
       "key": "LOADED_DICE",
-      "name": "Loaded Dice"
+      "name": "Loaded Dice",
+      "location": "Craft Loaded Dice"
     },
     {
       "key": "PUNCHING_GLOVE",
-      "name": "Punching Glove"
+      "name": "Punching Glove",
+      "location": "Craft Punching Glove"
     },
     {
       "key": "MUSCLE_BAND",
-      "name": "Muscle Band"
+      "name": "Muscle Band",
+      "location": "Craft Muscle Band"
     },
     {
       "key": "WONDER_BOX",
-      "name": "Wonder Box"
+      "name": "Wonder Box",
+      "location": "Craft Wonder Box"
     },
     {
       "key": "SMOKE_BALL",
-      "name": "Smoke Ball"
+      "name": "Smoke Ball",
+      "location": "Craft Smoke Ball"
     },
     {
       "key": "WIDE_LENS",
-      "name": "Wide Lens"
+      "name": "Wide Lens",
+      "location": "Craft Wide Lens"
     },
     {
       "key": "RAZOR_CLAW",
-      "name": "Razor Claw"
+      "name": "Razor Claw",
+      "location": "Craft Razor Claw"
     },
     {
       "key": "SAFETY_GOGGLES",
-      "name": "Safety Goggles"
+      "name": "Safety Goggles",
+      "location": "Craft Safety Goggles"
     },
     {
       "key": "KINGS_ROCK",
-      "name": "King's Rock"
+      "name": "King's Rock",
+      "location": "Craft King's Rock"
     },
     {
       "key": "STICKY_BARB",
-      "name": "Sticky Barb"
+      "name": "Sticky Barb",
+      "location": "Craft Sticky Barb"
     },
     {
       "key": "PROTECTIVE_PADS",
-      "name": "Protective Pads"
+      "name": "Protective Pads",
+      "location": "Craft Protective Pads"
     },
     {
       "key": "MAX_REVIVE",
-      "name": "Max Revive"
+      "name": "Max Revive",
+      "location": "Craft Max Revive"
     },
     {
       "key": "ASSAULT_VEST",
-      "name": "Assault Vest"
+      "name": "Assault Vest",
+      "location": "Craft Assault Vest"
     },
     {
       "key": "SHELL_BELL",
-      "name": "Shell Bell"
+      "name": "Shell Bell",
+      "location": "Craft Shell Bell"
     },
     {
       "key": "POKE_DOLL",
-      "name": "Poke Doll"
+      "name": "Poke Doll",
+      "location": "Craft Poke Doll"
     },
     {
       "key": "RED_ORB",
-      "name": "Red Orb"
+      "name": "Red Orb",
+      "location": "Craft Red Orb"
     },
     {
       "key": "FLAME_ORB",
-      "name": "Flame Orb"
+      "name": "Flame Orb",
+      "location": "Craft Flame Orb"
     },
     {
       "key": "ROCKY_HELMET",
-      "name": "Rocky Helmet"
+      "name": "Rocky Helmet",
+      "location": "Craft Rocky Helmet"
     }
   ],
   "components": [
@@ -1608,48 +2049,133 @@
   "pve_stages": [
     {
       "turn": 1,
-      "name": "Magikarp"
+      "name": "Magikarp",
+      "location": "PvE Stage 1: Magikarp"
     },
     {
       "turn": 2,
-      "name": "Rattata"
+      "name": "Rattata",
+      "location": "PvE Stage 2: Rattata"
     },
     {
       "turn": 3,
-      "name": "Spearow"
+      "name": "Spearow",
+      "location": "PvE Stage 3: Spearow"
     },
     {
       "turn": 9,
-      "name": "Gyarados"
+      "name": "Gyarados",
+      "location": "PvE Stage 9: Gyarados"
     },
     {
       "turn": 14,
-      "name": "Mewtwo"
+      "name": "Mewtwo",
+      "location": "PvE Stage 14: Mewtwo"
     },
     {
       "turn": 19,
-      "name": "Tower Duo"
+      "name": "Tower Duo",
+      "location": "PvE Stage 19: Tower Duo"
     },
     {
       "turn": 24,
-      "name": "Legendary Birds"
+      "name": "Legendary Birds",
+      "location": "PvE Stage 24: Legendary Birds"
     },
     {
       "turn": 28,
-      "name": "Legendary Beasts"
+      "name": "Legendary Beasts",
+      "location": "PvE Stage 28: Legendary Beasts"
     },
     {
       "turn": 32,
-      "name": "Super Ancients"
+      "name": "Super Ancients",
+      "location": "PvE Stage 32: Super Ancients"
     },
     {
       "turn": 36,
-      "name": "Legendary Giants"
+      "name": "Legendary Giants",
+      "location": "PvE Stage 36: Legendary Giants"
     },
     {
       "turn": 40,
-      "name": "Arceus"
+      "name": "Arceus",
+      "location": "PvE Stage 40: Arceus"
     }
+  ],
+  "stage_locations": {
+    "5": "Reach Stage 5",
+    "10": "Reach Stage 10",
+    "15": "Reach Stage 15",
+    "20": "Reach Stage 20",
+    "25": "Reach Stage 25",
+    "30": "Reach Stage 30",
+    "35": "Reach Stage 35",
+    "40": "Reach Stage 40"
+  },
+  "win_locations": [
+    "Win Game 1",
+    "Win Game 2",
+    "Win Game 3",
+    "Win Game 4",
+    "Win Game 5",
+    "Win Game 6",
+    "Win Game 7",
+    "Win Game 8",
+    "Win Game 9",
+    "Win Game 10",
+    "Win Game 11",
+    "Win Game 12",
+    "Win Game 13",
+    "Win Game 14",
+    "Win Game 15",
+    "Win Game 16",
+    "Win Game 17",
+    "Win Game 18",
+    "Win Game 19",
+    "Win Game 20",
+    "Win Game 21",
+    "Win Game 22",
+    "Win Game 23",
+    "Win Game 24",
+    "Win Game 25",
+    "Win Game 26",
+    "Win Game 27",
+    "Win Game 28",
+    "Win Game 29",
+    "Win Game 30"
+  ],
+  "top4_locations": [
+    "Top 4 Finish 1",
+    "Top 4 Finish 2",
+    "Top 4 Finish 3",
+    "Top 4 Finish 4",
+    "Top 4 Finish 5",
+    "Top 4 Finish 6",
+    "Top 4 Finish 7",
+    "Top 4 Finish 8",
+    "Top 4 Finish 9",
+    "Top 4 Finish 10",
+    "Top 4 Finish 11",
+    "Top 4 Finish 12",
+    "Top 4 Finish 13",
+    "Top 4 Finish 14",
+    "Top 4 Finish 15",
+    "Top 4 Finish 16",
+    "Top 4 Finish 17",
+    "Top 4 Finish 18",
+    "Top 4 Finish 19",
+    "Top 4 Finish 20",
+    "Top 4 Finish 21",
+    "Top 4 Finish 22",
+    "Top 4 Finish 23",
+    "Top 4 Finish 24",
+    "Top 4 Finish 25",
+    "Top 4 Finish 26",
+    "Top 4 Finish 27",
+    "Top 4 Finish 28",
+    "Top 4 Finish 29",
+    "Top 4 Finish 30"
   ],
   "item_ids": {
     "Charmander Family": 1346454273,

@@ -40,6 +40,15 @@ export default function GameShop() {
         <GameExperience />
       </div>
       <ToastContainer
+        containerId="toast-archipelago"
+        position="top-right"
+        autoClose={4000}
+        hideProgressBar
+        newestOnTop
+        closeOnClick
+        limit={5}
+      />
+      <ToastContainer
         className="toast"
         toastClassName="toast-shop"
         containerId="toast-money"

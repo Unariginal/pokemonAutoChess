@@ -19,6 +19,11 @@ import {
 } from "../config"
 import { type AtlasNodeId, STAGE_ATLAS_UNLOCKED } from "../config/game/atlas"
 import { GADGETS } from "../config/game/gadgets"
+import {
+  ArchipelagoTracker,
+  applyArchipelagoUpgrades,
+  sanitizeArchipelagoUnlocks
+} from "../core/archipelago"
 import { canUseDebugTools, executeDebugAction } from "../core/debug-tools"
 import { unequipItems } from "../core/effects/items"
 import { computeElo } from "../core/elo"
@@ -103,6 +108,7 @@ import { TownEncounters } from "../types/enum/TownEncounter"
 import { TradeStatus } from "../types/enum/TradeStatus"
 import { WandererBehavior, WandererType } from "../types/enum/Wanderer"
 import { GameEvent } from "../types/events"
+import type { IArchipelagoUnlocks } from "../types/interfaces/Archipelago"
 import type { IDetailledPokemon } from "../types/interfaces/IDetailledPokemon"
 import type {
   IPokemonCollectionItemForPlayer,
@@ -150,6 +156,8 @@ export default class GameRoom extends Room<{ state: GameState }> {
   additionalRarePool: Array<Pkm>
   additionalEpicPool: Array<Pkm>
   miniGame: MiniGame
+  /** Set in Archipelago games: reports progress to the players' Archipelago clients. */
+  archipelago: ArchipelagoTracker | null = null
   private pendingGivingInProgress = new Set<string>()
   constructor() {
     super()
@@ -181,7 +189,8 @@ export default class GameRoom extends Room<{ state: GameState }> {
     minRank,
     maxRank,
     tournamentId,
-    bracketId
+    bracketId,
+    archipelagoUnlocks
   }: {
     users: Record<string, IGameUser>
     preparationId: string
@@ -194,6 +203,7 @@ export default class GameRoom extends Room<{ state: GameState }> {
     maxRank: EloRank | null
     tournamentId: string | null
     bracketId: string | null
+    archipelagoUnlocks?: Record<string, IArchipelagoUnlocks> | null
   }) {
     logger.info("Create Game ", this.roomId)
 
@@ -239,6 +249,21 @@ export default class GameRoom extends Room<{ state: GameState }> {
       maxRank,
       specialGameRule
     )
+    if (gameMode === GameMode.ARCHIPELAGO) {
+      // must happen before the first shops are drawn below
+      this.archipelago = new ArchipelagoTracker((playerId) =>
+        this.clients.find((cli) => cli.auth?.uid === playerId)
+      )
+      const families = new Set<Pkm>()
+      for (const [uid, unlocks] of Object.entries(archipelagoUnlocks ?? {})) {
+        this.archipelago.addPlayer(uid)
+        sanitizeArchipelagoUnlocks(unlocks)?.families.forEach((f) =>
+          families.add(f)
+        )
+      }
+      this.state.shop.restrictToFamilies(families)
+    }
+
     this.miniGame.create(
       this.state.avatars,
       this.state.floatingItems,
@@ -370,6 +395,12 @@ export default class GameRoom extends Room<{ state: GameState }> {
             )
 
             this.state.players.set(user.uid, player)
+            const apUnlocks = sanitizeArchipelagoUnlocks(
+              archipelagoUnlocks?.[user.uid]
+            )
+            if (this.archipelago && apUnlocks) {
+              applyArchipelagoUpgrades(player, apUnlocks) // before the first shop
+            }
             this.state.shop.assignShop(player, false, this.state)
             player.doubleUpPartnerId = users[uid].doubleUpPartnerId ?? ""
             player.doubleUpTeamId = users[uid].doubleUpTeamId ?? ""
@@ -409,6 +440,26 @@ export default class GameRoom extends Room<{ state: GameState }> {
           logger.error("shop error", message, error)
         }
       }
+    })
+
+    this.onMessage(Transfer.ARCHIPELAGO_UNLOCKS, (client, payload) => {
+      // items received during the game unlock more families right away
+      if (!client.auth || !this.archipelago?.isTracked(client.auth.uid)) return
+      const unlocks = sanitizeArchipelagoUnlocks(payload)
+      if (!unlocks) return
+      this.state.shop.allowFamilies(unlocks.families)
+      const player = this.state.players.get(client.auth.uid)
+      if (player) applyArchipelagoUpgrades(player, unlocks)
+    })
+
+    this.onMessage(Transfer.ARCHIPELAGO_ITEMS, (client, payload) => {
+      const player = client.auth && this.state.players.get(client.auth.uid)
+      if (player) this.archipelago?.applyItems(player, this.state, payload)
+    })
+
+    this.onMessage(Transfer.ARCHIPELAGO_DEATH, (client, payload) => {
+      const player = client.auth && this.state.players.get(client.auth.uid)
+      if (player) this.archipelago?.applyDeathLink(player, this.state, payload)
     })
 
     this.onMessage(Transfer.REMOVE_FROM_SHOP, (client, index) => {

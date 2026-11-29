@@ -81,11 +81,12 @@ class BadgesRequired(Range):
 
 
 class SynergyMasterTier(Range):
-    """synergy_master goal: the synergy tier you need to reach on each synergy."""
+    """synergy_master goal: the synergy tier you need to reach on each synergy.
+    A synergy with fewer tiers than this counts once it reaches its highest tier, so tier 4 means "max it out"."""
 
     display_name = "Synergy Master Tier"
     range_start = 1
-    range_end = 3
+    range_end = 4
     default = 2
 
 
@@ -164,10 +165,20 @@ class EvolveChecks(DefaultOnToggle):
 
 
 class ProgressiveUpgrades(Toggle):
-    """Start with 3 shop slots and a max level of 7. "Progressive Shop Slot" and
-    "Progressive Max Level" items raise them back to 5 and 9."""
+    """Start with 4 shop slots and a max level of 7. Two "Progressive Shop Slot" and two
+    "Progressive Max Level" items raise them back to 6 and 9."""
 
     display_name = "Progressive Upgrades"
+
+
+class DeathLinkDamage(Range):
+    """With DeathLink on: how much HP you lose when someone else dies. 100 knocks you out of the game.
+    You send a DeathLink when you are knocked out of a game."""
+
+    display_name = "DeathLink Damage"
+    range_start = 1
+    range_end = 100
+    default = 50
 
 
 class LogicDifficulty(Choice):
@@ -212,6 +223,7 @@ class PACOptions(PerGameCommonOptions):
     logic_difficulty: LogicDifficulty
     trap_percentage: TrapPercentage
     death_link: DeathLink
+    death_link_damage: DeathLinkDamage
 
 
 option_groups = [
@@ -222,4 +234,5 @@ option_groups = [
         [MaxStage, WinChecks, Top4Checks, SynergyTierChecks, SynergyMaxThreshold, CraftChecks, EvolveChecks],
     ),
     OptionGroup("Difficulty", [LogicDifficulty, TrapPercentage]),
+    OptionGroup("DeathLink", [DeathLink, DeathLinkDamage]),
 ]

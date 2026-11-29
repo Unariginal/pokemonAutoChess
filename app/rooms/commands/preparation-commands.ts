@@ -291,7 +291,27 @@ export class OnGameStartRequestCommand extends Command<
         }
       })
 
-      if (nbHumanPlayers < MIN_HUMAN_PLAYERS && process.env.MODE !== "dev") {
+      const isArchipelago = this.state.gameMode === GameMode.ARCHIPELAGO
+
+      if (isArchipelago) {
+        const missingUnlocks = schemaValues(this.state.users).some(
+          (user) => !user.isBot && !this.room.archipelagoUnlocks.has(user.uid)
+        )
+        if (missingUnlocks) {
+          this.state.addMessage({
+            authorId: "Server",
+            payload: `Connect to your Archipelago server from the lobby before starting the game.`,
+            avatar: "0079/Sigh"
+          })
+          return
+        }
+      }
+
+      if (
+        nbHumanPlayers < MIN_HUMAN_PLAYERS &&
+        process.env.MODE !== "dev" &&
+        !isArchipelago // Archipelago games are always solo
+      ) {
         this.state.addMessage({
           authorId: "Server",
           payload: `Due to the current high traffic on the game, to limit the resources used server side, only games with a minimum of ${MIN_HUMAN_PLAYERS} players are authorized.`,
@@ -303,7 +323,8 @@ export class OnGameStartRequestCommand extends Command<
       if (
         !allUsersReady &&
         (this.state.gameMode === GameMode.CUSTOM_LOBBY ||
-          this.state.gameMode === GameMode.DOUBLE_UP)
+          this.state.gameMode === GameMode.DOUBLE_UP ||
+          isArchipelago)
       ) {
         this.state.addMessage({
           authorId: "Server",
@@ -414,7 +435,10 @@ export class OnGameStartRequestCommand extends Command<
           specialGameRule: this.state.specialGameRule,
           tournamentId: this.room.metadata?.tournamentId,
           bracketId: this.room.metadata?.bracketId,
-          minRank: this.state.minRank
+          minRank: this.state.minRank,
+          archipelagoUnlocks: isArchipelago
+            ? Object.fromEntries(this.room.archipelagoUnlocks)
+            : null
         })
 
         this.state.users.forEach((user) => {

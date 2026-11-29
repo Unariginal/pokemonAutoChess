@@ -139,9 +139,7 @@ export function getSellPrice(
   } else if (stars === 1) {
     price = RarityCost[pokemon.rarity]
   } else {
-    price = Math.ceil(
-      RarityCost[pokemon.rarity] * Math.pow(3, stars - 1) * 0.75
-    )
+    price = Math.ceil(RarityCost[pokemon.rarity] * 3 ** (stars - 1) * 0.75)
   }
 
   return price
@@ -176,12 +174,38 @@ const RareShop = getRegularsTier1(PRECOMPUTED_POKEMONS_PER_RARITY.RARE)
 const EpicShop = getRegularsTier1(PRECOMPUTED_POKEMONS_PER_RARITY.EPIC)
 const UltraShop = getRegularsTier1(PRECOMPUTED_POKEMONS_PER_RARITY.ULTRA)
 
+const ShopRarities = [
+  Rarity.COMMON,
+  Rarity.UNCOMMON,
+  Rarity.RARE,
+  Rarity.EPIC,
+  Rarity.ULTRA
+] as const
+
+/** The first stage of every family in the regular shop. Archipelago unlocks are made of these. */
+export const RegularShopPokemons: ReadonlySet<Pkm> = new Set([
+  ...CommonShop,
+  ...UncommonShop,
+  ...RareShop,
+  ...EpicShop,
+  ...UltraShop
+])
+
+/** Archipelago: the last shop slots stay empty until "Progressive Shop Slot" items unlock them. */
+export function isShopSlotLocked(player: Player, shopIndex: number): boolean {
+  return (
+    shopIndex >= 0 && shopIndex >= SHOP_SIZE - player.archipelagoLockedShopSlots
+  )
+}
+
 export default class Shop {
-  commonPool: Pkm[] = new Array<Pkm>()
-  uncommonPool: Pkm[] = new Array<Pkm>()
-  rarePool: Pkm[] = new Array<Pkm>()
-  epicPool: Pkm[] = new Array<Pkm>()
-  ultraPool: Pkm[] = new Array<Pkm>()
+  commonPool: Pkm[] = [] as Pkm[]
+  uncommonPool: Pkm[] = [] as Pkm[]
+  rarePool: Pkm[] = [] as Pkm[]
+  epicPool: Pkm[] = [] as Pkm[]
+  ultraPool: Pkm[] = [] as Pkm[]
+  /** Archipelago games: the only regular shop families that may be offered. null means no restriction. */
+  allowedFamilies: Set<Pkm> | null = null
   constructor() {
     this.commonPool = CommonShop.flatMap((pkm) =>
       Array(getPoolSize(Rarity.COMMON, 3)).fill(pkm)
@@ -215,6 +239,54 @@ export default class Shop {
     }
   }
 
+  /** Archipelago: limit the shop to these families. Anything else is removed from the pools. */
+  restrictToFamilies(families: Iterable<Pkm>) {
+    this.allowedFamilies = new Set(
+      [...families].filter((p) => RegularShopPokemons.has(p))
+    )
+    for (const rarity of ShopRarities) {
+      const pool = this.getPool(rarity)!
+      const kept = pool.filter((p) => this.allowedFamilies!.has(p))
+      pool.length = 0
+      pool.push(...kept)
+    }
+  }
+
+  /** Archipelago: add families unlocked during a game to the pools. */
+  allowFamilies(families: Iterable<Pkm>) {
+    if (!this.allowedFamilies) return
+    for (const pkm of families) {
+      if (!RegularShopPokemons.has(pkm) || this.allowedFamilies.has(pkm))
+        continue
+      this.allowedFamilies.add(pkm)
+      const { rarity } = getPokemonData(pkm)
+      const pool = this.getPool(rarity)
+      if (pool) pool.push(...Array(getPoolSize(rarity, 3)).fill(pkm))
+    }
+  }
+
+  isAllowed(pkm: Pkm): boolean {
+    return (
+      this.allowedFamilies === null ||
+      this.allowedFamilies.has(getPokemonBaseline(pkm))
+    )
+  }
+
+  /** Archipelago: when nothing of the rolled rarity is unlocked, offer the closest rarity that has something. */
+  getClosestAvailableRarity(rarity: Rarity): Rarity {
+    if (this.allowedFamilies === null) return rarity
+    const index = ShopRarities.indexOf(rarity as (typeof ShopRarities)[number])
+    if (index < 0 || (this.getPool(rarity)?.length ?? 0) > 0) return rarity
+    for (let distance = 1; distance < ShopRarities.length; distance++) {
+      for (const i of [index - distance, index + distance]) {
+        const candidate = ShopRarities[i]
+        if (candidate && (this.getPool(candidate)?.length ?? 0) > 0)
+          return candidate
+      }
+    }
+    return rarity
+  }
+
   getRegionalPool(rarity: Rarity, player: Player) {
     switch (rarity) {
       case Rarity.COMMON:
@@ -234,6 +306,7 @@ export default class Shop {
     const pkm: Pkm = pkmsFromProposition(pkmProposition)[0]
     if (state.additionalPokemons.includes(pkm)) return // already added, like in Everyone is here scribble
     state.additionalPokemons.push(pkm)
+    this.allowedFamilies?.add(pkm)
     let { rarity, stages } = getPokemonData(pkm)
     if (pkm === Pkm.CHERUBI) stages = 2 // special case for Cherubi that has 3 stages but should have the pool size of a 2 stage
     const pool = this.getPool(rarity)
@@ -301,6 +374,10 @@ export default class Shop {
       return // regional pokemons sold in a region other than their original region are not added back to the pool
     }
 
+    if (!regional && !this.isAllowed(baseline)) {
+      return // Archipelago: Pokemon from outside the unlocked families don't join the shop pool
+    }
+
     const pool = regional
       ? this.getRegionalPool(rarity, player)
       : this.getPool(rarity)
@@ -357,6 +434,10 @@ export default class Shop {
       const unowns = getUnownsPoolPerStage(state.stageLevel)
       const chosenUnowns: Pkm[] = []
       for (let i = 0; i < SHOP_SIZE; i++) {
+        if (isShopSlotLocked(player, i)) {
+          player.shop[i] = Pkm.DEFAULT
+          continue
+        }
         const availableUnowns = unowns.filter((u) => !chosenUnowns.includes(u))
         const randomUnown = pickRandomIn(availableUnowns)
         chosenUnowns.push(randomUnown)
@@ -389,7 +470,12 @@ export default class Shop {
   ): Pkm {
     let pkm = Pkm.MAGIKARP
     const candidates = (this.getPool(rarity) ?? [])
-      .concat(this.getRegionalPool(rarity, player) ?? [])
+      .concat(
+        (this.getRegionalPool(rarity, player) ?? []).filter(
+          // Archipelago: regional Pokemon aren't items yet, so they stay out of restricted shops
+          () => this.allowedFamilies === null
+        )
+      )
       .map((pkm) => {
         if (pkm in PkmRegionalVariants) {
           const regionalVariants = PkmRegionalVariants[pkm]!.filter((p) =>
@@ -450,6 +536,8 @@ export default class Shop {
     noSpecial = false,
     specificTypes?: Synergy[]
   ): Pkm {
+    if (isShopSlotLocked(player, shopIndex)) return Pkm.DEFAULT
+
     const dittoRate =
       DITTO_BASE_RATE +
       DITTO_RATE_PER_REROLL * player.gameStats.rerollCountSinceLastDitto
@@ -485,7 +573,7 @@ export default class Shop {
 
     const wildChance = getWildChance(player, state.stageLevel)
     const finals = player.getFinalizedLines()
-    let specificTypesWanted: Synergy[] | undefined = undefined
+    let specificTypesWanted: Synergy[] | undefined
 
     const attractors = schemaValues(player.board).filter(
       (p) => p.items.has(Item.INCENSE) || p.dishes.has(Item.HONEY)
@@ -597,7 +685,7 @@ export default class Shop {
     }
 
     return this.getRandomPokemonFromPool(
-      rarity,
+      this.getClosestAvailableRarity(rarity),
       player,
       finals,
       specificTypesWanted

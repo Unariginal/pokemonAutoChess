@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import type { GameMode } from "../../../../../types/enum/Game"
+import { GameMode } from "../../../../../types/enum/Game"
 import { cc } from "../../utils/jsx"
 
 export function GameModeIcon(props: { gameMode: GameMode }) {
@@ -9,7 +9,11 @@ export function GameModeIcon(props: { gameMode: GameMode }) {
       alt={t(`game_modes.${props.gameMode}`)}
       title={t(`game_modes.${props.gameMode}`)}
       className={cc(props.gameMode.toLowerCase(), "gamemode icon")}
-      src={`/assets/ui/${props.gameMode.toLowerCase()}.png`}
+      src={`/assets/ui/${(
+        props.gameMode === GameMode.ARCHIPELAGO
+          ? GameMode.CUSTOM_LOBBY // no dedicated Archipelago icon yet
+          : props.gameMode
+      ).toLowerCase()}.png`}
       draggable="false"
     />
   )

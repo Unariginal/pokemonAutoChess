@@ -6,7 +6,7 @@ and asks for more of them the further a check is into a game.
 """
 
 import math
-from typing import TYPE_CHECKING, Callable, Dict, List
+from typing import TYPE_CHECKING, Callable, Dict, List, Tuple
 
 from BaseClasses import CollectionState
 
@@ -34,8 +34,19 @@ DIFFICULTY_SYNERGY_SLACK = {
 # Share of all families needed to fully evolve a family of each rarity.
 EVOLVE_POWER = {"COMMON": 0.10, "UNCOMMON": 0.15, "RARE": 0.20, "EPIC": 0.25, "ULTRA": 0.30}
 
-BASE_SHOP_SLOTS = 3
+SHOP_SLOTS = 6
+BASE_SHOP_SLOTS = 4
 BASE_MAX_LEVEL = 7
+
+
+def synergy_master_tier(synergy: Synergy, tier: int) -> int:
+    """The tier a synergy needs for the synergy_master goal: the chosen tier, or its max tier if it has fewer."""
+    return min(tier, len(synergy.thresholds))
+
+
+def synergy_master_candidates(tier: int) -> List[Tuple[Synergy, int]]:
+    """Synergies that can count toward the synergy_master goal, with the tier each one needs."""
+    return [(s, synergy_master_tier(s, tier)) for s in SYNERGIES if tier_possible(s, synergy_master_tier(s, tier))]
 
 
 def tier_possible(synergy: Synergy, tier: int, max_threshold: int = MAX_LEVEL) -> bool:
@@ -95,8 +106,8 @@ class PACLogic:
 
     def shop_slots(self, state: CollectionState) -> int:
         if not self.progressive:
-            return 5
-        return min(5, BASE_SHOP_SLOTS + state.count("Progressive Shop Slot", self.player))
+            return SHOP_SLOTS
+        return min(SHOP_SLOTS, BASE_SHOP_SLOTS + state.count("Progressive Shop Slot", self.player))
 
     # --- Requirements ---------------------------------------------------
 
@@ -107,7 +118,7 @@ class PACLogic:
         if share <= 0:
             return True
         # A narrow shop makes everything a bit harder, so each missing slot counts as 10% fewer families.
-        penalty = 1 + 0.1 * (5 - self.shop_slots(state))
+        penalty = 1 + 0.1 * (SHOP_SLOTS - self.shop_slots(state))
         return self.family_count(state) >= self.families_needed(share * penalty)
 
     @staticmethod
@@ -167,12 +178,12 @@ class PACLogic:
         return lambda state: state.has_from_list(badges, self.player, required) and win(state)
 
     def goal_synergy_master(self, tier: int, count: int) -> Rule:
-        candidates = [s for s in SYNERGIES if tier_possible(s, tier)]
+        candidates = synergy_master_candidates(tier)
 
         def rule(state: CollectionState) -> bool:
             reached = 0
-            for s in candidates:
-                if self.can_reach_synergy_tier(state, s, tier):
+            for s, needed_tier in candidates:
+                if self.can_reach_synergy_tier(state, s, needed_tier):
                     reached += 1
                     if reached >= count:
                         return True

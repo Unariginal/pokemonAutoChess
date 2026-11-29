@@ -86,6 +86,18 @@ export function RoomSelectionMenu(props: {
             <h2>{t(`game_modes.${GameMode.CUSTOM_LOBBY}`)}</h2>
             <p>{t(`game_modes_descriptions.${GameMode.CUSTOM_LOBBY}`)}</p>
           </li>
+          <li
+            className="my-box"
+            onClick={() => props.onSelectMode(GameMode.ARCHIPELAGO)}
+          >
+            <img
+              src="assets/ui/game_modes/custom_lobby.png"
+              alt={t(`game_modes.${GameMode.ARCHIPELAGO}`)}
+              draggable="false"
+            />
+            <h2>{t(`game_modes.${GameMode.ARCHIPELAGO}`)}</h2>
+            <p>{t(`game_modes_descriptions.${GameMode.ARCHIPELAGO}`)}</p>
+          </li>
         </ul>
       }
     />

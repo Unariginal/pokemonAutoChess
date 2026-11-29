@@ -5712,7 +5712,8 @@
 		"SCRIBBLE": "Smeargle's Scribble",
 		"CUSTOM_LOBBY": "Custom room",
 		"TOURNAMENT": "Tournament",
-		"DOUBLE_UP": "Double Up"
+		"DOUBLE_UP": "Double Up",
+		"ARCHIPELAGO": "Archipelago"
 	},
 	"game_modes_descriptions": {
 		"CLASSIC": "The casual PAC Experience !\n8 players, Elo disabled, open to everyone.",
@@ -5720,7 +5721,8 @@
 		"SCRIBBLE": "Play for fun ! 8 players, Elo disabled\nA new special rule is added for this game.",
 		"CUSTOM_LOBBY": "Create a private room to play with your friends or with bots",
 		"DOUBLE_UP": "Team up with a partner and outlast every other duo!",
-		"TOURNAMENT": "This match is part of a tournament. Check Discord for upcoming events."
+		"TOURNAMENT": "This match is part of a tournament. Check Discord for upcoming events.",
+		"ARCHIPELAGO": "Solo games against bots for an Archipelago multiworld. Your shop only offers the Pokemon your items have unlocked."
 	},
 	"notification": {
 		"info_title": "Information",
@@ -5880,5 +5882,32 @@
 		"connection_orb_description": "The start of your journey. You can only activate nodes connected to already activated nodes.",
 		"pokemon_that_can_mega_evolve": "Pokémon that can mega evolve have the MEGA_STONE symbol on their portrait.",
 		"pokemon_that_can_gigantamax": "Pokémon that can gigantamax have the DYNAMAX_BAND symbol on their portrait."
+	},
+	"archipelago": {
+		"title": "Archipelago",
+		"server": "Server address",
+		"slot": "Slot name",
+		"password": "Password",
+		"connect": "Connect",
+		"disconnect": "Disconnect",
+		"connecting": "Connecting...",
+		"connected_as": "Connected as {{slot}}",
+		"not_connected": "Connect to your Archipelago server to start a game.",
+		"families_unlocked": "Families unlocked: {{count}} / {{total}}",
+		"checks_done": "Checks done: {{done}} / {{total}}",
+		"goal": "Goal",
+		"goal_done": "Goal complete!",
+		"create_game": "Create Archipelago game",
+		"add_bots_hint": "Add bots to the room, then start the game.",
+		"connection_failed": "Could not connect: {{error}}",
+		"goals": {
+			"win_games": "Win {{count}} games",
+			"gym_badges": "Collect {{count}} Gym Badges, then win a game",
+			"synergy_master": "Reach tier {{tier}} (or the max tier) on {{count}} synergies",
+			"full_evolutions": "Fully evolve {{count}} families"
+		},
+		"item_received": "{{item}} from {{player}}",
+		"item_applied": "Applied: {{item}}",
+		"death_received": "DeathLink from {{player}}: -{{damage}} HP"
 	}
 }

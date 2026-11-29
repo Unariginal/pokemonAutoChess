@@ -543,6 +543,7 @@ export class JoinOrOpenRoomCommand extends Command<
 
     switch (gameMode) {
       case GameMode.CUSTOM_LOBBY:
+      case GameMode.ARCHIPELAGO:
         return [new OpenGameCommand().setPayload({ gameMode, client })]
 
       case GameMode.CLASSIC: {
@@ -694,7 +695,11 @@ export class OpenGameCommand extends Command<
       noElo = false
     } else if (gameMode === GameMode.SCRIBBLE) {
       roomName = "Smeargle's Scribble"
-    } else if (gameMode === GameMode.CUSTOM_LOBBY) {
+    } else if (
+      gameMode === GameMode.CUSTOM_LOBBY ||
+      gameMode === GameMode.ARCHIPELAGO
+    ) {
+      if (gameMode === GameMode.ARCHIPELAGO) roomName = "Archipelago"
       ownerId = user.uid
       const secureCode = randomBytes(4)
         .toString("base64url")

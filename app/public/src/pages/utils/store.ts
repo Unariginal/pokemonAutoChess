@@ -105,7 +105,9 @@ export enum LocalStoreKeys {
   COLLECTION_FILTER = "collection_filter",
   TRANSLATION_EDITS = "translation_edits",
   LAST_TAB_OPENED_PICKER = "last_tab_opened_picker",
-  LAST_TAB_OPENED_WIKI = "last_tab_opened_wiki"
+  LAST_TAB_OPENED_WIKI = "last_tab_opened_wiki",
+  ARCHIPELAGO_CONNECTION = "archipelago_connection",
+  ARCHIPELAGO_PENDING = "archipelago_pending"
 }
 
 export const localStore = new LocalStore<LocalStoreKeys>()

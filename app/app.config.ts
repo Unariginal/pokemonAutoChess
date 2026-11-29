@@ -223,39 +223,53 @@ export const server = defineServer({
      * Read more: https://expressjs.com/en/starter/basic-routing.html
      */
 
+    const cspDefaultSources = [
+      "'self'",
+      "https://*.pokemon-auto-chess.com",
+      "wss://*.pokemon-auto-chess.com",
+      "https://*.firebaseapp.com",
+      "https://apis.google.com",
+      "https://*.googleapis.com",
+      "https://*.doubleclick.net", // google ads, required for youtube embedded
+      "https://*.githubusercontent.com",
+      "http://raw.githubusercontent.com",
+      "https://api.github.com",
+      "https://*.youtube.com",
+      "https://pokemon.darkatek7.com",
+      "https://eternara.site",
+      "https://www.penumbra-autochess.com",
+      "https://pokechess.com.br",
+      "https://uruwhy.online",
+      "https://koala-pac.com",
+      "https://pokev9.52kx.net",
+      "https://www.john-auto-chess.com",
+      "https://pokemon-auto-spire.com",
+      "https://www.pokemon-auto-legacy.com",
+      ...(isDevelopment &&
+      process.env.FIREBASE_AUTH_EMULATOR_HOST &&
+      process.env.FIREBASE_AUTH_EMULATOR_URL
+        ? [new URL(process.env.FIREBASE_AUTH_EMULATOR_URL).origin]
+        : [])
+    ]
+    // Archipelago game mode: the browser connects straight to the player's Archipelago server.
+    // Rooms hosted on archipelago.gg use a different port each, and players often self-host locally.
+    const archipelagoSources = [
+      "wss://archipelago.gg:*",
+      "ws://archipelago.gg:*",
+      "ws://localhost:*",
+      "wss://localhost:*",
+      "ws://127.0.0.1:*",
+      "wss://127.0.0.1:*"
+    ]
+
     app.use(
       helmet({
         crossOriginOpenerPolicy: false, // required for firebase auth
         contentSecurityPolicy: {
           directives: {
-            defaultSrc: [
-              "'self'",
-              "https://*.pokemon-auto-chess.com",
-              "wss://*.pokemon-auto-chess.com",
-              "https://*.firebaseapp.com",
-              "https://apis.google.com",
-              "https://*.googleapis.com",
-              "https://*.doubleclick.net", // google ads, required for youtube embedded
-              "https://*.githubusercontent.com",
-              "http://raw.githubusercontent.com",
-              "https://api.github.com",
-              "https://*.youtube.com",
-              "https://pokemon.darkatek7.com",
-              "https://eternara.site",
-              "https://www.penumbra-autochess.com",
-              "https://pokechess.com.br",
-              "https://uruwhy.online",
-              "https://koala-pac.com",
-              "https://pokev9.52kx.net",
-              "https://www.john-auto-chess.com",
-              "https://pokemon-auto-spire.com",
-              "https://www.pokemon-auto-legacy.com",
-              ...(isDevelopment &&
-              process.env.FIREBASE_AUTH_EMULATOR_HOST &&
-              process.env.FIREBASE_AUTH_EMULATOR_URL
-                ? [new URL(process.env.FIREBASE_AUTH_EMULATOR_URL).origin]
-                : [])
-            ],
+            defaultSrc: cspDefaultSources,
+            // websockets fall back to defaultSrc, so list it again plus the Archipelago servers
+            connectSrc: [...cspDefaultSources, ...archipelagoSources],
             scriptSrc: [
               "'self'",
               "'unsafe-inline'",

@@ -29,7 +29,7 @@ from .gamedata import (
     TRAPS,
 )
 from .options import Goal, PACOptions, UnlockMode, option_groups
-from .rules import PACLogic, tier_possible
+from .rules import PACLogic, synergy_master_candidates, tier_possible
 
 GAME = "Pokemon Auto Chess"
 VICTORY = "Victory"
@@ -109,7 +109,7 @@ class PACWorld(World):
 
         if opts.goal == Goal.option_synergy_master:
             tier = opts.synergy_master_tier.value
-            possible = sum(1 for s in SYNERGIES if tier_possible(s, tier))
+            possible = len(synergy_master_candidates(tier))
             if opts.synergy_master_count.value > possible:
                 logger.warning(
                     f"{self.player_name}: only {possible} synergies can reach tier {tier}, "
@@ -277,5 +277,6 @@ class PACWorld(World):
                 "max_stage",
                 "progressive_upgrades",
                 "death_link",
+                "death_link_damage",
             ),
         }

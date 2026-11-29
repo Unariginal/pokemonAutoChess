@@ -908,6 +908,7 @@ export class OnDragDropItemCommand extends Command<
       }
 
       const itemCombined = recipe[0] as Item
+      this.room.archipelago?.onCraft(player, itemCombined)
 
       if (recipe[1].includes(Item.SILK_SCARF)) {
         player.scarvesItems.push(itemCombined)
@@ -1049,6 +1050,7 @@ export class OnShopRerollCommand extends Command<GameRoom, string> {
   execute(id) {
     const player = this.state.players.get(id)
     if (!player || !player.alive) return
+    if (this.state.stageLevel < player.archipelagoShopLockedUntilStage) return // Archipelago Shop Lock Trap
     const rollCost = player.shopFreeRolls > 0 ? 0 : 1
     const canRoll = (player?.money ?? 0) >= rollCost
 
@@ -1073,6 +1075,7 @@ export class OnLockCommand extends Command<GameRoom, string> {
   execute(id) {
     const player = this.state.players.get(id)
     if (!player || !player.alive) return
+    if (this.state.stageLevel < player.archipelagoShopLockedUntilStage) return // Archipelago Shop Lock Trap
     player.shopLocked = !player.shopLocked
   }
 }
@@ -1498,6 +1501,7 @@ export class OnUpdatePhaseCommand extends Command<GameRoom> {
       if (client) {
         client.send(Transfer.FINAL_RANK, player.rank)
       }
+      this.room.archipelago?.onKnockedOut(player)
     })
   }
 
@@ -1909,6 +1913,7 @@ export class OnUpdatePhaseCommand extends Command<GameRoom> {
     this.computeAchievements()
     this.checkDeath()
     const isGameFinished = this.checkEndGame()
+    const fightStage = this.state.stageLevel
 
     if (!isGameFinished) {
       this.state.stageLevel += 1
@@ -2012,6 +2017,18 @@ export class OnUpdatePhaseCommand extends Command<GameRoom> {
       })
       // Update Bots after unown deletion so unown in bot boards are not deleted
       this.state.botManager.updateBots(this.room)
+    }
+
+    if (this.room.archipelago) {
+      this.state.players.forEach((player: Player) => {
+        const wonPVE =
+          isPVE && player.history.at(-1)?.result === BattleResult.WIN
+        this.room.archipelago?.afterFight(
+          player,
+          this.state,
+          wonPVE ? fightStage : null
+        )
+      })
     }
   }
 

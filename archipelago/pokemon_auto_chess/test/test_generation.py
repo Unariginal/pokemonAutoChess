@@ -45,3 +45,12 @@ class TestFewChecks(PACTestBase):
         "evolve_checks": False,
         "max_stage": 10,
     }
+
+
+class TestSynergyMasterTier4(PACTestBase):
+    """At tier 4, 3-tier synergies count once maxed out; a count above what can be reached is lowered."""
+
+    options = {"goal": "synergy_master", "synergy_master_tier": 4, "synergy_master_count": 25}
+
+    def test_count_is_capped(self) -> None:
+        self.assertEqual(self.world.options.synergy_master_count.value, 22)

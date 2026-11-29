@@ -16,7 +16,8 @@ export enum GameMode {
   RANKED = "RANKED",
   SCRIBBLE = "SCRIBBLE",
   TOURNAMENT = "TOURNAMENT",
-  DOUBLE_UP = "DOUBLE_UP"
+  DOUBLE_UP = "DOUBLE_UP",
+  ARCHIPELAGO = "ARCHIPELAGO"
 }
 
 export enum GamePhaseState {

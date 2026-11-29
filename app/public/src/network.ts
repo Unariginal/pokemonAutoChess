@@ -16,6 +16,7 @@ import type { MaintenanceOrder } from "../../types/enum/MaintenanceOrder"
 import type { SpecialGameRule } from "../../types/enum/SpecialGameRule"
 import type { IUserMetadataJSON } from "../../types/interfaces/UserMetadata"
 import { logger } from "../../utils/logger"
+import { archipelagoSession } from "./archipelago/archipelago-session"
 import { initializeFirebase } from "./firebase"
 import type { IBot } from "./models/bot-v2"
 import { LocalStoreKeys, localStore } from "./pages/utils/store.js"
@@ -157,6 +158,7 @@ export function joinPreparation(
 ) {
   leaveAllRooms()
   rooms.preparation = room
+  archipelagoSession.attachPreparationRoom(room)
   localStore.set(
     LocalStoreKeys.RECONNECTION_PREPARATION,
     {
@@ -173,6 +175,7 @@ export function joinGame(
 ) {
   leaveAllRooms()
   rooms.game = room
+  archipelagoSession.attachGameRoom(room)
   localStore.set(
     LocalStoreKeys.RECONNECTION_GAME,
     {

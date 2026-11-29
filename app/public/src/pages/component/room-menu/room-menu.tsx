@@ -9,6 +9,7 @@ import { block, throttle } from "../../../../../utils/function"
 import { joinExistingPreparationRoom } from "../../../game/lobby-logic"
 import { useAppDispatch, useAppSelector } from "../../../hooks"
 import { rooms } from "../../../network"
+import { ArchipelagoPanel } from "../archipelago/archipelago-panel"
 import { GameModeIcon } from "../icons/game-mode-icon"
 import { IngameRoomsList } from "./game-rooms-menu"
 import RoomItem from "./room-item"
@@ -29,8 +30,10 @@ export default function RoomMenu() {
   const user = useAppSelector((state) => state.network.profile)
   const [showRoomSelectionMenu, setShowRoomSelectionMenu] =
     useState<boolean>(false)
+  const [showArchipelagoPanel, setShowArchipelagoPanel] =
+    useState<boolean>(false)
 
-  const requestRoom = throttle(async function (gameMode: GameMode) {
+  const requestRoom = throttle(async (gameMode: GameMode) => {
     if (rooms.lobby) {
       rooms.lobby.send(Transfer.REQUEST_ROOM, gameMode)
       setShowRoomSelectionMenu(false)
@@ -150,7 +153,23 @@ export default function RoomMenu() {
       <RoomSelectionMenu
         show={showRoomSelectionMenu}
         onClose={() => setShowRoomSelectionMenu(false)}
-        onSelectMode={(mode) => requestRoom(mode)}
+        onSelectMode={(mode) => {
+          if (mode === GameMode.ARCHIPELAGO) {
+            // connect to the Archipelago server first, the panel creates the room
+            setShowRoomSelectionMenu(false)
+            setShowArchipelagoPanel(true)
+          } else {
+            requestRoom(mode)
+          }
+        }}
+      />
+      <ArchipelagoPanel
+        show={showArchipelagoPanel}
+        onClose={() => setShowArchipelagoPanel(false)}
+        onCreateGame={() => {
+          setShowArchipelagoPanel(false)
+          requestRoom(GameMode.ARCHIPELAGO)
+        }}
       />
       <button
         onClick={() => setShowRoomSelectionMenu(true)}

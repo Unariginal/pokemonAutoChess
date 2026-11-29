@@ -308,11 +308,33 @@ const output = {
   filler: FILLER,
   traps: TRAPS,
   progressive: PROGRESSIVE,
-  families,
-  synergies,
-  craftable_items: craftableItems,
+  // Exact Archipelago names are written out so the game client never has to rebuild them.
+  families: families.map((f) => ({
+    ...f,
+    item: familyItem(f.name),
+    evolve_location: `Fully Evolve ${f.name}`
+  })),
+  synergies: synergies.map((s) => ({
+    ...s,
+    item: synergyItem(s.name),
+    tier_locations: s.thresholds.map((_, tier) =>
+      synergyTierLocation(s.name, tier + 1)
+    )
+  })),
+  craftable_items: craftableItems.map((i) => ({
+    ...i,
+    location: `Craft ${i.name}`
+  })),
   components,
-  pve_stages: pveStages,
+  pve_stages: pveStages.map((p) => ({
+    ...p,
+    location: pveLocation(p.turn, p.name)
+  })),
+  stage_locations: Object.fromEntries(
+    STAGE_CHECKS.map((s) => [s, `Reach Stage ${s}`])
+  ),
+  win_locations: range(1, MAX_WIN_CHECKS).map((n) => `Win Game ${n}`),
+  top4_locations: range(1, MAX_WIN_CHECKS).map((n) => `Top 4 Finish ${n}`),
   item_ids: itemAlloc.ids,
   location_ids: locationAlloc.ids,
   retired_ids: { items: itemAlloc.retired, locations: locationAlloc.retired }

@@ -270,7 +270,8 @@ export const AtlasNodeEffects: { [nodeId in AtlasNodeId]?: AtlasNodeEffect } = {
   },
 
   awakening: (player, room) => {
-    player.experienceManager.maxLevel = 10
+    // +1 rather than = 10, so it stacks with levels Archipelago's progressive upgrades are still locking
+    player.experienceManager.maxLevel += 1
     const pokemonsOnBoard = schemaValues(player.board)
     pokemonsOnBoard.forEach((pokemon) => {
       if (

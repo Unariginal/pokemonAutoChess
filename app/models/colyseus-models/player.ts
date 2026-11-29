@@ -131,6 +131,12 @@ export default class Player extends Schema implements IPlayer {
   @type("int16") life = 100
   @view() @type("boolean") shopLocked: boolean = false
   @view() @type("uint8") shopFreeRolls: number = 0
+  /** Archipelago: shop slots (from the last one) still locked by missing "Progressive Shop Slot" items. */
+  archipelagoLockedShopSlots = 0
+  /** Archipelago: levels still locked by missing "Progressive Max Level" items. */
+  archipelagoLockedLevels = 0
+  /** Archipelago: the Shop Lock Trap blocks rerolling and unlocking the shop before this stage. */
+  archipelagoShopLockedUntilStage = 0
   @type("uint8") streak: number = 0
   @type("uint8") maxInterest: number = 5
   @type("uint8") interest: number = 0

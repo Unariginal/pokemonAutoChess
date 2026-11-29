@@ -23,6 +23,21 @@ number of different synergies; or fully evolve a number of different families.
 
 ## What other items are there?
 
-Filler items give a bonus in your next game (gold, a reroll, an item component, extra HP). Traps
-mess with your shop. With Progressive Upgrades on, you start with fewer shop slots and a lower max
-level, and items raise them.
+Filler and trap items take effect in the Archipelago game you're playing, or in your next one if
+you're between games. Each one applies once.
+
+- Bonus Gold: +5 gold
+- Free Reroll: one free shop reroll
+- Random Item Component: a random basic item
+- Bonus HP: +10 HP, up to 100
+- Magikarp Shop Trap: your shop turns into Magikarp
+- Shop Lock Trap: your shop is locked through the next round, and you can't reroll or unlock it
+- Gold Tax Trap: lose a quarter of your gold (at least 3)
+
+With Progressive Upgrades on, you start with 4 shop slots and a max level of 7, and items raise them
+to 6 and 9.
+
+## DeathLink
+
+When you are knocked out of a game, everyone with DeathLink dies. When someone else dies, you lose
+DeathLink Damage HP (100 knocks you out).

@@ -8,11 +8,13 @@ import {
 } from "colyseus"
 import { getAuth, type UserRecord } from "firebase-admin/auth"
 import { MAX_PLAYERS_PER_GAME } from "../config"
+import { sanitizeArchipelagoUnlocks } from "../core/archipelago"
 import UserMetadata from "../models/mongo-models/user-metadata"
 import { type IPreparationMetadata, Role, Transfer } from "../types"
 import { CloseCodes } from "../types/enum/CloseCodes"
 import type { EloRank } from "../types/enum/EloRank"
 import { type BotDifficulty, GameMode } from "../types/enum/Game"
+import type { IArchipelagoUnlocks } from "../types/interfaces/Archipelago"
 import type { IBot } from "../types/models/bot-v2"
 import { logger } from "../utils/logger"
 import { schemaValues } from "../utils/schemas"
@@ -40,6 +42,8 @@ export default class PreparationRoom extends Room<{ state: PreparationState }> {
   clients!: ClientArray<Client<{ auth: UserRecord }>>
   private roomPassword: string | null
   autoStartTimeout: Delayed | null = null
+  /** Archipelago games: the unlocks each player's browser reported, by user id. */
+  archipelagoUnlocks = new Map<string, IArchipelagoUnlocks>()
 
   constructor() {
     super()
@@ -129,6 +133,9 @@ export default class PreparationRoom extends Room<{ state: PreparationState }> {
       type: "preparation"
     })
     this.maxClients = 8
+    if (options.gameMode === GameMode.ARCHIPELAGO) {
+      this.maxClients = 1 // Archipelago games are solo games against bots
+    }
     if (options.gameMode === GameMode.TOURNAMENT) {
       this.autoDispose = false
     }
@@ -199,6 +206,12 @@ export default class PreparationRoom extends Room<{ state: PreparationState }> {
         (options.autoStartDelayInSeconds - 10 * 60) * 1000
       )
     }
+
+    this.onMessage(Transfer.ARCHIPELAGO_UNLOCKS, (client, payload) => {
+      if (this.state.gameMode !== GameMode.ARCHIPELAGO || !client.auth) return
+      const unlocks = sanitizeArchipelagoUnlocks(payload)
+      if (unlocks) this.archipelagoUnlocks.set(client.auth.uid, unlocks)
+    })
 
     this.onMessage(Transfer.KICK, (client, message) => {
       logger.info(Transfer.KICK, this.roomName)
