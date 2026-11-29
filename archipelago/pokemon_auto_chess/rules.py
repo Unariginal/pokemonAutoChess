@@ -35,8 +35,8 @@ DIFFICULTY_SYNERGY_SLACK = {
 EVOLVE_POWER = {"COMMON": 0.10, "UNCOMMON": 0.15, "RARE": 0.20, "EPIC": 0.25, "ULTRA": 0.30}
 
 SHOP_SLOTS = 6
-BASE_SHOP_SLOTS = 4
-BASE_MAX_LEVEL = 7
+# The family share at which every progressive upgrade is expected back (the share for stage 40).
+UPGRADES_FULL_SHARE = 0.5
 
 
 def synergy_master_tier(synergy: Synergy, tier: int) -> int:
@@ -63,7 +63,8 @@ class PACLogic:
         self.mode = world.options.unlock_mode.value
         self.multiplier = DIFFICULTY_MULTIPLIER[world.options.logic_difficulty.value]
         self.slack = DIFFICULTY_SYNERGY_SLACK[world.options.logic_difficulty.value]
-        self.progressive = bool(world.options.progressive_upgrades.value)
+        self.locked_shop_slots = world.options.progressive_shop_slots.value
+        self.locked_levels = world.options.progressive_max_levels.value
         self._synergy_family_items: Dict[str, List[str]] = {
             s.key: [f.item_name for f in FAMILIES if s.key in f.types] for s in SYNERGIES
         }
@@ -100,14 +101,12 @@ class PACLogic:
         return bool(self.family_mask(state) >> family.bit & 1)
 
     def max_level(self, state: CollectionState) -> int:
-        if not self.progressive:
-            return MAX_LEVEL
-        return min(MAX_LEVEL, BASE_MAX_LEVEL + state.count("Progressive Max Level", self.player))
+        missing = max(0, self.locked_levels - state.count("Progressive Max Level", self.player))
+        return MAX_LEVEL - missing
 
     def shop_slots(self, state: CollectionState) -> int:
-        if not self.progressive:
-            return SHOP_SLOTS
-        return min(SHOP_SLOTS, BASE_SHOP_SLOTS + state.count("Progressive Shop Slot", self.player))
+        missing = max(0, self.locked_shop_slots - state.count("Progressive Shop Slot", self.player))
+        return SHOP_SLOTS - missing
 
     # --- Requirements ---------------------------------------------------
 
@@ -117,9 +116,15 @@ class PACLogic:
     def has_power(self, state: CollectionState, share: float) -> bool:
         if share <= 0:
             return True
-        # A narrow shop makes everything a bit harder, so each missing slot counts as 10% fewer families.
-        penalty = 1 + 0.1 * (SHOP_SLOTS - self.shop_slots(state))
-        return self.family_count(state) >= self.families_needed(share * penalty)
+        return self.family_count(state) >= self.families_needed(share) and self.has_upgrades(state, share)
+
+    def has_upgrades(self, state: CollectionState, share: float) -> bool:
+        """Later checks need progressive upgrades back: none early on, all of them by the time a check
+        asks for UPGRADES_FULL_SHARE of the families (stage 40). The opening stays as open as without them."""
+        needed = min(1.0, share / UPGRADES_FULL_SHARE)
+        return state.count("Progressive Shop Slot", self.player) >= math.floor(
+            self.locked_shop_slots * needed
+        ) and state.count("Progressive Max Level", self.player) >= math.floor(self.locked_levels * needed)
 
     @staticmethod
     def stage_share(turn: int) -> float:

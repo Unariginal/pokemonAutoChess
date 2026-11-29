@@ -62,6 +62,9 @@ export interface ArchipelagoSlotData {
   synergy_master_count: number
   evolutions_required: number
   max_stage: number
+  /** How many progressive items the seed has. Older seeds have progressive_upgrades instead. */
+  progressive_shop_slots: number
+  progressive_max_levels: number
   progressive_upgrades: number
   death_link: number
   death_link_damage: number
@@ -133,7 +136,8 @@ const LOCATION_NAMES = new Map(
 )
 /** Items with an effect applied once in a game, rather than a lasting unlock. */
 const ONE_SHOT_ITEMS = new Set([...pacData.filler, ...pacData.traps])
-const PROGRESSIVE_STEPS = 2
+/** Seeds generated before the progressive counts were options had 2 of each. */
+const LEGACY_PROGRESSIVE_ITEMS = 2
 const TOAST_CONTAINER = "toast-archipelago"
 
 function isArchipelagoGame(room: Room) {
@@ -341,16 +345,23 @@ class ArchipelagoSession {
     if (this.snapshot.slotData) {
       unlocks.lockedPicks = computeLockedPicks(received, this.snapshot.slotData)
     }
-    if (this.snapshot.slotData?.progressive_upgrades) {
-      const count = (name: string) =>
-        received.filter((i) => i.name === name).length
-      unlocks.lockedShopSlots = Math.max(
-        0,
-        PROGRESSIVE_STEPS - count("Progressive Shop Slot")
+    const slotData = this.snapshot.slotData
+    if (slotData) {
+      const legacy = slotData.progressive_upgrades
+        ? LEGACY_PROGRESSIVE_ITEMS
+        : 0
+      const locked = (total: number | undefined, item: string) =>
+        Math.max(
+          0,
+          (total ?? legacy) - received.filter((i) => i.name === item).length
+        )
+      unlocks.lockedShopSlots = locked(
+        slotData.progressive_shop_slots,
+        "Progressive Shop Slot"
       )
-      unlocks.lockedLevels = Math.max(
-        0,
-        PROGRESSIVE_STEPS - count("Progressive Max Level")
+      unlocks.lockedLevels = locked(
+        slotData.progressive_max_levels,
+        "Progressive Max Level"
       )
     }
     return unlocks

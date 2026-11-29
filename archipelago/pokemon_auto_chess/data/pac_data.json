@@ -1,6 +1,6 @@
 {
   "generated_by": "gen/export-archipelago-data.ts",
-  "game_version": "7.0.0",
+  "game_version": "7.0.0-beta",
   "max_level": 9,
   "shop_rarities": [
     "COMMON",

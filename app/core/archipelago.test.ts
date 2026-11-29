@@ -126,9 +126,9 @@ test("unlock payloads clamp progressive steps", () => {
     sanitizeArchipelagoUnlocks({
       families: [],
       lockedShopSlots: 9,
-      lockedLevels: -3
+      lockedLevels: 7.4
     }),
-    { families: [], lockedShopSlots: 2, lockedLevels: 0, lockedPicks: [] }
+    { families: [], lockedShopSlots: 5, lockedLevels: 6, lockedPicks: [] }
   )
 })
 

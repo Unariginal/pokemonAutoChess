@@ -7,7 +7,6 @@ from Options import (
     OptionGroup,
     PerGameCommonOptions,
     Range,
-    Toggle,
 )
 
 
@@ -164,11 +163,24 @@ class EvolveChecks(DefaultOnToggle):
     display_name = "Evolve Checks"
 
 
-class ProgressiveUpgrades(Toggle):
-    """Start with 4 shop slots and a max level of 7. Two "Progressive Shop Slot" and two
-    "Progressive Max Level" items raise them back to 6 and 9."""
+class ProgressiveShopSlots(Range):
+    """How many "Progressive Shop Slot" items there are. You start with that many of the 6 shop slots
+    locked, and each item opens one. 0 turns them off; at least one slot is always open."""
 
-    display_name = "Progressive Upgrades"
+    display_name = "Progressive Shop Slots"
+    range_start = 0
+    range_end = 5
+    default = 0
+
+
+class ProgressiveMaxLevels(Range):
+    """How many "Progressive Max Level" items there are. Your max level starts that much below 9, and each
+    item raises it by one. 0 turns them off; the max level never starts below 3."""
+
+    display_name = "Progressive Max Levels"
+    range_start = 0
+    range_end = 6
+    default = 0
 
 
 class DeathLinkDamage(Range):
@@ -233,7 +245,8 @@ class PACOptions(PerGameCommonOptions):
     synergy_max_threshold: SynergyMaxThreshold
     craft_checks: CraftChecks
     evolve_checks: EvolveChecks
-    progressive_upgrades: ProgressiveUpgrades
+    progressive_shop_slots: ProgressiveShopSlots
+    progressive_max_levels: ProgressiveMaxLevels
     regional_families: RegionalFamilies
     pick_items: PickItems
     logic_difficulty: LogicDifficulty
@@ -245,7 +258,15 @@ class PACOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Unlocks",
-        [UnlockMode, StartingFamilies, StartingSynergies, ProgressiveUpgrades, RegionalFamilies, PickItems],
+        [
+            UnlockMode,
+            StartingFamilies,
+            StartingSynergies,
+            ProgressiveShopSlots,
+            ProgressiveMaxLevels,
+            RegionalFamilies,
+            PickItems,
+        ],
     ),
     OptionGroup("Goal", [Goal, GoalWins, BadgesRequired, SynergyMasterTier, SynergyMasterCount, EvolutionsRequired]),
     OptionGroup(

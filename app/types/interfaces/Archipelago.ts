@@ -14,9 +14,9 @@ export const ArchipelagoPicks: ArchipelagoPick[] = [
 export interface IArchipelagoUnlocks {
   /** Base (first stage) Pokemon of every shop family the player may be offered. */
   families: Pkm[]
-  /** Progressive upgrades: shop slots still locked, counted from the last slot (0 to 2). */
+  /** Progressive upgrades: shop slots still locked, counted from the last slot (0 to 5). */
   lockedShopSlots?: number
-  /** Progressive upgrades: max levels still locked (0 to 2). */
+  /** Progressive upgrades: max levels still locked (0 to 6). */
   lockedLevels?: number
   /** Pick stages still locked: no proposition is made for them. */
   lockedPicks?: ArchipelagoPick[]

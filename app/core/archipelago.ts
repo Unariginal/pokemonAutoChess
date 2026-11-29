@@ -38,7 +38,9 @@ import { pickRandomIn } from "../utils/random"
 import { getSynergyTier } from "./synergies"
 
 const MAX_LIFE = 100
-const PROGRESSIVE_STEPS = 2
+/** The most shop slots and levels progressive upgrades can lock (one slot and max level 3 remain). */
+const MAX_LOCKED_SHOP_SLOTS = 5
+const MAX_LOCKED_LEVELS = 6
 
 /** Keeps only valid values from an unlocks payload sent by a client. */
 export function sanitizeArchipelagoUnlocks(
@@ -52,9 +54,9 @@ export function sanitizeArchipelagoUnlocks(
     lockedPicks?: unknown
   }
   if (!Array.isArray(families)) return null
-  const steps = (value: unknown) =>
+  const steps = (value: unknown, max: number) =>
     typeof value === "number" && Number.isFinite(value)
-      ? clamp(Math.round(value), 0, PROGRESSIVE_STEPS)
+      ? clamp(Math.round(value), 0, max)
       : 0
   return {
     families: [
@@ -65,8 +67,8 @@ export function sanitizeArchipelagoUnlocks(
         )
       )
     ],
-    lockedShopSlots: steps(lockedShopSlots),
-    lockedLevels: steps(lockedLevels),
+    lockedShopSlots: steps(lockedShopSlots, MAX_LOCKED_SHOP_SLOTS),
+    lockedLevels: steps(lockedLevels, MAX_LOCKED_LEVELS),
     lockedPicks: Array.isArray(lockedPicks)
       ? ArchipelagoPicks.filter((pick) => lockedPicks.includes(pick))
       : []

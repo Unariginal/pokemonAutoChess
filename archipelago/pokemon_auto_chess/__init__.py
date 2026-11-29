@@ -189,8 +189,8 @@ class PACWorld(World):
             pool.remove(name)
         if self.options.goal == Goal.option_gym_badges:
             pool += BADGES
-        if self.options.progressive_upgrades:
-            pool += [name for name in PROGRESSIVE for _ in range(2)]
+        pool += ["Progressive Shop Slot"] * self.options.progressive_shop_slots.value
+        pool += ["Progressive Max Level"] * self.options.progressive_max_levels.value
         if mode == UnlockMode.option_family and self.options.regional_families:
             pool += REGIONAL_FAMILY_ITEMS
         if self.options.pick_items:
@@ -286,7 +286,8 @@ class PACWorld(World):
                 "synergy_master_count",
                 "evolutions_required",
                 "max_stage",
-                "progressive_upgrades",
+                "progressive_shop_slots",
+                "progressive_max_levels",
                 "regional_families",
                 "pick_items",
                 "death_link",

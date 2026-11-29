@@ -32,6 +32,17 @@ class TestNoRegionalItemsOutsideFamilyMode(PACTestBase):
         self.assertFalse(names & self.world.item_name_groups["Regional Families"])
 
 
+class TestMostProgressiveItems(PACTestBase):
+    """The largest counts still generate: one shop slot and a max level of 3 to start."""
+
+    options = {"progressive_shop_slots": 5, "progressive_max_levels": 6}
+
+    def test_items_in_pool(self) -> None:
+        names = [i.name for i in self.multiworld.itempool if i.player == self.player]
+        self.assertEqual(names.count("Progressive Shop Slot"), 5)
+        self.assertEqual(names.count("Progressive Max Level"), 6)
+
+
 class TestRarityMode(PACTestBase):
     options = {"unlock_mode": "rarity", "goal": "full_evolutions"}
 
@@ -41,7 +52,7 @@ class TestRarityMode(PACTestBase):
 
 
 class TestGymBadges(PACTestBase):
-    options = {"goal": "gym_badges", "badges_required": 6, "progressive_upgrades": True}
+    options = {"goal": "gym_badges", "badges_required": 6, "progressive_shop_slots": 2, "progressive_max_levels": 2}
 
     def test_goal_needs_badges(self) -> None:
         # "Victory" is the goal's locked event item, which collect_all_but would otherwise collect too.

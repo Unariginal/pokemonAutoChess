@@ -38,8 +38,8 @@ you're between games. Each one applies once.
 - Shop Lock Trap: your shop is locked through the next round, and you can't reroll or unlock it
 - Gold Tax Trap: lose a quarter of your gold (at least 3)
 
-With Progressive Upgrades on, you start with 4 shop slots and a max level of 7, and items raise them
-to 6 and 9.
+Progressive Shop Slots and Progressive Max Levels set how many of those items there are. You start
+with that many shop slots locked and your max level that much below 9, and each item gives one back.
 
 ## DeathLink
 
