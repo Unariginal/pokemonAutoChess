@@ -1266,12 +1266,11 @@ export class OnUpdateCommand extends Command<
       // negative status effects are not carried over, therefore do not bring over (most) positive status effects
       // positive effects we ignore: spikeArmor, magigBounce, reflect, pokerus, rage
 
-      // bring over light status and exception for these two positive status effects: runeProtect, resurrection
+      // bring over light status and exception for these two positive status effects: safeguard, resurrection
       reinforcement.status.light = entity.status.light
       reinforcement.status.resurrection = entity.status.resurrection
-      reinforcement.status.runeProtect = entity.status.runeProtect
-      reinforcement.status.runeProtectCooldown =
-        entity.status.runeProtectCooldown
+      reinforcement.status.safeguard = entity.status.safeguard
+      reinforcement.status.safeguardCooldown = entity.status.safeguardCooldown
 
       // bring other tree status
       reinforcement.status.tree = entity.status.tree
@@ -1788,7 +1787,7 @@ export class OnUpdatePhaseCommand extends Command<GameRoom> {
           type: EvolutionType.STACK
         })
       }
-      if (pokemon.evolutionRule.type === EvolutionType.STACK) {
+      if (pokemon.evolutionRule.type === EvolutionType.STATE) {
         EvolutionManager.tryEvolve(pokemon, player, {
           type: EvolutionType.STATE,
           state: this.state

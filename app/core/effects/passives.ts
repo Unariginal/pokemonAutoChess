@@ -120,7 +120,8 @@ export function drumBeat(pokemon: PokemonEntity, board: Board) {
       trueDamage: 0,
       totalDamage: 0,
       totalTakenDamage: 0,
-      crit: false
+      crit: false,
+      isAttackSuccessful: false
     })
   })
 }
@@ -1088,7 +1089,7 @@ const treeEffect = new OnSpawnEffect((entity) => {
 
 const inanimateObjectEffect = new OnSpawnEffect((entity) => {
   entity.status.tree = true
-  entity.status.triggerRuneProtect(30000, entity, entity)
+  entity.status.triggerSafeguard(30000, entity, entity)
   entity.toIdleState()
 }, Passive.INANIMATE)
 
@@ -1367,7 +1368,7 @@ export const PassiveEffects: Partial<
   ],
   [Passive.MEGA_SABLEYE]: [
     new OnSpawnEffect((entity) =>
-      entity.status.triggerRuneProtect(60000, entity, entity)
+      entity.status.triggerSafeguard(60000, entity, entity)
     )
   ],
   [Passive.PIKACHU_SURFER]: [PikachuSurferBuffEffect],
@@ -1539,7 +1540,7 @@ export const PassiveEffects: Partial<
         entity.player &&
         entity.player.money >= entity.player.maxInterest * 10
       ) {
-        entity.status.triggerRuneProtect(60000, entity, entity)
+        entity.status.triggerSafeguard(60000, entity, entity)
       }
     })
   ],

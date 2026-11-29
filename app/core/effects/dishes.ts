@@ -31,7 +31,7 @@ export const DishEffects: Record<(typeof Dishes)[number], Effect[]> = {
   ],
   [Item.BALM_MUSHROOM]: [
     new OnSpawnEffect((entity) => {
-      entity.status.triggerRuneProtect(30000, entity, entity)
+      entity.status.triggerSafeguard(30000, entity, entity)
       entity.addSpeed(30, entity, 0, false)
       entity.effects.add(EffectEnum.BALM_MUSHROOM)
       entity.effectsSet.add(
@@ -145,7 +145,7 @@ export const DishEffects: Record<(typeof Dishes)[number], Effect[]> = {
   ],
   [Item.HERBA_MYSTICA_SALTY]: [
     new OnSpawnEffect((entity) => {
-      entity.status.triggerRuneProtect(FIGHTING_PHASE_DURATION, entity, entity)
+      entity.status.triggerSafeguard(FIGHTING_PHASE_DURATION, entity, entity)
     })
   ],
   [Item.HONEY]: [],
@@ -192,6 +192,7 @@ export const DishEffects: Record<(typeof Dishes)[number], Effect[]> = {
       entity.addShield(100, entity, 0, false)
 
       if (
+        !entity.isGhostOpponent &&
         entity.player &&
         entity.items.has(Item.GOLDEN_NANAB_BERRY) &&
         entity.items.has(Item.GOLDEN_PINAP_BERRY) &&
@@ -214,8 +215,8 @@ export const DishEffects: Record<(typeof Dishes)[number], Effect[]> = {
   ],
   [Item.ROCK_SALT]: [
     new OnSpawnEffect((entity) => {
-      entity.status.triggerRuneProtect(10000, entity, entity)
-      entity.addShield(0.15 * entity.maxHP, entity, 0, false)
+      entity.status.triggerSafeguard(10000, entity, entity)
+      entity.addShield(0.2 * entity.maxHP, entity, 0, false)
     })
   ],
   [Item.SANDWICH]: [
@@ -407,6 +408,7 @@ export const DishEffects: Record<(typeof Dishes)[number], Effect[]> = {
   ],
   [Item.RAINBOW_BEAN]: [
     new OnSpawnEffect((entity, player) => {
+      const rewardPlayer = entity.isGhostOpponent ? undefined : player
       const activeSynergies = player
         ? player.synergies.getActiveSynergies()
         : schemaValues(entity.types)
@@ -419,8 +421,8 @@ export const DishEffects: Record<(typeof Dishes)[number], Effect[]> = {
             entity.addShield(10 * entity.items.size, entity, 0, false)
             break
           case Synergy.BABY:
-            if (player) {
-              player.goldenEggChance += 0.1
+            if (rewardPlayer) {
+              rewardPlayer.goldenEggChance += 0.1
             }
             break
           case Synergy.AQUATIC:
@@ -451,7 +453,7 @@ export const DishEffects: Record<(typeof Dishes)[number], Effect[]> = {
             entity.addAttack(5, entity, 0, false)
             break
           case Synergy.FLORA:
-            player?.collectMulch(1)
+            rewardPlayer?.collectMulch(1)
             break
           case Synergy.FLYING:
             entity.getEffects(FlyingProtectionEffect).forEach((ef) => {
@@ -465,8 +467,8 @@ export const DishEffects: Record<(typeof Dishes)[number], Effect[]> = {
             entity.addDodgeChance(0.05, entity, 0, false)
             break
           case Synergy.GOURMET:
-            if (player) {
-              player.items.push(pickRandomIn(Sweets))
+            if (rewardPlayer) {
+              rewardPlayer.items.push(pickRandomIn(Sweets))
             }
             break
           case Synergy.GRASS:

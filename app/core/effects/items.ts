@@ -84,7 +84,10 @@ import { schemaValues } from "../../utils/schemas"
 import { AbilityStrategies } from "../abilities/abilities"
 import { type Cell, effectInOrientation } from "../board"
 import { EvolutionManager } from "../evolution-logic/evolution-manager"
-import { MegaEvolutionHandler } from "../evolution-logic/mega-evolution"
+import {
+  isMegaPokemon,
+  MegaEvolutionHandler
+} from "../evolution-logic/mega-evolution"
 import { FlowerPotMons } from "../flower-pots"
 import type { PokemonEntity } from "../pokemon-entity"
 import { DelayedCommand } from "../simulation-command"
@@ -463,7 +466,7 @@ const smokeBallEffect = ({ pokemon, board }) => {
   pokemon.broadcastAbility({ skill: "SMOKE_BALL" })
   pokemon.removeItem(Item.SMOKE_BALL)
   if (pokemon.hp > 0) {
-    pokemon.addShield(50, pokemon, 0, false)
+    pokemon.addShield(70, pokemon, 0, false)
     pokemon.flyAway(board, false, false)
   }
 }
@@ -1003,6 +1006,7 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
       )
     }),
     new OnItemLostInCombatEffect((pokemon) => {
+      pokemon.effects.delete(EffectEnum.IMMUNITY_FREEZE)
       pokemon.addAttack(-pokemon.baseAtk, pokemon, 0, false)
       pokemon.status.burnCooldown = 0
     })
@@ -1024,6 +1028,9 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
   [Item.XRAY_VISION]: [
     new OnItemGainedEffect((pokemon) => {
       pokemon.effects.add(EffectEnum.IMMUNITY_SLEEP)
+    }),
+    new OnItemLostInCombatEffect((pokemon) => {
+      pokemon.effects.delete(EffectEnum.IMMUNITY_SLEEP)
     })
   ],
 
@@ -1037,11 +1044,11 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
   [Item.SAFETY_GOGGLES]: [
     new OnItemGainedEffect((pokemon) => {
       pokemon.effects.add(EffectEnum.IMMUNITY_WEATHER)
-      pokemon.status.triggerRuneProtect(60000, pokemon, pokemon)
+      pokemon.status.triggerSafeguard(60000, pokemon, pokemon)
     }),
     new OnItemLostInCombatEffect((pokemon) => {
       pokemon.effects.delete(EffectEnum.IMMUNITY_WEATHER)
-      pokemon.status.runeProtectCooldown = 0
+      pokemon.status.safeguardCooldown = 0
     })
   ],
 
@@ -1087,6 +1094,19 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
           pokemon.addCritPower(10, pokemon, 0, false)
           break
       }
+    })
+  ],
+
+  [Item.DIRE_HIT]: [
+    new OnItemGainedEffect((pokemon) => {
+      pokemon.status.triggerPoison(
+        300000,
+        pokemon as PokemonEntity,
+        pokemon as PokemonEntity
+      )
+    }),
+    new OnItemLostInCombatEffect((pokemon) => {
+      pokemon.status.poisonCooldown = 0
     })
   ],
 
@@ -1208,8 +1228,8 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
   ],
 
   [Item.ELECTIRIZER]: [
-    new OnAttackEffect(({ pokemon, target, board }) => {
-      if (target && pokemon.count.attackCount % 3 === 0) {
+    new OnAttackEffect(({ pokemon, target, isAttackSuccessful }) => {
+      if (target && isAttackSuccessful && pokemon.count.attackCount % 3 === 0) {
         target.status.triggerParalysis(2000, target, pokemon)
       }
     })
@@ -1344,8 +1364,8 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
   ],
 
   [Item.SCOPE_LENS]: [
-    new OnAttackEffect(({ pokemon, target, crit }) => {
-      if (crit && target) {
+    new OnAttackEffect(({ pokemon, target, crit, isAttackSuccessful }) => {
+      if (crit && target && isAttackSuccessful) {
         const ppStolen = max(target.pp)(10)
         pokemon.addPP(ppStolen, pokemon, 0, false)
         target.addPP(-ppStolen, pokemon, 0, false)
@@ -1710,38 +1730,32 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
   [Item.RARE_CANDY]: [
     new OnItemDroppedEffect(({ pokemon, player, room, item }) => {
       const evolutionContext: EvolutionContext = {
-        item,
-        board: player.board,
-        money: player.money,
-        stageLevel: room.state.stageLevel,
-        state: room.state,
-        type: pokemon.evolutionRule.type,
-        megaStoneUsed: false
+        type: EvolutionType.ONE_TIME_EFFECT
       }
       const evolution = EvolutionManager.getEvolution(
         pokemon,
         player,
         evolutionContext
       )
-      if (!evolution || evolution === Pkm.DEFAULT || pokemon.items.size >= 3) {
+      if (
+        !evolution ||
+        evolution === Pkm.DEFAULT ||
+        isMegaPokemon(evolution) ||
+        pokemon.items.size >= 3
+      ) {
         return false // prevent item from being equipped
       }
-      const pokemonEvolved = player.transformPokemon(pokemon, evolution)
-      EvolutionManager.afterEvolve(
-        pokemonEvolved,
+      const pokemonEvolved = EvolutionManager.evolve(
         pokemon,
         player,
         evolutionContext
       )
-
       pokemonEvolved.items.add(item)
       removeFromArray(player.items, item)
       if (pokemonEvolved.items.has(Item.SHINY_CHARM)) {
         pokemonEvolved.shiny = true
       }
 
-      room.checkEvolutionsAfterItemAcquired(player.id, pokemon, item)
-      player.updateSynergies()
       return false // prevent default logic after item equipped due to pokemon having evolved
     })
   ],
@@ -1904,7 +1918,7 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
         pokemon.removeItem(Item.BALL)
       } else {
         // If no FIELD ally with a free item slot at sight, throws the ball to the furthest enemy instead,
-        // dealing [30,SP]% of user's SPEEED as PHYSICAL
+        // dealing [30,SP]% of user's SPEED as PHYSICAL
 
         const enemies = board.cells.filter<PokemonEntity>(
           (p): p is PokemonEntity => p != null && p.team !== pokemon.team
@@ -1925,7 +1939,9 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
         }
 
         if (furthestEnemy) {
-          const damage = Math.round(0.3 * pokemon.speed)
+          const damage = Math.round(
+            0.3 * pokemon.speed * (1 + pokemon.ap / 100)
+          )
           const travelTime = Math.round(
             (maxDistance * 1000) / (4 * (1 + pokemon.speed / 100))
           )
@@ -1997,7 +2013,7 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
   [Item.LUCKY_PUNCH]: [
     // ON_ATTACK, holder has [5,LK]% chance to trigger a super attack that can kick the target out of the board.
     new OnAttackEffect(({ pokemon, target, board }) => {
-      if (!target) return
+      if (!target || !chance(0.05, pokemon)) return
       let farthestEmptyCell: Cell | null = null
       let blocked = false
       effectInOrientation(board, pokemon, target, (cell) => {
@@ -2011,7 +2027,6 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
 
       const canBeMoved = farthestEmptyCell != null && target.canBeMoved
       const willEject =
-        chance(0.05, pokemon) &&
         canBeMoved &&
         !blocked &&
         !target.status.resurrection &&
@@ -2064,11 +2079,11 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
     // Holder is immune to all negative status effects and sandstorm damage. When receiving a hit, the attacker has [5,LK]% chance of being struck by lightning, receiving [100,SP] SPECIAL.
     new OnItemGainedEffect((pokemon) => {
       pokemon.effects.add(EffectEnum.IMMUNITY_WEATHER)
-      pokemon.status.triggerRuneProtect(60000, pokemon, pokemon)
+      pokemon.status.triggerSafeguard(60000, pokemon, pokemon)
     }),
     new OnItemLostInCombatEffect((pokemon) => {
       pokemon.effects.delete(EffectEnum.IMMUNITY_WEATHER)
-      pokemon.status.runeProtectCooldown = 0
+      pokemon.status.safeguardCooldown = 0
     }),
     new OnDamageReceivedEffect(({ pokemon, attacker, board }) => {
       if (attacker && chance(0.05, pokemon)) {
@@ -2154,6 +2169,9 @@ export const ItemEffects: { [i in Item]?: (Effect | (() => Effect))[] } = {
         if (blueBuff) {
           pokemon.addPP(20, pokemon, 0, false)
           pokemon.effectsSet.add(blueBuffOnAttackEffect)
+        }
+        if (pinkBuff && redBuff && goldBuff && greenBuff && blueBuff) {
+          pokemon.status.triggerSafeguard(5000, pokemon, pokemon)
         }
       }
     }),

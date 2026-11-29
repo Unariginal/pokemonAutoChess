@@ -108,7 +108,6 @@ export function assignStarters(
   starterRarity = state.shop.getClosestAvailableRarity(starterRarity)
   const starterPool = state.shop.getPool(starterRarity) ?? state.shop.commonPool
   let allCandidates: PkmProposition[] = [...starterPool]
-  //TODO: pick uncommon and rare sometimes
 
   if (state.specialGameRule === SpecialGameRule.UNIQUE_STARTER) {
     allCandidates = [...UniquePool]

@@ -272,7 +272,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
   }
 
   get isGhostOpponent(): boolean {
-    return this.simulation.isGhostBattle && this.team === Team.RED_TEAM
+    return this.simulation.isGhostBattle && this.baseTeam === Team.RED_TEAM
   }
 
   isTargettableBy(
@@ -406,10 +406,6 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
     } else {
       let specialDamage =
         damage + (damage * (attacker && apBoost ? attacker.ap : 0)) / 100
-      if (attacker && attacker.effects.has(EffectEnum.DOUBLE_DAMAGE)) {
-        specialDamage *= 2
-        attacker.effects.delete(EffectEnum.DOUBLE_DAMAGE)
-      }
       if (
         (this.effects.has(EffectEnum.STRANGE_STEAM) ||
           (attacker && attacker.effects.has(EffectEnum.STRANGE_STEAM))) &&
@@ -896,7 +892,13 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
 
     const type = SynergyGivenByItem[item]
     const nativeTypes = getPokemonData(this.name).types
-    if (type && !nativeTypes.includes(type)) {
+    if (
+      type &&
+      !nativeTypes.includes(type) &&
+      !schemaValues(this.items).some(
+        (heldItem) => SynergyGivenByItem[heldItem] === type && heldItem !== item
+      )
+    ) {
       this.types.delete(type)
       SynergyTiers[type].forEach((effectName) => {
         this.effects.delete(effectName)
@@ -966,6 +968,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
     trueDamage,
     totalDamage,
     totalTakenDamage,
+    isAttackSuccessful,
     isTripleAttack,
     hasAttackKilled,
     crit
@@ -977,6 +980,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
     trueDamage: number
     totalDamage: number
     totalTakenDamage: number
+    isAttackSuccessful: boolean
     isTripleAttack: boolean
     hasAttackKilled: boolean
     crit: boolean
@@ -997,6 +1001,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
         trueDamage,
         totalDamage,
         totalTakenDamage,
+        isAttackSuccessful,
         isTripleAttack,
         hasAttackKilled,
         crit
@@ -1120,7 +1125,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
       if (this.effects.has(EffectEnum.TOXIC)) {
         poisonChance = EffectConfigs.TOXIC.poisonChance.value / 100
       }
-      if (target.player) {
+      if (this.simulation.weather === Weather.SMOG && target.player) {
         const nbSmellyClays = count(target.player.items, Item.SMELLY_CLAY)
         poisonChance -= nbSmellyClays * 0.15
       }
@@ -1162,7 +1167,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
       const crit =
         target.effects.has(EffectEnum.ABILITY_CRIT) &&
         chance(target.critChance / 100, target)
-      const defFactor = [0.6, 0.8, 1][target.stars - 1] ?? 1
+      const defFactor = [0.6, 0.8, 1, 2][target.stars - 1] ?? 2
       const damage = Math.round(
         target.def *
           defFactor *
@@ -1558,8 +1563,8 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
 
     this.status.clearAllStatus(this)
     // copy statuses applied from item effects
-    this.status.runeProtect = cloneReference.status.runeProtect // from safety goggles
-    this.status.runeProtectCooldown = cloneReference.status.runeProtectCooldown
+    this.status.safeguard = cloneReference.status.safeguard // from safety goggles
+    this.status.safeguardCooldown = cloneReference.status.safeguardCooldown
     this.status.burn = cloneReference.status.burn // from flame orb
     this.status.burnCooldown = cloneReference.status.burnCooldown
 
@@ -1635,7 +1640,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
       case Item.LUM_BERRY:
         heal(50)
         this.status.clearNegativeStatus(this, this)
-        this.status.triggerRuneProtect(5000, this, this)
+        this.status.triggerSafeguard(5000, this, this)
         break
       case Item.ORAN_BERRY:
         heal(50)
@@ -1718,7 +1723,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
 
     if (this.passive === Passive.GLUTTON) {
       this.applyStat(Stat.HP, 10, true)
-      if (this.refToBoardPokemon.hp > 750) {
+      if (!this.isGhostOpponent && this.refToBoardPokemon.hp > 750) {
         this.player?.titles.add(Title.GLUTTON)
       }
     }

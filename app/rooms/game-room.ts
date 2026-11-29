@@ -128,7 +128,6 @@ import { pickRandomIn, shuffleArray } from "../utils/random"
 import { schemaValues } from "../utils/schemas"
 import {
   OnBuyPokemonCommand,
-  OnCancelTradeOfferCommand,
   OnDevCommand,
   OnDragDropCombineCommand,
   OnDragDropItemCommand,
@@ -698,17 +697,6 @@ export default class GameRoom extends Room<{ state: GameState }> {
         }
       }
     )
-    this.onMessage(Transfer.CANCEL_TRADE_OFFER, (client) => {
-      if (client.auth) {
-        try {
-          this.dispatcher.dispatch(new OnCancelTradeOfferCommand(), {
-            playerId: client.auth.uid
-          })
-        } catch (e) {
-          logger.error("cancel trade offer error", e)
-        }
-      }
-    })
 
     this.onMessage(Transfer.PICK_BERRY, async (client, index) => {
       if (!this.state.gameFinished && client.auth) {
@@ -1723,10 +1711,19 @@ export default class GameRoom extends Room<{ state: GameState }> {
           const evoPkm =
             starter.name === Pkm.EEVEE
               ? pickRandomIn(Eeveelutions)
-              : starter.evolution
+              : EvolutionManager.getEvolution(starter, player, {
+                  type: EvolutionType.COUNT,
+                  stageLevel: 0,
+                  state: this.state
+                })
 
-          const evolution = PokemonFactory.createPokemonFromName(evoPkm, player)
-          this.givePokemons([evolution], player)
+          if (evoPkm !== Pkm.DEFAULT) {
+            const evolution = PokemonFactory.createPokemonFromName(
+              evoPkm,
+              player
+            )
+            this.givePokemons([evolution], player)
+          }
         }
       }
 

@@ -142,7 +142,6 @@ export enum Transfer {
   DEV = "DEV",
   DEBUG_COMMAND = "DEBUG_COMMAND",
   DEBUG_TOOLS_ACCESS = "DEBUG_TOOLS_ACCESS",
-  CANCEL_TRADE_OFFER = "CANCEL_TRADE_OFFER",
   SELECT_PARTNER = "SELECT_PARTNER",
   TRADE_ACCEPT = "TRADE_ACCEPT",
   ARCHIPELAGO_UNLOCKS = "ARCHIPELAGO_UNLOCKS",
@@ -501,7 +500,7 @@ export interface IStatus {
   possessed: boolean
   blinded: boolean
   armorReduction: boolean
-  runeProtect: boolean
+  safeguard: boolean
   electricField: boolean
   psychicField: boolean
   grassField: boolean

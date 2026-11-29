@@ -274,8 +274,7 @@ export function addIconsToDescription(
               } else if (scaleType === "LUCK") {
                 value = roundToNDigits(
                   max(100)(
-                    Math.pow(Number(v) / 100, 1 - (params?.luck ?? 0) / 100) *
-                      100
+                    (Number(v) / 100) ** (1 - (params?.luck ?? 0) / 100) * 100
                   ),
                   nbDigits
                 )
@@ -352,8 +351,7 @@ export function addIconsToHtml(
           iconHTML =
             '<img class="description-icon icon-star" src="/assets/ui/star.svg" alt="⭐" />'
         } else if (token === "EMERA") {
-          iconHTML =
-            '<span class="description-icon icon-emera"><img src="/assets/atlas/BLANK_EMERA.png" alt="💎" /><span class="item-label">{t(`atlas.emera`)}</span></span>'
+          iconHTML = `<span class="description-icon icon-emera"><img src="/assets/atlas/BLANK_EMERA.png" alt="💎" /><span class="item-label">${t(`atlas.emera`)}</span></span>`
         } else if (token === "XP") {
           iconHTML = `<span className="description-icon stat">
             <img src={${`assets/icons/${token}.png`}} />
@@ -455,7 +453,7 @@ export function addIconsToHtml(
             } else if (scaleType === "LUCK") {
               value = roundToNDigits(
                 max(100)(
-                  Math.pow(Number(v) / 100, 1 - (stats?.luck ?? 0) / 100) * 100
+                  (Number(v) / 100) ** (1 - (stats?.luck ?? 0) / 100) * 100
                 ),
                 nbDigits
               )
