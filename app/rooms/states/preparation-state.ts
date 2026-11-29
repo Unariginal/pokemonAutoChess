@@ -52,8 +52,12 @@ export default class PreparationState
     blacklist?: string[]
   }) {
     super()
+    // Archipelago rooms are password protected too, so their creator must be the owner to get in.
     this.ownerId =
-      params.gameMode === GameMode.CUSTOM_LOBBY ? (params.ownerId ?? "") : ""
+      params.gameMode === GameMode.CUSTOM_LOBBY ||
+      params.gameMode === GameMode.ARCHIPELAGO
+        ? (params.ownerId ?? "")
+        : ""
     this.name = params.roomName
     this.gameStartedAt = null
     this.ownerName = ""
