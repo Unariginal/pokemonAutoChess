@@ -32,6 +32,7 @@ import { schemaValues } from "../../../../utils/schemas"
 import { clearTitleNotificationIcon } from "../../../../utils/window"
 import { cyclePlayers, playerClick } from "../../pages/game"
 import { playMusic, playSound, SOUNDS } from "../../pages/utils/audio"
+import { isTextField } from "../../pages/utils/keyboard"
 import { transformBoardCoordinates } from "../../pages/utils/utils"
 import { preference, savePreferences } from "../../preferences"
 import AnimationManager from "../animation-manager"
@@ -137,6 +138,7 @@ export default class GameScene extends Scene {
   startGame() {
     if (this.uid && this.room) {
       this.registerKeys()
+      this.pauseKeysWhileTyping()
       this.setupCamera()
       this.input.dragDistanceThreshold = 1
 
@@ -240,6 +242,28 @@ export default class GameScene extends Scene {
       if (cam.zoom === 1 || preference("cameraLocked")) return
       cam.scrollX -= (pointer.x - pointer.prevPosition.x) / cam.zoom
       cam.scrollY -= (pointer.y - pointer.prevPosition.y) / cam.zoom
+    })
+  }
+
+  /**
+   * Hotkeys must not fire while the player types in a text field over the game (debug tools
+   * search, Archipelago chat...): they would run their action and swallow the typed letter.
+   */
+  pauseKeysWhileTyping() {
+    const keyboard = this.input.keyboard
+    if (!keyboard) return
+    const onFocusIn = (event: FocusEvent) => {
+      keyboard.enabled = !isTextField(event.target)
+    }
+    const onFocusOut = () => {
+      keyboard.enabled = true
+    }
+    document.addEventListener("focusin", onFocusIn)
+    document.addEventListener("focusout", onFocusOut)
+    keyboard.enabled = !isTextField(document.activeElement)
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      document.removeEventListener("focusin", onFocusIn)
+      document.removeEventListener("focusout", onFocusOut)
     })
   }
 

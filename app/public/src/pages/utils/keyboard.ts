@@ -22,3 +22,25 @@ export const useKeyPress = (targetKey: string): boolean => {
 
   return pressed
 }
+
+const NON_TEXT_INPUTS = new Set([
+  "button",
+  "checkbox",
+  "color",
+  "file",
+  "image",
+  "radio",
+  "range",
+  "reset",
+  "submit"
+])
+
+/** Whether keys pressed while this element has focus are typing, not hotkeys. */
+export function isTextField(element: EventTarget | null): boolean {
+  if (!(element instanceof HTMLElement)) return false
+  if (element.isContentEditable) return true
+  if (element instanceof HTMLInputElement) {
+    return !NON_TEXT_INPUTS.has(element.type)
+  }
+  return element instanceof HTMLTextAreaElement
+}
