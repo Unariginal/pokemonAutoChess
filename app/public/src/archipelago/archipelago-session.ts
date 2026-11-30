@@ -66,6 +66,8 @@ export interface ArchipelagoSlotData {
   progressive_shop_slots: number
   progressive_max_levels: number
   progressive_upgrades: number
+  /** Absent from seeds generated before the tracker: those count as normal. */
+  logic_difficulty: number
   death_link: number
   death_link_damage: number
   /** Absent from seeds generated before these options existed. */
@@ -111,6 +113,10 @@ export interface ArchipelagoSnapshot {
   badges: number
   /** Names of the checks of this slot not done yet. */
   missingChecks: string[]
+  /** Names of the checks of this slot already done. */
+  doneChecks: string[]
+  /** Names of every item received, in order (repeated for items received more than once). */
+  received: string[]
   /** Archipelago server messages (item found, chat, hints...), oldest first. */
   messages: string[]
   reconnecting: boolean
@@ -174,6 +180,8 @@ class ArchipelagoSession {
     progress: emptyProgress(),
     badges: 0,
     missingChecks: [],
+    doneChecks: [],
+    received: [],
     messages: [],
     reconnecting: false
   }
@@ -264,7 +272,13 @@ class ArchipelagoSession {
   disconnect() {
     clearSession()
     this.teardown()
-    this.update({ slotData: null, families: [], missingChecks: [] })
+    this.update({
+      slotData: null,
+      families: [],
+      missingChecks: [],
+      doneChecks: [],
+      received: []
+    })
   }
 
   private teardown() {
@@ -331,6 +345,7 @@ class ArchipelagoSession {
     const received = client.items.received
     this.update({
       families: computeUnlockedFamilies(received, slotData),
+      received: received.map((i) => i.name),
       badges: received.filter((i) => BADGES.has(i.name)).length,
       ...this.checkCounts()
     })
@@ -567,18 +582,28 @@ class ArchipelagoSession {
 
   private checkCounts() {
     const client = this.client
-    if (!client) return { checksDone: 0, checksTotal: 0, missingChecks: [] }
+    if (!client) {
+      return {
+        checksDone: 0,
+        checksTotal: 0,
+        missingChecks: [],
+        doneChecks: []
+      }
+    }
     const { checkedLocations, missingLocations } = client.room
-    return {
-      checksDone: checkedLocations.length,
-      checksTotal: checkedLocations.length + missingLocations.length,
-      missingChecks: missingLocations
+    const names = (ids: number[]) =>
+      ids
         .map(
           (id) =>
             LOCATION_NAMES.get(id) ??
             client.package.lookupLocationName(ARCHIPELAGO_GAME, id)
         )
         .sort((a, b) => a.localeCompare(b))
+    return {
+      checksDone: checkedLocations.length,
+      checksTotal: checkedLocations.length + missingLocations.length,
+      missingChecks: names(missingLocations),
+      doneChecks: names(checkedLocations)
     }
   }
 

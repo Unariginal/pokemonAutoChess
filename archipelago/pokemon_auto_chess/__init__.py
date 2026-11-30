@@ -290,6 +290,7 @@ class PACWorld(World):
                 "progressive_max_levels",
                 "regional_families",
                 "pick_items",
+                "logic_difficulty",
                 "death_link",
                 "death_link_damage",
             ),

@@ -5909,7 +5909,7 @@
 		"tabs": {
 			"status": "Status",
 			"families": "Families",
-			"checks": "Checks",
+			"tracker": "Tracker",
 			"messages": "Messages"
 		},
 		"reconnecting": "Reconnecting to your Archipelago server...",
@@ -5917,8 +5917,46 @@
 		"show_locked": "Show locked families",
 		"regional": "Regional",
 		"search": "Search",
-		"checks_left": "{{count}} checks left",
 		"say_placeholder": "Chat, or a command like !hint",
-		"send": "Send"
+		"send": "Send",
+		"tracker": {
+			"in_logic": "{{count}} in logic",
+			"out_of_logic": "{{count}} out of logic",
+			"done": "{{done}} / {{total}} done",
+			"filter": "Show",
+			"show_missing": "Not done",
+			"show_in_logic": "In logic only",
+			"show_all": "All checks",
+			"nothing_shown": "Nothing to show with this filter.",
+			"badges_then_win": "You have the badges: win a game to finish.",
+			"needs_family": "Needs the {{name}} family",
+			"needs_families": "Needs {{count}} families in your shop (you have {{have}})",
+			"needs_synergy_families": "Needs {{count}} {{synergy}} families (you have {{have}})",
+			"needs_level": "Needs max level {{level}} (you have {{have}})",
+			"needs_shop_slots": "Needs {{count}} Progressive Shop Slots (you have {{have}})",
+			"needs_max_levels": "Needs {{count}} Progressive Max Levels (you have {{have}})",
+			"status": {
+				"done": "Done",
+				"in_logic": "In logic",
+				"out_of_logic": "Out of logic"
+			},
+			"sections": {
+				"stages": "Stages",
+				"pve": "PvE Stages",
+				"wins": "Wins",
+				"top4": "Top 4 Finishes",
+				"synergies": "Synergy Tiers",
+				"crafting": "Crafting",
+				"evolutions": "Evolutions",
+				"other": "Other"
+			},
+			"items": {
+				"families": "Families",
+				"rarities": "Rarities",
+				"shop_slots": "Shop slots",
+				"max_level": "Max level",
+				"badges": "Badges"
+			}
+		}
 	}
 }

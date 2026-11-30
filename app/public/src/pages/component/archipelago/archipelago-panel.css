@@ -92,3 +92,245 @@
   max-height: 70vh;
   overflow-y: auto;
 }
+
+/* --- Tracker ------------------------------------------------------------ */
+
+.archipelago-tabs {
+  max-width: min(44em, 92vw);
+}
+
+.archipelago-tracker {
+  --tracker-done: var(--color-fg-secondary, #9aa0a6);
+  --tracker-in-logic: var(--color-fg-positive, #7bd88f);
+  --tracker-out-of-logic: var(--color-fg-negative, #e76e55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.archipelago-tracker .done {
+  --tracker-color: var(--tracker-done);
+}
+
+.archipelago-tracker .in_logic {
+  --tracker-color: var(--tracker-in-logic);
+}
+
+.archipelago-tracker .out_of_logic {
+  --tracker-color: var(--tracker-out-of-logic);
+}
+
+.tracker-goal {
+  border: 2px solid var(--tracker-color);
+  border-radius: 8px;
+  padding: 0.5em 0.7em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+.tracker-goal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+}
+
+.tracker-goal-status {
+  margin-left: auto;
+  color: var(--tracker-color);
+  font-weight: bold;
+}
+
+.tracker-progress {
+  position: relative;
+  height: 1.3em;
+  border-radius: 6px;
+  background: var(--color-bg-input, rgba(0, 0, 0, 0.3));
+  overflow: hidden;
+}
+
+.tracker-progress > div {
+  height: 100%;
+  background: var(--tracker-color);
+  opacity: 0.6;
+}
+
+.tracker-progress > span {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-size: 0.85em;
+  line-height: 1.5em;
+}
+
+.tracker-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tracker-items li {
+  display: flex;
+  gap: 0.4em;
+  align-items: baseline;
+  padding: 0.15em 0.5em;
+  border-radius: 6px;
+  background: var(--color-bg-input, rgba(0, 0, 0, 0.3));
+  font-size: 0.85em;
+}
+
+.tracker-items li.full strong {
+  color: var(--tracker-in-logic);
+}
+
+.tracker-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  font-size: 0.9em;
+}
+
+.tracker-count {
+  color: var(--tracker-color);
+}
+
+.tracker-filters {
+  display: flex;
+  gap: 0.5em;
+}
+
+.tracker-filters input {
+  flex: 1;
+  min-width: 0;
+}
+
+.tracker-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding-right: 0.3em;
+}
+
+.game-archipelago .tracker-sections {
+  max-height: none;
+}
+
+.tracker-section summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0.15em 0;
+}
+
+.tracker-section-count {
+  font-weight: normal;
+  font-size: 0.9em;
+}
+
+.tracker-section-count .in_logic {
+  color: var(--tracker-in-logic);
+}
+
+.tracker-section.empty summary {
+  opacity: 0.6;
+}
+
+.tracker-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  list-style: none;
+  margin: 0.2em 0 0.4em;
+  padding: 0;
+}
+
+.tracker-tile {
+  position: relative;
+  min-width: 2.2em;
+  height: 2.2em;
+  padding: 0 0.3em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--tracker-color);
+  border-radius: 6px;
+  background: var(--color-bg-input, rgba(0, 0, 0, 0.3));
+  font-size: 0.85em;
+  cursor: help;
+}
+
+.tracker-tile img {
+  width: 2em;
+  height: 2em;
+  image-rendering: pixelated;
+}
+
+.tracker-tile.pve,
+.tracker-goal-synergies .tracker-tile {
+  height: auto;
+  min-height: 2.2em;
+  padding: 0.1em 0.3em;
+}
+
+.tracker-tile-sub {
+  font-size: 0.7em;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.tracker-tile.done {
+  opacity: 0.45;
+}
+
+.tracker-tile.done::after {
+  content: "✔";
+  position: absolute;
+  right: -0.35em;
+  top: -0.55em;
+  font-size: 0.9em;
+  color: var(--tracker-in-logic);
+}
+
+.tracker-tile.out_of_logic img {
+  filter: grayscale(0.8);
+}
+
+.tracker-tiles.evolutions .tracker-tile,
+.tracker-tiles.crafting .tracker-tile {
+  width: 2.4em;
+  height: 2.4em;
+  padding: 0;
+}
+
+.tracker-synergies {
+  list-style: none;
+  margin: 0.2em 0 0.4em;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11em, 1fr));
+  gap: 0.2em 0.8em;
+}
+
+.tracker-synergy {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.tracker-synergy .tracker-tiles {
+  margin: 0;
+}
+
+.tracker-synergy .tracker-tile {
+  min-width: 1.6em;
+  height: 1.6em;
+}

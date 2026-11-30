@@ -3,14 +3,13 @@ import { useTranslation } from "react-i18next"
 import { Tab, TabList, TabPanel, Tabs } from "react-tabs"
 import type { Rarity } from "../../../../../types/enum/Game"
 import {
-  ArchipelagoGoal,
-  type ArchipelagoSlotData,
   archipelagoSession,
   TOTAL_FAMILIES
 } from "../../../archipelago/archipelago-session"
 import { FAMILY_LIST } from "../../../archipelago/unlocks"
 import { LocalStoreKeys, localStore } from "../../utils/store"
 import { Modal } from "../modal/modal"
+import { ArchipelagoTracker, GoalText } from "./archipelago-tracker"
 import "./archipelago-panel.css"
 
 export function useArchipelago() {
@@ -56,7 +55,7 @@ export function ArchipelagoPanel(props: {
   )
 }
 
-/** The connection form, or the status, families, checks and messages tabs once connected. */
+/** The connection form, or the status, tracker, families and messages tabs once connected. */
 export function ArchipelagoContent() {
   const { t } = useTranslation()
   const ap = useArchipelago()
@@ -67,8 +66,8 @@ export function ArchipelagoContent() {
     <Tabs className="archipelago-tabs">
       <TabList>
         <Tab>{t("archipelago.tabs.status")}</Tab>
+        <Tab>{t("archipelago.tabs.tracker")}</Tab>
         <Tab>{t("archipelago.tabs.families")}</Tab>
-        <Tab>{t("archipelago.tabs.checks")}</Tab>
         <Tab>{t("archipelago.tabs.messages")}</Tab>
       </TabList>
       <TabPanel>
@@ -100,10 +99,10 @@ export function ArchipelagoContent() {
         </div>
       </TabPanel>
       <TabPanel>
-        <FamilyList unlocked={ap.families} />
+        <ArchipelagoTracker ap={ap} />
       </TabPanel>
       <TabPanel>
-        <CheckList checks={ap.missingChecks} />
+        <FamilyList unlocked={ap.families} />
       </TabPanel>
       <TabPanel>
         <MessageLog messages={ap.messages} />
@@ -207,30 +206,6 @@ function FamilyList({ unlocked }: { unlocked: string[] }) {
   )
 }
 
-function CheckList({ checks }: { checks: string[] }) {
-  const { t } = useTranslation()
-  const [query, setQuery] = useState("")
-  const q = query.trim().toLowerCase()
-  const shown = q ? checks.filter((c) => c.toLowerCase().includes(q)) : checks
-  return (
-    <div className="archipelago-list">
-      <input
-        value={query}
-        placeholder={t("archipelago.search")}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <p className="hint">
-        {t("archipelago.checks_left", { count: checks.length })}
-      </p>
-      <ul>
-        {shown.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 function MessageLog({ messages }: { messages: string[] }) {
   const { t } = useTranslation()
   const [text, setText] = useState("")
@@ -265,25 +240,4 @@ function MessageLog({ messages }: { messages: string[] }) {
       </form>
     </div>
   )
-}
-
-function GoalText({ slotData }: { slotData: ArchipelagoSlotData }) {
-  const { t } = useTranslation()
-  switch (slotData.goal) {
-    case ArchipelagoGoal.GYM_BADGES:
-      return t("archipelago.goals.gym_badges", {
-        count: slotData.badges_required
-      })
-    case ArchipelagoGoal.SYNERGY_MASTER:
-      return t("archipelago.goals.synergy_master", {
-        tier: slotData.synergy_master_tier,
-        count: slotData.synergy_master_count
-      })
-    case ArchipelagoGoal.FULL_EVOLUTIONS:
-      return t("archipelago.goals.full_evolutions", {
-        count: slotData.evolutions_required
-      })
-    default:
-      return t("archipelago.goals.win_games", { count: slotData.goal_wins })
-  }
 }
